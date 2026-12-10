@@ -1,12 +1,12 @@
 ﻿/* Network-first: online always gets current files; offline serves the last good
    copy. Only same-origin GETs are cached; Supabase and Strava are left alone. */
 
-const CACHE = "everwold-v12";
+const CACHE = "everwold-v13";
 
 const SHELL = [
   "./",
   "index.html",
-  "css/base.css?v=12",
+  "css/base.css?v=13",
   "js/config.js?v=8",
   "js/auth.js?v=8",
   "js/strava.js?v=8",

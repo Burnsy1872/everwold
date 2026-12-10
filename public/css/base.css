@@ -897,11 +897,47 @@ p {
   }
 
   .hero {
-    min-height: 70vh;
+    min-height: 0;
+    display: block;
+  }
+
+  .hero-art {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 1600 / 901;
+  }
+
+  .hero-art img {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-art::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 70px;
+    background: linear-gradient(180deg, transparent, #0d130c);
+    pointer-events: none;
+  }
+
+  .hero-shade {
+    display: none;
   }
 
   .hero-copy {
-    padding: 1.3rem;
+    padding: 1.3rem 1.25rem 1.5rem;
+    background: linear-gradient(180deg, #0d130c 0%, #10170f 100%);
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.7rem, 14vw, 4.2rem);
+  }
+
+  .hero-lede {
+    font-size: 1rem;
   }
 
   .chapter-list button {
@@ -913,7 +949,9 @@ p {
   }
 
   .scene-art img {
-    max-height: 260px;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
   }
 
   .scene-art::after {
