@@ -109,22 +109,30 @@ phases; this scaffold proves the content model, auth and Strava link.
 
 ## 5. Deploy to Cloudflare
 
-The site is static. `wrangler.jsonc` publishes `public/`.
+Production deploys from `main` through GitHub Actions
+(`.github/workflows/deploy.yml`). The workflow uses
+`cloudflare/wrangler-action` with Wrangler 4 and the repository secrets
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-```powershell
-npx wrangler deploy
-```
+- Worker: `everwold`
+- Entry point: `src/worker.js`
+- Assets: `public/`, exposed through the `ASSETS` binding in `wrangler.jsonc`
+- Custom domain: `everwold.app`
 
-Then add `everwold.app` as a custom domain in the Cloudflare dashboard and point
-the DNS at the Worker. Update the Supabase `APP_URL` secret to
-`https://everwold.app` and add the production URL to Supabase Auth redirects.
+A local `npx wrangler deploy` also works if Node is installed. The Cloudflare
+Workers Builds Git integration is not used; keep it disabled to avoid a second
+deploy path.
+
+Update the Supabase `APP_URL` secret to `https://everwold.app` and add the
+production URL to Supabase Auth redirects.
 
 ## 6. Production checklist
 
-- [ ] `everwold.app` registered and on Cloudflare.
-- [ ] New Supabase project created and migrations run.
-- [ ] New Strava account and API application created.
-- [ ] `APP_URL` secret set to the production origin.
+- [x] `everwold.app` registered and on Cloudflare.
+- [x] New Supabase project created and migrations run.
+- [x] New Strava account and API application created.
+- [x] `APP_URL` secret set to the production origin.
+- [x] GitHub Actions deploy working.
 - [ ] Supabase Auth site URL and redirects updated.
 - [ ] Strava webhook subscription created (see `supabase/README.md`).
 - [ ] Email confirmation and password reset configured before public signup.
