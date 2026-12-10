@@ -8,6 +8,8 @@ New accounts, new deployment, no shared secrets with Wayfarer.
 - Project ref: `xmmprtmtjikfdmabdumo`
 - Project URL: `https://xmmprtmtjikfdmabdumo.supabase.co`
 - Functions: all seven deployed
+- Strava app: `305904`, linked and synced
+- Verified: 1 km manual Strava activity advanced the journey to 1.0 km
 - Strava callback domain: `xmmprtmtjikfdmabdumo.supabase.co`
 - Strava redirect URI:
   `https://xmmprtmtjikfdmabdumo.supabase.co/functions/v1/strava-callback`

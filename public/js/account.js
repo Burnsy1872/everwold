@@ -13,15 +13,16 @@ import {
   signIn,
   signOutUser,
   signUp,
-} from "./auth.js?v=4";
+} from "./auth.js?v=6";
 import {
   deleteAccount,
   disconnectStrava,
   fetchJourney,
   linkStatus,
   startStravaLink,
-} from "./strava.js?v=4";
-import { STRAVA_READY } from "./config.js?v=4";
+  syncStrava,
+} from "./strava.js?v=6";
+import { STRAVA_READY } from "./config.js?v=6";
 
 const root = document.getElementById("account");
 const authDialog = document.getElementById("auth-dialog");
@@ -45,6 +46,7 @@ const accountDelete = document.getElementById("account-delete");
 const journeyStatus = document.getElementById("journey-status");
 const stravaStatus = document.getElementById("strava-status");
 const stravaConnect = document.getElementById("strava-connect");
+const stravaSync = document.getElementById("strava-sync");
 const stravaDisconnect = document.getElementById("strava-disconnect");
 const stravaNote = document.getElementById("strava-note");
 const toastEl = document.getElementById("toast");
@@ -116,6 +118,7 @@ function renderAccountDetails() {
   journeyStatus.textContent = "Loading your journey…";
   stravaStatus.textContent = "Checking Strava…";
   stravaConnect.hidden = true;
+  stravaSync.hidden = true;
   stravaDisconnect.hidden = true;
   stravaNote.textContent = "Read-only access to your activities. Everwold never posts to Strava.";
 
@@ -124,6 +127,7 @@ function renderAccountDetails() {
       if (!STRAVA_READY) {
         stravaStatus.textContent = "Strava is not configured yet.";
         stravaConnect.hidden = true;
+        stravaSync.hidden = true;
         stravaDisconnect.hidden = true;
         stravaNote.textContent =
           "Add the new Strava client ID when the API app is ready.";
@@ -132,6 +136,7 @@ function renderAccountDetails() {
           ? `Connected as ${link.athlete_name}`
           : "Connected";
         stravaConnect.hidden = true;
+        stravaSync.hidden = false;
         stravaDisconnect.hidden = false;
         stravaNote.textContent = link.last_sync_at
           ? `Last synced ${new Date(link.last_sync_at).toLocaleString()}.`
@@ -139,6 +144,7 @@ function renderAccountDetails() {
       } else {
         stravaStatus.textContent = "Not connected";
         stravaConnect.hidden = false;
+        stravaSync.hidden = true;
         stravaDisconnect.hidden = true;
       }
 
@@ -258,6 +264,25 @@ export async function mountAccount(callback) {
     }
   });
 
+  stravaSync.addEventListener("click", async () => {
+    if (!session) return;
+    stravaSync.disabled = true;
+    try {
+      const result = await syncStrava(session);
+      toast(
+        result
+          ? `Synced ${result.synced ?? 0} activities.`
+          : "Strava sync failed.",
+      );
+      renderAccountDetails();
+      notify();
+    } catch (error) {
+      toast(error?.message ?? "Strava sync failed.");
+    } finally {
+      stravaSync.disabled = false;
+    }
+  });
+
   stravaDisconnect.addEventListener("click", async () => {
     if (!session) return;
     if (!confirm("Disconnect Strava? Your journey stays, but new activities stop syncing.")) {
@@ -275,6 +300,7 @@ export async function mountAccount(callback) {
 
   const params = new URLSearchParams(location.search);
   const strava = params.get("strava");
+  const linkedNow = strava === "linked";
   if (strava) {
     const messages = {
       linked: "Strava connected.",
@@ -293,6 +319,20 @@ export async function mountAccount(callback) {
   session = await currentSession();
   renderHeader();
   notify();
+
+  if (linkedNow && session) {
+    toast("Strava connected. Syncing…");
+    syncStrava(session)
+      .then((result) => {
+        toast(
+          result
+            ? `Strava connected. ${result.synced ?? 0} activities synced.`
+            : "Strava connected, but sync failed.",
+        );
+        notify();
+      })
+      .catch(() => toast("Strava connected, but sync failed."));
+  }
 
   onAuth((next) => {
     session = next;

@@ -15,7 +15,7 @@
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/icon-180.png" />
-    <link rel="stylesheet" href="css/base.css?v=4" />
+    <link rel="stylesheet" href="css/base.css?v=6" />
   </head>
   <body>
     <header class="site-header">
@@ -80,6 +80,9 @@
           <button class="button primary" id="strava-connect" type="button">
             Connect Strava
           </button>
+          <button class="button subtle" id="strava-sync" type="button" hidden>
+            Sync now
+          </button>
           <button class="button subtle" id="strava-disconnect" type="button" hidden>
             Disconnect Strava
           </button>
@@ -106,6 +109,6 @@
         navigator.serviceWorker.register("sw.js").catch(console.error);
       }
     </script>
-    <script type="module" src="js/app.js?v=4"></script>
+    <script type="module" src="js/app.js?v=6"></script>
   </body>
 </html>

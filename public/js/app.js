@@ -6,9 +6,9 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=4";
-import { fetchJourney } from "./strava.js?v=4";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=4";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=6";
+import { fetchJourney } from "./strava.js?v=6";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=6";
 
 const app = document.getElementById("app");
 
@@ -132,6 +132,8 @@ function renderHome() {
   const km = kmNow();
   const goal = goalKm();
   const percent = Math.min(100, Math.round((km / goal) * 100));
+  const barPercent = km > 0 ? Math.max(1, percent) : 0;
+  const percentLabel = km > 0 && percent === 0 ? "<1" : String(percent);
   const current = sceneAtKm(km);
   const linked = Boolean(journey?.strava?.linked);
   const chapters = content.scenes.filter((scene) => scene.type === "chapter");
@@ -200,9 +202,9 @@ function renderHome() {
         <span>${goal} km</span>
       </div>
       <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${km}">
-        <span style="width:${percent}%"></span>
+        <span style="width:${barPercent}%"></span>
       </div>
-      <p class="fine">${percent}% of the road home</p>
+      <p class="fine">${percentLabel}% of the road home</p>
       <div class="progress-actions">
         <button class="button primary" type="button" ${
           current ? `data-scene="${current.id}"` : "disabled"
