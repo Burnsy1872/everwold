@@ -15,6 +15,8 @@
   --body: #1e1710;
   --shadow: 0 24px 70px rgb(0 0 0 / 35%);
   --radius: 6px;
+  --paper-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  --paper-emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23785a2d' stroke-width='1.1' opacity='0.10'%3E%3Ccircle cx='100' cy='100' r='74'/%3E%3Ccircle cx='100' cy='100' r='7'/%3E%3Cpath d='M100 30 C 86 50 88 66 100 76 C 112 66 114 50 100 30 Z'/%3E%3Cpath d='M100 30 C 86 50 88 66 100 76 C 112 66 114 50 100 30 Z' transform='rotate(51.43 100 100)'/%3E%3Cpath d='M100 30 C 86 50 88 66 100 76 C 112 66 114 50 100 30 Z' transform='rotate(102.86 100 100)'/%3E%3Cpath d='M100 30 C 86 50 88 66 100 76 C 112 66 114 50 100 30 Z' transform='rotate(154.29 100 100)'/%3E%3Cpath d='M100 30 C 86 50 88 66 100 76 C 112 66 114 50 100 30 Z' transform='rotate(205.72 100 100)'/%3E%3Cpath d='M100 30 C 86 50 88 66 100 76 C 112 66 114 50 100 30 Z' transform='rotate(257.15 100 100)'/%3E%3Cpath d='M100 30 C 86 50 88 66 100 76 C 112 66 114 50 100 30 Z' transform='rotate(308.58 100 100)'/%3E%3C/g%3E%3C/svg%3E");
   --serif: "Alegreya", "EB Garamond", Georgia, "Times New Roman", serif;
   --display: "Cinzel", Georgia, serif;
   --decorative: "Cinzel Decorative", Georgia, serif;
@@ -376,19 +378,39 @@ p {
 .chapter-list,
 .scene,
 .error-card {
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 22%), transparent 18%),
+  background-color: var(--paper);
+  background-image:
+    var(--paper-noise),
+    radial-gradient(120% 90% at 50% 0%, rgb(255 255 255 / 28%), transparent 58%),
+    radial-gradient(130% 100% at 50% 100%, rgb(120 90 45 / 10%), transparent 62%),
     linear-gradient(180deg, var(--paper), var(--paper-2));
+  background-size: 160px 160px, auto, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  background-blend-mode: multiply, normal, normal, normal;
   color: var(--body);
   border-radius: var(--radius);
-  border: 1px solid rgb(120 90 45 / 30%);
-  box-shadow: var(--shadow);
+  border: 1px solid rgb(120 90 45 / 34%);
+  box-shadow:
+    0 28px 80px rgb(0 0 0 / 42%),
+    0 0 110px rgb(199 154 75 / 7%),
+    inset 0 0 0 1px rgb(255 255 255 / 22%),
+    inset 0 0 90px rgb(120 90 45 / 8%);
 }
 
 .prologue-card {
   max-width: 860px;
   margin: 0 auto;
   padding: clamp(1.4rem, 4vw, 3.4rem);
+  background-image:
+    var(--paper-emblem),
+    var(--paper-noise),
+    radial-gradient(120% 90% at 50% 0%, rgb(255 255 255 / 28%), transparent 58%),
+    radial-gradient(130% 100% at 50% 100%, rgb(120 90 45 / 10%), transparent 62%),
+    linear-gradient(180deg, var(--paper), var(--paper-2));
+  background-size: 300px 300px, 160px 160px, auto, auto, auto;
+  background-position: right 18px top 18px, 0 0, 0 0, 0 0, 0 0;
+  background-repeat: no-repeat, repeat, no-repeat, no-repeat, no-repeat;
+  background-blend-mode: normal, multiply, normal, normal, normal;
 }
 
 .prologue-card h2 {
@@ -587,9 +609,21 @@ p {
 }
 
 .scene-art {
+  position: relative;
   margin: 0;
   display: block;
   line-height: 0;
+}
+
+.scene-art::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 90px;
+  background: linear-gradient(180deg, transparent, var(--paper));
+  pointer-events: none;
 }
 
 .scene-art img {
@@ -619,6 +653,10 @@ p {
   max-width: 780px;
   margin: 0 auto;
   padding: 1.2rem clamp(1.2rem, 5vw, 2.6rem) 0.5rem;
+  background-image: var(--paper-emblem);
+  background-repeat: no-repeat;
+  background-position: right -36px top -10px;
+  background-size: 300px 300px;
 }
 
 .scene-body p {
@@ -660,6 +698,7 @@ p {
   padding: 1.4rem 1.6rem;
   border-radius: 4px;
   border: 1px solid rgb(120 90 45 / 25%);
+  box-shadow: inset 0 0 30px rgb(120 90 45 / 5%);
 }
 
 .scene-insert.journal {
@@ -875,6 +914,10 @@ p {
 
   .scene-art img {
     max-height: 260px;
+  }
+
+  .scene-art::after {
+    height: 55px;
   }
 
   .scene-insert {
