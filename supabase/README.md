@@ -10,6 +10,7 @@ Open **SQL Editor** and run, in order:
 
 1. `migrations/0001_init.sql`
 2. `migrations/0002_grants.sql`
+3. `migrations/0003_realtime.sql`
 
 This creates:
 
@@ -56,6 +57,7 @@ Set `verify_jwt` per function:
 | `strava-callback` | `false` | Strava redirects with no Supabase token. |
 | `strava-webhook` | `false` | Strava signs with its own verify token. |
 | `strava-sync-all` | `false` | Scheduled job sends `x-cron-secret`. |
+| `strava-subscribe` | `false` | One-time webhook setup; sends `x-cron-secret`. |
 | `strava-sync` | `true` | Called by the signed-in browser. |
 | `strava-disconnect` | `true` | Called by the signed-in browser. |
 | `journey` | `true` | Reads the signed-in athlete's data. |
@@ -67,6 +69,7 @@ Deploy from the Supabase CLI or the dashboard. Example:
 supabase functions deploy strava-callback --no-verify-jwt
 supabase functions deploy strava-webhook --no-verify-jwt
 supabase functions deploy strava-sync-all --no-verify-jwt
+supabase functions deploy strava-subscribe --no-verify-jwt
 supabase functions deploy strava-sync
 supabase functions deploy strava-disconnect
 supabase functions deploy journey
@@ -85,22 +88,33 @@ application. Use:
 
 ## 5. Strava webhook subscription
 
-After deploying, create one push subscription. This is a one-time call:
+Deploy `strava-subscribe`, then call it once with the cron secret:
 
 ```powershell
-curl.exe -X POST https://www.strava.com/api/v3/push_subscriptions `
-  -F client_id=YOUR_STRAVA_CLIENT_ID `
-  -F client_secret=YOUR_STRAVA_CLIENT_SECRET `
-  -F callback_url=https://<project-ref>.supabase.co/functions/v1/strava-webhook `
-  -F verify_token=YOUR_STRAVA_WEBHOOK_VERIFY_TOKEN
+curl.exe -X POST `
+  -H "x-cron-secret: <CRON_SECRET>" `
+  https://<project-ref>.supabase.co/functions/v1/strava-subscribe
 ```
 
-Strava immediately sends a GET validation request. The function answers with
-`hub.challenge` when the token matches.
+It creates the push subscription (or returns the existing one) and prints the
+subscription id. This keeps the Strava client secret inside Supabase.
 
-## 6. Daily sync (optional for the private alpha)
+Strava immediately sends a GET validation request to `strava-webhook`; the
+function answers with `hub.challenge` when the verify token matches.
 
-Use pg_cron + pg_net, or any scheduler that can POST with the cron secret:
+## 6. Freshness and daily sync
+
+The app updates through four layers:
+
+- **Webhook:** activity create/update/delete events call `strava-webhook`.
+- **Realtime:** `migrations/0003_realtime.sql` publishes `activities`; open
+  pages re-fetch the journey when rows change.
+- **On open:** if `last_sync_at` is older than 15 minutes, the browser calls
+  `strava-sync`.
+- **Daily backstop:** pg_cron calls `strava-sync-all` at 05:15 UTC, covering any
+  missed webhook.
+
+The daily job is:
 
 ```sql
 select cron.schedule(
@@ -118,9 +132,6 @@ select cron.schedule(
   $$
 );
 ```
-
-The browser also calls `strava-sync` on open when the link is stale, so the
-alpha works without the cron.
 
 ## 7. RLS model
 

@@ -6,9 +6,10 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=8";
-import { fetchJourney } from "./strava.js?v=8";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=8";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=9";
+import { fetchJourney } from "./strava.js?v=9";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=9";
+import { supabase } from "./auth.js?v=9";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -19,6 +20,8 @@ let session = null;
 let journey = null;
 let view = "home";
 let sceneId = null;
+let activityChannel = null;
+let realtimeTimer = null;
 
 const sceneById = new Map();
 const distanceScenes = [];
@@ -305,9 +308,39 @@ async function refreshJourney() {
   }
 }
 
+function subscribeToActivities(nextSession) {
+  if (activityChannel) {
+    supabase.removeChannel(activityChannel);
+    activityChannel = null;
+  }
+  if (!nextSession) return;
+
+  activityChannel = supabase
+    .channel(`everwold-activities:${nextSession.user.id}`)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "activities",
+        filter: `user_id=eq.${nextSession.user.id}`,
+      },
+      () => {
+        clearTimeout(realtimeTimer);
+        realtimeTimer = setTimeout(() => {
+          refreshJourney().then(() => {
+            if (view === "home") render();
+          });
+        }, 350);
+      },
+    )
+    .subscribe();
+}
+
 async function handleSession(next) {
   session = next;
   await refreshJourney();
+  subscribeToActivities(session);
   render();
 }
 

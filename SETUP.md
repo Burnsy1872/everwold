@@ -9,8 +9,11 @@ New accounts, new deployment, no shared secrets with Wayfarer.
 - Project URL: `https://xmmprtmtjikfdmabdumo.supabase.co`
 - Production: `https://everwold.app`
 - Worker: `everwold` · `https://everwold.scott-505.workers.dev`
-- Functions: all seven deployed
+- Functions: all eight deployed
 - Strava app: `305904`, linked and synced
+- Webhook subscription: `396976`
+- Realtime: enabled on `activities`
+- Daily sync: `everwold-strava-sync`, 05:15 UTC
 - Verified: 1 km manual Strava activity advanced the journey to 1.0 km
 - Strava callback domain: `xmmprtmtjikfdmabdumo.supabase.co`
 - Strava redirect URI:

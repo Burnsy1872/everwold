@@ -5,8 +5,8 @@
  * row and redirects to Strava. The edge function does the exchange.
  */
 
-import { supabase } from "./auth.js?v=8";
-import { SUPABASE_URL, SUPABASE_ANON_KEY, STRAVA_CLIENT_ID } from "./config.js?v=8";
+import { supabase } from "./auth.js?v=9";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, STRAVA_CLIENT_ID } from "./config.js?v=9";
 
 const CALLBACK = `${SUPABASE_URL}/functions/v1/strava-callback`;
 const AUTH_HEADERS = (session) => ({

@@ -13,7 +13,7 @@ import {
   signIn,
   signOutUser,
   signUp,
-} from "./auth.js?v=8";
+} from "./auth.js?v=9";
 import {
   deleteAccount,
   disconnectStrava,
@@ -21,8 +21,8 @@ import {
   linkStatus,
   startStravaLink,
   syncStrava,
-} from "./strava.js?v=8";
-import { STRAVA_READY } from "./config.js?v=8";
+} from "./strava.js?v=9";
+import { STRAVA_READY } from "./config.js?v=9";
 
 const root = document.getElementById("account");
 const authDialog = document.getElementById("auth-dialog");
@@ -167,6 +167,20 @@ export async function openAccount() {
   renderAccountDetails();
   if (typeof accountDialog.showModal === "function") accountDialog.showModal();
   else accountDialog.setAttribute("open", "");
+}
+
+async function maybeSync(session) {
+  if (!session) return false;
+  const link = await linkStatus(session);
+  if (!link || link.deauthorized_at) return false;
+
+  const stale =
+    !link.last_sync_at ||
+    Date.now() - Date.parse(link.last_sync_at) > 15 * 60 * 1000;
+  if (!stale) return false;
+
+  await syncStrava(session);
+  return true;
 }
 
 async function submitAuth(event) {
@@ -332,6 +346,14 @@ export async function mountAccount(callback) {
         notify();
       })
       .catch(() => toast("Strava connected, but sync failed."));
+  }
+
+  if (!linkedNow) {
+    maybeSync(session)
+      .then((didSync) => {
+        if (didSync) notify();
+      })
+      .catch((error) => console.warn("Strava sync on open failed", error));
   }
 
   onAuth((next) => {
