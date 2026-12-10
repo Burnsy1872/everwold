@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --ink: #17140e;
   --forest: #10170f;
   --forest-2: #1a2417;
@@ -12,7 +12,7 @@
   --blue: #7fa7b8;
   --ember: #b8643b;
   --muted: #6f6553;
-  --body: #2a241a;
+  --body: #1e1710;
   --shadow: 0 24px 70px rgb(0 0 0 / 35%);
   --radius: 6px;
   --serif: "Alegreya", "EB Garamond", Georgia, "Times New Roman", serif;
@@ -623,6 +623,7 @@ p {
 
 .scene-body p {
   font-size: clamp(1.12rem, 1.4vw, 1.28rem);
+  font-weight: 600;
   line-height: 1.72;
   margin: 0 0 0.9em;
 }
@@ -679,7 +680,8 @@ p {
 }
 
 .scene-insert p {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
+  font-weight: 600;
   line-height: 1.7;
 }
 
