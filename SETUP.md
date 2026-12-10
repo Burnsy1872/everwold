@@ -18,16 +18,28 @@ Wayfarer’s setup notes say Strava allows one API application per account, so u
 a separate Strava account for Everwold. This also keeps rate limits and branding
 separate.
 
+**Cost note:** Strava’s developer docs state that a **Strava subscription is a
+prerequisite for creating an API application**. The subscription must be on the
+new account. New apps start in single-player mode (only your own account can
+authenticate); you can upgrade to 10 athletes from the API dashboard, and submit
+for review after that.
+
+**Order tip:** create the Supabase project first (section 2) so you know the
+project ref and can set the callback domain correctly. If you create the Strava
+app first, set the callback domain to `localhost` and change it after Supabase
+exists.
+
 1. Create the new Strava account (use an email you control).
-2. Go to <https://www.strava.com/settings/api>.
-3. Create an application:
+2. Subscribe to Strava on that account.
+3. Go to <https://www.strava.com/settings/api>.
+4. Create an application:
    - **Application name:** Everwold
    - **Category:** Other
    - **Website:** `https://everwold.app`
    - **Authorization Callback Domain:** `<project-ref>.supabase.co`
      (the Supabase project ref, not the full URL)
-4. Note the **Client ID** and **Client Secret**.
-5. The consent screen should say Everwold, not Wayfarer.
+5. Note the **Client ID** and **Client Secret**.
+6. The consent screen should say Everwold, not Wayfarer.
 
 ## 2. Supabase
 

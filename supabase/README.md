@@ -76,7 +76,8 @@ supabase functions deploy delete-account
 ## 4. Strava application
 
 Create the **new Strava account** and its API application (see the root
-`SETUP.md`). Use:
+`SETUP.md`). A Strava subscription is required on the account that owns the API
+application. Use:
 
 - **Authorization Callback Domain:** `<project-ref>.supabase.co`
 - **Redirect URI used by the app:**

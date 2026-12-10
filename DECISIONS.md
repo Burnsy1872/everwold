@@ -78,7 +78,7 @@ later if it proves useful.
 | Domain | `everwold.app` (registry check: likely available; confirm at registrar) | Chosen |
 | Backend | New Supabase project, EU West / Ireland | Proposed |
 | Database | New schema, RLS on every table | Proposed |
-| Strava | **New Strava account** with its own API application | Proposed |
+| Strava | **New Strava account** with its own subscription and API application | Proposed |
 | Strava callback | New Supabase edge function URL | Proposed |
 | Secrets | Strava client secret and service role only in Supabase env | Locked |
 | Content | Compiler turns the package into a typed scene model | Proposed |
