@@ -6,9 +6,9 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=3";
-import { fetchJourney } from "./strava.js?v=3";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=3";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=4";
+import { fetchJourney } from "./strava.js?v=4";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=4";
 
 const app = document.getElementById("app");
 
