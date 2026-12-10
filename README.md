@@ -8,10 +8,10 @@ woodland fantasy. One story per account. No leaderboards.
 
 ## Status
 
-**Phase 2 — Supabase, Strava and the local loop are live.** Phase 1 content
-model approved. Sign-up, journey data, Strava consent, token storage, activity
-sync, account deletion and the reader have been verified end to end. Wayfarer is
-untouched. Cloudflare and `everwold.app` are still pending.
+**Phase 2 — live at <https://everwold.app>.** Phase 1 content model approved.
+Supabase, Strava, Cloudflare and the local loop are working end to end. Auth,
+journey data, Strava consent, activity sync, account deletion and the reader
+have been verified. Wayfarer is untouched.
 
 - [Phase 0 decisions](DECISIONS.md)
 - [Setup guide](SETUP.md)

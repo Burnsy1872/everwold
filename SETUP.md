@@ -7,6 +7,8 @@ New accounts, new deployment, no shared secrets with Wayfarer.
 - Supabase project: `everwold`
 - Project ref: `xmmprtmtjikfdmabdumo`
 - Project URL: `https://xmmprtmtjikfdmabdumo.supabase.co`
+- Production: `https://everwold.app`
+- Worker: `everwold` · `https://everwold.scott-505.workers.dev`
 - Functions: all seven deployed
 - Strava app: `305904`, linked and synced
 - Verified: 1 km manual Strava activity advanced the journey to 1.0 km
