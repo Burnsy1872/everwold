@@ -133,7 +133,7 @@ production URL to Supabase Auth redirects.
 - [x] New Strava account and API application created.
 - [x] `APP_URL` secret set to the production origin.
 - [x] GitHub Actions deploy working.
-- [ ] Supabase Auth site URL and redirects updated.
+- [x] Supabase Auth site URL and redirects updated.
 - [ ] Strava webhook subscription created (see `supabase/README.md`).
 - [ ] Email confirmation and password reset configured before public signup.
 - [ ] Privacy policy, terms and data-controller contact added.
