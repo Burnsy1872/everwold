@@ -13,7 +13,7 @@ import {
   signIn,
   signOutUser,
   signUp,
-} from "./auth.js?v=6";
+} from "./auth.js?v=8";
 import {
   deleteAccount,
   disconnectStrava,
@@ -21,8 +21,8 @@ import {
   linkStatus,
   startStravaLink,
   syncStrava,
-} from "./strava.js?v=6";
-import { STRAVA_READY } from "./config.js?v=6";
+} from "./strava.js?v=8";
+import { STRAVA_READY } from "./config.js?v=8";
 
 const root = document.getElementById("account");
 const authDialog = document.getElementById("auth-dialog");
@@ -106,7 +106,7 @@ function renderHeader() {
   const button = document.createElement("button");
   button.className = "account-button";
   button.type = "button";
-  button.setAttribute("aria-label", "Account menu");
+  button.setAttribute("aria-haspopup", "dialog");
   button.textContent = displayName(session);
   button.addEventListener("click", () => openAccount());
   root.append(button);

@@ -6,11 +6,13 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=6";
-import { fetchJourney } from "./strava.js?v=6";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=6";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=8";
+import { fetchJourney } from "./strava.js?v=8";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=8";
 
 const app = document.getElementById("app");
+const readingProgress = document.getElementById("reading-progress");
+const readingBar = readingProgress?.querySelector("span");
 
 let content = null;
 let session = null;
@@ -259,11 +261,14 @@ function render() {
     }
     document.title = `${scene.title} — Everwold`;
     app.innerHTML = renderScene(scene);
+    readingProgress.hidden = false;
     window.scrollTo({ top: 0, behavior: "instant" });
+    requestAnimationFrame(updateReadingProgress);
     return;
   }
 
   document.title = "Everwold — Book I: The Long Road Home";
+  readingProgress.hidden = true;
   app.innerHTML = renderHome();
 }
 
@@ -278,6 +283,13 @@ function goHome() {
   sceneId = null;
   render();
   window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function updateReadingProgress() {
+  if (!readingBar || !readingProgress || readingProgress.hidden) return;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const percent = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+  readingBar.style.width = `${percent}%`;
 }
 
 async function refreshJourney() {
@@ -330,6 +342,9 @@ app.addEventListener("click", (event) => {
     goHome();
   }
 });
+
+window.addEventListener("scroll", updateReadingProgress, { passive: true });
+window.addEventListener("resize", updateReadingProgress);
 
 async function main() {
   try {
