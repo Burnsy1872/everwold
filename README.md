@@ -34,6 +34,12 @@ The creative handover package (v1.6) is copied read-only into
 `content/source/`. The compiler turns it into `content/build/content.json`.
 `scripts/sync_public.py` copies the model and app-facing art into `public/`.
 
+## Deployment
+
+Every push to `main` deploys the static site to the Cloudflare Worker `everwold`
+through GitHub Actions (`.github/workflows/deploy.yml`). The custom domain is
+`https://everwold.app`.
+
 ## Local preview
 
 ```powershell
