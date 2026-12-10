@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.0",
+  "content_version": "0.1",
+  "status": "design draft",
+  "canon": "v1.0",
+  "source_files": [
+    "Everwold_Master_Manuscript_v0.4.md",
+    "Everwold_Story_Bible_v0.1.md",
+    "Everwold_Master_Milestones_v0.2.json",
+    "Everwold_Branching_Choices_v0.1.json"
+  ],
+  "rules": {
+    "grant": "on completion of referenced story scene, not distance sync alone",
+    "idempotency_key": [
+      "adventure_id",
+      "collectable_id"
+    ],
+    "choices_required": false,
+    "choice_rewards": "optional journal reflections only; never physical items",
+    "historical_records_persist": true,
+    "distance_effect": 0,
+    "capacity_limit": null,
+    "replay_mutates_inventory": false,
+    "spoilers": "hide locked names and art",
+    "memory_is_physical_inventory": false,
+    "gifted_is_physical_inventory": false,
+    "home_collection_is_physical_backpack": false
+  },
+  "collectables": [
+    {
+      "id": "EW_B01_COL_FEATHER",
+      "name": "Woodland feather",
+      "category": "gift",
+      "unlock_milestone_id": "EW_B01_CH02",
+      "distance_km": 25,
+      "description": "A little feather from the first days together, later given to Corvin in friendship.",
+      "art_brief": "Small ordinary woodland feather, muted brown and cream; not a raven feather.",
+      "required_choice": false,
+      "transition": {
+        "milestone_id": "EW_B01_CH13",
+        "status": "gifted"
+      }
+    },
+    {
+      "id": "EW_B01_COL_PEBBLE",
+      "name": "Smooth pebble",
+      "category": "memory",
+      "unlock_milestone_id": "EW_B01_CH02",
+      "distance_km": 25,
+      "description": "An unusually smooth pebble that caught Pip’s attention. Its later whereabouts are not established.",
+      "art_brief": "Small rounded grey pebble.",
+      "required_choice": false
+    },
+    {
+      "id": "EW_B01_COL_NATURAL_ACORN",
+      "name": "Tiny hat acorn",
+      "category": "memory",
+      "unlock_milestone_id": "EW_B01_CH02",
+      "distance_km": 25,
+      "description": "A natural acorn shaped rather like a tiny hat. Not the carved gift from Mosswick.",
+      "art_brief": "Natural acorn with distinctive cap.",
+      "required_choice": false
+    },
+    {
+      "id": "EW_B01_COL_WOODEN_ACORN",
+      "name": "Wooden acorn",
+      "category": "keepsake",
+      "unlock_milestone_id": "EW_B01_CH03",
+      "distance_km": 50,
+      "description": "A gift from a young squirrel in Mosswick, remembering the kindness of strangers.",
+      "art_brief": "Tiny hand-carved wooden acorn.",
+      "required_choice": false,
+      "transition": {
+        "milestone_id": "EW_B01_CH21",
+        "status": "home_collection"
+      }
+    },
+    {
+      "id": "EW_B01_COL_BRONZE_LEAF",
+      "name": "Bronze leaf pendant",
+      "category": "keepsake",
+      "unlock_milestone_id": "EW_B01_CH06",
+      "distance_km": 125,
+      "description": "Found among the ruins along the ancient road. A little reminder of those who travelled before.",
+      "art_brief": "Weathered bronze leaf pendant, no glow.",
+      "required_choice": false,
+      "transition": {
+        "milestone_id": "EW_B01_CH21",
+        "status": "home_collection"
+      }
+    },
+    {
+      "id": "EW_B01_COL_BOAT",
+      "name": "Three-seat wooden boat",
+      "category": "keepsake",
+      "unlock_milestone_id": "EW_B01_CH09",
+      "distance_km": 200,
+      "description": "Rowan earned this little boat for Pip by repairing a railing in Reedhaven. Three seats for three friends.",
+      "art_brief": "Miniature carved wooden boat with exactly three seats.",
+      "required_choice": false,
+      "transition": {
+        "milestone_id": "EW_B01_CH21",
+        "status": "home_collection"
+      }
+    },
+    {
+      "id": "EW_B01_COL_TOKEN",
+      "name": "Traveller’s token",
+      "category": "keepsake",
+      "unlock_milestone_id": "EW_B01_CH11",
+      "distance_km": 250,
+      "description": "A bronze disc from the Sunken City, bearing seven leaves. A reminder that someone may be waiting for you. It is not magical.",
+      "art_brief": "Weathered circular bronze disc with seven-leaf emblem, no glow.",
+      "required_choice": false,
+      "transition": {
+        "milestone_id": "EW_B01_CH21",
+        "status": "home_collection"
+      }
+    },
+    {
+      "id": "EW_B01_COL_CAIRN",
+      "name": "A stone for someone",
+      "category": "memory",
+      "unlock_milestone_id": "EW_B01_CH12",
+      "distance_km": 275,
+      "description": "The companions leave stones at a remembrance cairn. Pip remembers her mother.",
+      "art_brief": "Small cairn of ordinary stones, no magical effects.",
+      "required_choice": false
+    },
+    {
+      "id": "EW_B01_COL_LANTERN",
+      "name": "A light for home",
+      "category": "memory",
+      "unlock_milestone_id": "EW_B01_CH19",
+      "distance_km": 450,
+      "description": "A shared brass lantern dedicated to those waiting at home and to Hazel.",
+      "art_brief": "Warm brass lantern with ordinary flame.",
+      "required_choice": false
+    },
+    {
+      "id": "EW_B01_COL_FOXES",
+      "name": "Two little foxes",
+      "category": "memory",
+      "unlock_milestone_id": "EW_B01_CH21",
+      "distance_km": 500,
+      "description": "Rowan gives Finn and Rosie the wooden foxes he carved along the journey.",
+      "art_brief": "Two small hand-carved wooden foxes, distinct sizes.",
+      "required_choice": false
+    }
+  ],
+  "choice_reflections": [
+    {
+      "choice_id": "EW_B01_CHOICE_010",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "The gentle sound of water."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "A tiny mark on a very big map."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_035",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "A peaceful moment beside the brook."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "Doctor Pip has a very serious practice."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_055",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "Remember the warmth of Mosswick."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "Remember the little wooden acorn."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_085",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "Kindness can lighten a load."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "It is all right to accept help."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_110",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "Rain upon the leaves."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "A cloak with rather limited seating."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_145",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "A fond memory of Hazel."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "Questions are part of exploring."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_155",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "Six lit stones and one dark stone."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "Why did the seventh remain dark?"
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_185",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "Friends helped when I was frightened."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "Even muddy days can hold laughter."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_230",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "A welcome for our fourth companion."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "Sometimes company needs no words."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_260",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "An imagined traveller, not a known owner."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "Someone waiting for a traveller."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_265",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "Help freely offered."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "A team learning to trust."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_285",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "Imagining roads from the sky."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "Imagining the forest from above."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_315",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "Remember the road already travelled."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "A different view of familiar things."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_330",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "A wish for courage."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "A wish for comfort."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_360",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "A smile shared over a memory."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "A quiet moment for Hazel."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_385",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "Progress at a comfortable pace."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "Rest is part of the journey."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_405",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "A familiar taste in the Greenvale."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "A small treat shared three ways."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_430",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "Remember those still missing."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "Hope for the families still waiting."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_440",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "Kindness along the road."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "Friendship along the road."
+        }
+      ]
+    },
+    {
+      "choice_id": "EW_B01_CHOICE_485",
+      "options": [
+        {
+          "option_id": "a",
+          "journal_note": "Stories of wonderful places."
+        },
+        {
+          "option_id": "b",
+          "journal_note": "Stories of kindness."
+        }
+      ]
+    }
+  ]
+}

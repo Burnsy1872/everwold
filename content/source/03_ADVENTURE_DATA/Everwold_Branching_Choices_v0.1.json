@@ -1,0 +1,478 @@
+{
+  "schema_version": "1.0",
+  "status": "draft awaiting approval",
+  "source": "Everwold_Master_Milestones_v0.2.json",
+  "rules": {
+    "skip_allowed": true,
+    "skip_effect": "none",
+    "distance_effect": 0,
+    "canon_effect": "none",
+    "reward_effect": "none",
+    "journal_scope": "optional player reflection, separate from locked Pip journal",
+    "replay": "preview alternatives without changing saved choice",
+    "save_key": "adventure_id + choice_id",
+    "next_milestone": "never blocked by choice"
+  },
+  "choices": [
+    {
+      "id": "EW_B01_CHOICE_010",
+      "milestone_id": "EW_B01_EN010",
+      "distance_km": 10,
+      "act": 1,
+      "prompt": "What would you encourage Pip to notice?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Listen to the spring",
+          "response": "Pip closed her eyes. “Much nicer than thunder.”",
+          "journal_note": "The gentle sound of water."
+        },
+        {
+          "id": "b",
+          "label": "Study Bramble’s map",
+          "response": "Pip peered at the little mark. “Even tiny places matter, then?”",
+          "journal_note": "A tiny mark on a very big map."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_035",
+      "milestone_id": "EW_B01_EN035",
+      "distance_km": 35,
+      "act": 1,
+      "prompt": "How shall the companions spend their rest?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Enjoy the quiet",
+          "response": "Pip settled beside the brook. For once, she had no questions.",
+          "journal_note": "A peaceful moment beside the brook."
+        },
+        {
+          "id": "b",
+          "label": "Share a little joke",
+          "response": "“My patients are very well behaved,” Pip announced. Rowan raised an eyebrow.",
+          "journal_note": "Doctor Pip has a very serious practice."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_055",
+      "milestone_id": "EW_B01_EN055",
+      "distance_km": 55,
+      "act": 1,
+      "prompt": "What kindness should Pip remember?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "A warm welcome",
+          "response": "“I hope our bakery always feels welcoming,” Pip said.",
+          "journal_note": "Remember the warmth of Mosswick."
+        },
+        {
+          "id": "b",
+          "label": "A gift from a stranger",
+          "response": "Pip turned the acorn over. “Little things can mean rather a lot.”",
+          "journal_note": "Remember the little wooden acorn."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_085",
+      "milestone_id": "EW_B01_EN085",
+      "distance_km": 85,
+      "act": 1,
+      "prompt": "What should Pip say about sharing the load?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Thank Bramble",
+          "response": "“That was kind of you,” Pip told Bramble. “A small thing, lass.”",
+          "journal_note": "Kindness can lighten a load."
+        },
+        {
+          "id": "b",
+          "label": "Encourage Rowan",
+          "response": "“You don’t have to carry everything,” Pip told Rowan. He gave her a grateful smile.",
+          "journal_note": "It is all right to accept help."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_110",
+      "milestone_id": "EW_B01_EN110",
+      "distance_km": 110,
+      "act": 2,
+      "prompt": "How should Pip pass the time under the branches?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Count the raindrops",
+          "response": "She counted to twelve before losing track entirely.",
+          "journal_note": "Rain upon the leaves."
+        },
+        {
+          "id": "b",
+          "label": "Make Rowan laugh",
+          "response": "“Perhaps you need a bigger cloak,” Pip suggested. Rowan laughed.",
+          "journal_note": "A cloak with rather limited seating."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_145",
+      "milestone_id": "EW_B01_EN145",
+      "distance_km": 145,
+      "act": 2,
+      "prompt": "What should Pip say to Bramble?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Hazel sounds wonderful",
+          "response": "“She was, lass,” Bramble replied softly.",
+          "journal_note": "A fond memory of Hazel."
+        },
+        {
+          "id": "b",
+          "label": "I like asking questions too",
+          "response": "“I had noticed,” Bramble said, with a twinkle in his eye.",
+          "journal_note": "Questions are part of exploring."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_155",
+      "milestone_id": "EW_B01_EN155",
+      "distance_km": 155,
+      "act": 2,
+      "prompt": "What should the player preserve in the adventure journal?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Sketch of the seven stones",
+          "response": "Pip added a little border around her drawing.",
+          "journal_note": "Six lit stones and one dark stone."
+        },
+        {
+          "id": "b",
+          "label": "Question about the silent stone",
+          "response": "Pip wrote a question beside the empty shape and left it unanswered.",
+          "journal_note": "Why did the seventh remain dark?"
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_185",
+      "milestone_id": "EW_B01_EN185",
+      "distance_km": 185,
+      "act": 2,
+      "prompt": "How should Pip remember the marsh?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Remember the rescue",
+          "response": "Pip glanced at her friends. She was glad they had been there.",
+          "journal_note": "Friends helped when I was frightened."
+        },
+        {
+          "id": "b",
+          "label": "Remember the laughter",
+          "response": "“An entire field,” Pip repeated, giggling again.",
+          "journal_note": "Even muddy days can hold laughter."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_230",
+      "milestone_id": "EW_B01_EN230",
+      "distance_km": 230,
+      "act": 3,
+      "prompt": "How should Pip welcome Corvin?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Offer conversation",
+          "response": "“You can tell us a story sometime,” Pip said. Corvin inclined his head.",
+          "journal_note": "A welcome for our fourth companion."
+        },
+        {
+          "id": "b",
+          "label": "Respect his quiet",
+          "response": "Pip settled by the fire and let Corvin enjoy his branch.",
+          "journal_note": "Sometimes company needs no words."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_260",
+      "milestone_id": "EW_B01_EN260",
+      "distance_km": 260,
+      "act": 3,
+      "prompt": "What does the traveller’s token make you think of?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Someone travelling home",
+          "response": "Pip imagined a traveller eager to see a familiar doorway.",
+          "journal_note": "An imagined traveller, not a known owner."
+        },
+        {
+          "id": "b",
+          "label": "Someone waiting at home",
+          "response": "Pip thought of Mother and tucked the token away.",
+          "journal_note": "Someone waiting for a traveller."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_265",
+      "milestone_id": "EW_B01_EN265",
+      "distance_km": 265,
+      "act": 3,
+      "prompt": "What should Rowan say after helping Bramble?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Any time, old friend",
+          "response": "“Much appreciated,” Bramble replied.",
+          "journal_note": "Help freely offered."
+        },
+        {
+          "id": "b",
+          "label": "We make a good team",
+          "response": "“Aye,” Bramble said. “We rather do.”",
+          "journal_note": "A team learning to trust."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_285",
+      "milestone_id": "EW_B01_EN285",
+      "distance_km": 285,
+      "act": 3,
+      "prompt": "What would Pip imagine seeing from above?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "The winding roads",
+          "response": "“All those roads must look like ribbons,” Pip mused.",
+          "journal_note": "Imagining roads from the sky."
+        },
+        {
+          "id": "b",
+          "label": "The woodland canopy",
+          "response": "“Imagine seeing the tops of all those trees!” Pip exclaimed.",
+          "journal_note": "Imagining the forest from above."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_315",
+      "milestone_id": "EW_B01_EN315",
+      "distance_km": 315,
+      "act": 4,
+      "prompt": "What should the player reflect on?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "How far we have come",
+          "response": "Pip looked back. “We’ve done rather a lot, haven’t we?”",
+          "journal_note": "Remember the road already travelled."
+        },
+        {
+          "id": "b",
+          "label": "How perspectives change",
+          "response": "Pip studied the valley. “Things do look different from up here.”",
+          "journal_note": "A different view of familiar things."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_330",
+      "milestone_id": "EW_B01_EN330",
+      "distance_km": 330,
+      "act": 4,
+      "prompt": "Who do you hope finds the shelter note?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "A frightened traveller",
+          "response": "Pip hoped the words might make someone feel less alone.",
+          "journal_note": "A wish for courage."
+        },
+        {
+          "id": "b",
+          "label": "A weary traveller",
+          "response": "Pip hoped someone would find a little comfort before continuing.",
+          "journal_note": "A wish for comfort."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_360",
+      "milestone_id": "EW_B01_EN360",
+      "distance_km": 360,
+      "act": 4,
+      "prompt": "How should Pip respond to Bramble’s memory?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Share a smile",
+          "response": "Pip smiled back, glad to see him happy.",
+          "journal_note": "A smile shared over a memory."
+        },
+        {
+          "id": "b",
+          "label": "Give him a quiet moment",
+          "response": "Pip let the silence remain. Some memories needed no questions.",
+          "journal_note": "A quiet moment for Hazel."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_385",
+      "milestone_id": "EW_B01_EN385",
+      "distance_km": 385,
+      "act": 4,
+      "prompt": "How should the companions approach the next stretch?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "Take their time",
+          "response": "“No hurry,” Rowan said. Bramble was grateful.",
+          "journal_note": "Progress at a comfortable pace."
+        },
+        {
+          "id": "b",
+          "label": "Pause and enjoy the view",
+          "response": "Pip pointed out the view while they rested a little longer.",
+          "journal_note": "Rest is part of the journey."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_405",
+      "milestone_id": "EW_B01_EN405",
+      "distance_km": 405,
+      "act": 5,
+      "prompt": "What should Pip remember about the honey cake?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "The taste of home",
+          "response": "“Mother would like these,” Pip said.",
+          "journal_note": "A familiar taste in the Greenvale."
+        },
+        {
+          "id": "b",
+          "label": "The joy of sharing",
+          "response": "Pip looked at the three little pieces and smiled.",
+          "journal_note": "A small treat shared three ways."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_430",
+      "milestone_id": "EW_B01_EN430",
+      "distance_km": 430,
+      "act": 5,
+      "prompt": "How would you honour the missing crew?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "A quiet remembrance",
+          "response": "The companions walked in thoughtful silence for a while.",
+          "journal_note": "Remember those still missing."
+        },
+        {
+          "id": "b",
+          "label": "A hope for their families",
+          "response": "Pip hoped that good news would reach those waiting, too.",
+          "journal_note": "Hope for the families still waiting."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_440",
+      "milestone_id": "EW_B01_EN440",
+      "distance_km": 440,
+      "act": 5,
+      "prompt": "What should the adventure journal celebrate?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "The kindness of strangers",
+          "response": "Looking back, Pip thought of all the kindness they had received.",
+          "journal_note": "Kindness along the road."
+        },
+        {
+          "id": "b",
+          "label": "The strength of friendship",
+          "response": "Looking back, Pip was glad they had never had to face the road alone.",
+          "journal_note": "Friendship along the road."
+        }
+      ]
+    },
+    {
+      "id": "EW_B01_CHOICE_485",
+      "milestone_id": "EW_B01_EN485",
+      "distance_km": 485,
+      "act": 5,
+      "prompt": "What story would you tell first at home?",
+      "placement": "after_encounter",
+      "optional": true,
+      "options": [
+        {
+          "id": "a",
+          "label": "The wonderful places",
+          "response": "Pip imagined telling Mother about the mountains and forests.",
+          "journal_note": "Stories of wonderful places."
+        },
+        {
+          "id": "b",
+          "label": "The friends who helped",
+          "response": "Pip imagined telling Mother about all the kind travellers they had met.",
+          "journal_note": "Stories of kindness."
+        }
+      ]
+    }
+  ]
+}

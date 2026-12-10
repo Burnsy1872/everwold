@@ -1,0 +1,73 @@
+/* Network-first: online always gets current files; offline serves the last good
+   copy. Only same-origin GETs are cached; Supabase and Strava are left alone. */
+
+const CACHE = "everwold-v1";
+
+const SHELL = [
+  "./",
+  "index.html",
+  "css/base.css?v=1",
+  "js/config.js?v=1",
+  "js/auth.js?v=1",
+  "js/strava.js?v=1",
+  "js/account.js?v=1",
+  "js/app.js?v=1",
+  "data/content.json",
+  "assets/fonts/fonts.css",
+  "assets/fonts/cinzel-600.woff2",
+  "assets/fonts/cinzel-700.woff2",
+  "assets/fonts/cinzel-decorative-700.woff2",
+  "assets/fonts/eb-garamond-400.woff2",
+  "assets/fonts/eb-garamond-400-italic.woff2",
+  "assets/fonts/eb-garamond-600.woff2",
+  "assets/icon.svg",
+  "assets/icon-192.png",
+  "assets/icon-512.png",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(SHELL))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))),
+      )
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    fetch(request)
+      .then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(async () => {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        if (request.mode === "navigate") {
+          return (await caches.match("index.html")) ?? Response.error();
+        }
+        return Response.error();
+      }),
+  );
+});

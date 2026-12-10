@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Driftwood Reach",
+    "distance_km": 0
+  },
+  {
+    "name": "Mosswick",
+    "distance_km": 50
+  },
+  {
+    "name": "Elderwood",
+    "distance_km": 100
+  },
+  {
+    "name": "Whispering Stones",
+    "distance_km": 150
+  },
+  {
+    "name": "Reedhaven",
+    "distance_km": 200
+  },
+  {
+    "name": "Sunken City",
+    "distance_km": 250
+  },
+  {
+    "name": "Stonewatch",
+    "distance_km": 300
+  },
+  {
+    "name": "Frostgate Pass",
+    "distance_km": 350
+  },
+  {
+    "name": "Greenvale",
+    "distance_km": 400
+  },
+  {
+    "name": "Lantern Hill",
+    "distance_km": 450
+  },
+  {
+    "name": "Fernhollow",
+    "distance_km": 500
+  }
+]

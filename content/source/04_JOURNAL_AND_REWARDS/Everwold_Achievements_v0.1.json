@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0",
+  "content_version": "0.1",
+  "status": "design draft awaiting approval",
+  "canon": "v1.0",
+  "rules": {
+    "evaluation": "After ordered scene completion, collectable transition or saved choice reflection; reconcile on reload. Distance sync alone does not grant story badges.",
+    "idempotency_key": [
+      "adventure_id",
+      "achievement_id"
+    ],
+    "hidden": "Hide name, art and description until earned; no spoiler notifications.",
+    "progress": "No speed, streak, deadline, rest-day or purchase conditions. No achievement grants distance.",
+    "completion": "After CH21 homecoming and final journal, grant final badge and show completion UI; then enable epilogue.",
+    "optional": "Reflection badge optional; not required for completion or medal. All other badges obtainable without choices.",
+    "rewards": [
+      "Digital medal after CH21",
+      "Downloadable illustrated journal after CH21, with optional reflections only if saved",
+      "Epilogue unlocked without further exercise"
+    ],
+    "reconciliation": "Persist earned awards; duplicate sync or replay must not duplicate awards. Activity corrections handled by future progression policy; do not silently revoke awards."
+  },
+  "achievements": [
+    {
+      "id": "EW_B01_ACH_CH05",
+      "name": "The First Hundred",
+      "category": "story",
+      "description": "Complete Into the Elderwood at 100 km.",
+      "rule": {
+        "all_completed_milestones": [
+          "EW_B01_CH05"
+        ]
+      },
+      "art_brief": "woodland trail and sunrise",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_CH09",
+      "name": "Beyond the Mist",
+      "category": "story",
+      "description": "Complete The Bells of Reedhaven at 200 km.",
+      "rule": {
+        "all_completed_milestones": [
+          "EW_B01_CH09"
+        ]
+      },
+      "art_brief": "reed silhouettes and lantern",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_CH11",
+      "name": "Halfway Home",
+      "category": "story",
+      "description": "Complete The Sunken City at 250 km.",
+      "rule": {
+        "all_completed_milestones": [
+          "EW_B01_CH11"
+        ]
+      },
+      "art_brief": "half-lit winding road",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_CH13",
+      "name": "Heart of Stone",
+      "category": "story",
+      "description": "Complete The Walls of Stonewatch at 300 km.",
+      "rule": {
+        "all_completed_milestones": [
+          "EW_B01_CH13"
+        ]
+      },
+      "art_brief": "stone gate and hammer",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_CH15",
+      "name": "Among the Peaks",
+      "category": "story",
+      "description": "Complete Frostgate Pass at 350 km.",
+      "rule": {
+        "all_completed_milestones": [
+          "EW_B01_CH15"
+        ]
+      },
+      "art_brief": "snowy watchtower",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_CH17",
+      "name": "Beyond the Mountains",
+      "category": "story",
+      "description": "Complete The Greenvale at 400 km.",
+      "rule": {
+        "all_completed_milestones": [
+          "EW_B01_CH17"
+        ]
+      },
+      "art_brief": "green valley beyond peaks",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_CH19",
+      "name": "A Light to Guide You",
+      "category": "story",
+      "description": "Complete Lantern Hill at 450 km.",
+      "rule": {
+        "all_completed_milestones": [
+          "EW_B01_CH19"
+        ]
+      },
+      "art_brief": "brass lantern on hill",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_CH21",
+      "name": "The Keeper of Three Lanterns",
+      "category": "story",
+      "description": "Complete The Long Road Home at 500 km.",
+      "rule": {
+        "all_completed_milestones": [
+          "EW_B01_CH21"
+        ]
+      },
+      "art_brief": "three glowing lanterns",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_FIRST_STEP",
+      "name": "The Road Begins",
+      "category": "exploration",
+      "description": "Discover your first short encounter.",
+      "rule": {
+        "all_completed_milestones": [
+          "EW_B01_EN005"
+        ]
+      },
+      "art_brief": "small bootprint on leaf",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_MOSSWICK",
+      "name": "A Kind Welcome",
+      "category": "exploration",
+      "description": "Reach Mosswick.",
+      "rule": {
+        "all_completed_milestones": [
+          "EW_B01_CH03"
+        ]
+      },
+      "art_brief": "cottage and wooden acorn",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_STONES",
+      "name": "The Whispering Circle",
+      "category": "exploration",
+      "description": "Discover the Whispering Stones.",
+      "rule": {
+        "all_completed_milestones": [
+          "EW_B01_CH07"
+        ]
+      },
+      "art_brief": "seven stones, six blue lights",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_TREASURES",
+      "name": "Little Things, Great Memories",
+      "category": "collection",
+      "description": "Discover all four permanent treasures.",
+      "rule": {
+        "all_discovered_collectables": [
+          "EW_B01_COL_WOODEN_ACORN",
+          "EW_B01_COL_BRONZE_LEAF",
+          "EW_B01_COL_BOAT",
+          "EW_B01_COL_TOKEN"
+        ]
+      },
+      "art_brief": "four keepsakes in open backpack",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_FEATHER",
+      "name": "A Feather for a Friend",
+      "category": "discovery",
+      "description": "Witness Pip’s gift to Corvin.",
+      "rule": {
+        "collectable_status": {
+          "id": "EW_B01_COL_FEATHER",
+          "status": "gifted"
+        }
+      },
+      "art_brief": "ordinary brown feather tied with thread",
+      "hidden_until_earned": true
+    },
+    {
+      "id": "EW_B01_ACH_REFLECTION",
+      "name": "A Thought Along the Way",
+      "category": "reflection",
+      "description": "Save your first optional choice reflection.",
+      "rule": {
+        "minimum_saved_choice_reflections": 1
+      },
+      "art_brief": "open notebook and quill",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_ENCOUNTERS",
+      "name": "Every Little Moment",
+      "category": "exploration",
+      "description": "Read all eighty short encounters.",
+      "rule": {
+        "all_completed_milestones": [
+          "EW_B01_EN005",
+          "EW_B01_EN010",
+          "EW_B01_EN015",
+          "EW_B01_EN020",
+          "EW_B01_EN030",
+          "EW_B01_EN035",
+          "EW_B01_EN040",
+          "EW_B01_EN045",
+          "EW_B01_EN055",
+          "EW_B01_EN060",
+          "EW_B01_EN065",
+          "EW_B01_EN070",
+          "EW_B01_EN080",
+          "EW_B01_EN085",
+          "EW_B01_EN090",
+          "EW_B01_EN095",
+          "EW_B01_EN105",
+          "EW_B01_EN110",
+          "EW_B01_EN115",
+          "EW_B01_EN120",
+          "EW_B01_EN130",
+          "EW_B01_EN135",
+          "EW_B01_EN140",
+          "EW_B01_EN145",
+          "EW_B01_EN155",
+          "EW_B01_EN160",
+          "EW_B01_EN165",
+          "EW_B01_EN170",
+          "EW_B01_EN180",
+          "EW_B01_EN185",
+          "EW_B01_EN190",
+          "EW_B01_EN195",
+          "EW_B01_EN205",
+          "EW_B01_EN210",
+          "EW_B01_EN215",
+          "EW_B01_EN220",
+          "EW_B01_EN230",
+          "EW_B01_EN235",
+          "EW_B01_EN240",
+          "EW_B01_EN245",
+          "EW_B01_EN255",
+          "EW_B01_EN260",
+          "EW_B01_EN265",
+          "EW_B01_EN270",
+          "EW_B01_EN280",
+          "EW_B01_EN285",
+          "EW_B01_EN290",
+          "EW_B01_EN295",
+          "EW_B01_EN305",
+          "EW_B01_EN310",
+          "EW_B01_EN315",
+          "EW_B01_EN320",
+          "EW_B01_EN330",
+          "EW_B01_EN335",
+          "EW_B01_EN340",
+          "EW_B01_EN345",
+          "EW_B01_EN355",
+          "EW_B01_EN360",
+          "EW_B01_EN365",
+          "EW_B01_EN370",
+          "EW_B01_EN380",
+          "EW_B01_EN385",
+          "EW_B01_EN390",
+          "EW_B01_EN395",
+          "EW_B01_EN405",
+          "EW_B01_EN410",
+          "EW_B01_EN415",
+          "EW_B01_EN420",
+          "EW_B01_EN430",
+          "EW_B01_EN435",
+          "EW_B01_EN440",
+          "EW_B01_EN445",
+          "EW_B01_EN455",
+          "EW_B01_EN460",
+          "EW_B01_EN465",
+          "EW_B01_EN470",
+          "EW_B01_EN480",
+          "EW_B01_EN485",
+          "EW_B01_EN490",
+          "EW_B01_EN495"
+        ]
+      },
+      "art_brief": "eighty small marks around a trail",
+      "hidden_until_earned": false
+    },
+    {
+      "id": "EW_B01_ACH_EPILOGUE",
+      "name": "Remember the First",
+      "category": "discovery",
+      "description": "Read the epilogue.",
+      "rule": {
+        "all_completed_milestones": [
+          "EW_B01_EPILOGUE"
+        ]
+      },
+      "art_brief": "closed book beside a lantern",
+      "hidden_until_earned": true
+    }
+  ]
+}

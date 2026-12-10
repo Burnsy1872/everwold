@@ -1,0 +1,307 @@
+/**
+ * The account bar, sign-in dialog and Strava connection.
+ *
+ * Mounts into #account and reports session changes through onChange. It does
+ * not render the story; app.js owns that.
+ */
+
+import {
+  currentSession,
+  displayName,
+  onAuth,
+  signIn,
+  signOutUser,
+  signUp,
+} from "./auth.js";
+import {
+  deleteAccount,
+  disconnectStrava,
+  fetchJourney,
+  linkStatus,
+  startStravaLink,
+} from "./strava.js";
+
+const root = document.getElementById("account");
+const authDialog = document.getElementById("auth-dialog");
+const authForm = document.getElementById("auth-form");
+const authTitle = document.getElementById("auth-title");
+const authNote = document.getElementById("auth-note");
+const authEmail = document.getElementById("auth-email");
+const authPassword = document.getElementById("auth-password");
+const authName = document.getElementById("auth-name");
+const authNameField = document.getElementById("auth-name-field");
+const authError = document.getElementById("auth-error");
+const authSubmit = document.getElementById("auth-submit");
+const authSwitch = document.getElementById("auth-switch");
+const authCancel = document.getElementById("auth-cancel");
+
+const accountDialog = document.getElementById("account-dialog");
+const accountSummary = document.getElementById("account-summary");
+const accountClose = document.getElementById("account-close");
+const accountSignout = document.getElementById("account-signout");
+const accountDelete = document.getElementById("account-delete");
+const journeyStatus = document.getElementById("journey-status");
+const stravaStatus = document.getElementById("strava-status");
+const stravaConnect = document.getElementById("strava-connect");
+const stravaDisconnect = document.getElementById("strava-disconnect");
+const stravaNote = document.getElementById("strava-note");
+const toastEl = document.getElementById("toast");
+
+let session = null;
+let mode = "signin";
+let busy = false;
+
+export function toast(message) {
+  toastEl.textContent = message;
+  toastEl.hidden = false;
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => {
+    toastEl.hidden = true;
+  }, 5000);
+}
+
+function setMode(next) {
+  mode = next;
+  const signingIn = mode === "signin";
+  authTitle.textContent = signingIn ? "Sign in" : "Create an account";
+  authSubmit.textContent = signingIn ? "Sign in" : "Create account";
+  authSwitch.textContent = signingIn
+    ? "Need an account? Create one"
+    : "Already have an account? Sign in";
+  authNameField.hidden = signingIn;
+  authPassword.autocomplete = signingIn ? "current-password" : "new-password";
+  authError.textContent = "";
+}
+
+export function openAuth(nextMode = "signin") {
+  setMode(nextMode);
+  authEmail.value = "";
+  authPassword.value = "";
+  authName.value = "";
+  if (typeof authDialog.showModal === "function") authDialog.showModal();
+  else authDialog.setAttribute("open", "");
+}
+
+function closeAuth() {
+  authDialog.close();
+}
+
+function renderHeader() {
+  root.replaceChildren();
+
+  if (!session) {
+    const button = document.createElement("button");
+    button.className = "button subtle";
+    button.type = "button";
+    button.textContent = "Sign in";
+    button.addEventListener("click", () => openAuth("signin"));
+    root.append(button);
+    return;
+  }
+
+  const button = document.createElement("button");
+  button.className = "account-button";
+  button.type = "button";
+  button.setAttribute("aria-label", "Account menu");
+  button.textContent = displayName(session);
+  button.addEventListener("click", () => openAccount());
+  root.append(button);
+}
+
+function renderAccountDetails() {
+  if (!session) return;
+  accountSummary.textContent = `Signed in as ${displayName(session)} · ${session.user.email ?? ""}`;
+  journeyStatus.textContent = "Loading your journey…";
+  stravaStatus.textContent = "Checking Strava…";
+  stravaConnect.hidden = true;
+  stravaDisconnect.hidden = true;
+  stravaNote.textContent = "Read-only access to your activities. Everwold never posts to Strava.";
+
+  Promise.all([linkStatus(session), fetchJourney(session)])
+    .then(([link, journey]) => {
+      if (link && !link.deauthorized_at) {
+        stravaStatus.textContent = link.athlete_name
+          ? `Connected as ${link.athlete_name}`
+          : "Connected";
+        stravaConnect.hidden = true;
+        stravaDisconnect.hidden = false;
+        stravaNote.textContent = link.last_sync_at
+          ? `Last synced ${new Date(link.last_sync_at).toLocaleString()}.`
+          : "No sync yet. Your next run or walk will appear shortly.";
+      } else {
+        stravaStatus.textContent = "Not connected";
+        stravaConnect.hidden = false;
+        stravaDisconnect.hidden = true;
+      }
+
+      if (journey?.journey) {
+        const km = Number(journey.journey.km ?? 0);
+        journeyStatus.textContent =
+          `Started ${journey.journey.startDate} · ${km.toFixed(1)} km of ${journey.journey.goalKm} km`;
+      } else {
+        journeyStatus.textContent = "Journey not found. Try signing out and back in.";
+      }
+    })
+    .catch((error) => {
+      journeyStatus.textContent = "Could not load your journey.";
+      stravaStatus.textContent = "Could not check Strava.";
+      console.error(error);
+    });
+}
+
+export async function openAccount() {
+  renderAccountDetails();
+  if (typeof accountDialog.showModal === "function") accountDialog.showModal();
+  else accountDialog.setAttribute("open", "");
+}
+
+async function submitAuth(event) {
+  event.preventDefault();
+  if (busy) return;
+
+  busy = true;
+  authSubmit.disabled = true;
+  authError.textContent = "";
+
+  try {
+    const email = authEmail.value.trim();
+    const password = authPassword.value;
+    const name = authName.value.trim();
+
+    if (mode === "signup") {
+      const next = await signUp(email, password, name);
+      if (!next) {
+        authError.textContent =
+          "Account created. Check your email to confirm it, then sign in.";
+        setMode("signin");
+        return;
+      }
+      session = next;
+      toast("Welcome to Everwold.");
+    } else {
+      session = await signIn(email, password);
+      toast("Welcome back.");
+    }
+
+    closeAuth();
+    renderHeader();
+    notify();
+  } catch (error) {
+    authError.textContent = error?.message ?? "Something went wrong.";
+  } finally {
+    busy = false;
+    authSubmit.disabled = false;
+  }
+}
+
+let onChange = () => {};
+function notify() {
+  onChange(session);
+}
+
+export async function mountAccount(callback) {
+  onChange = callback ?? (() => {});
+
+  authForm.addEventListener("submit", submitAuth);
+  authSwitch.addEventListener("click", () =>
+    setMode(mode === "signin" ? "signup" : "signin"),
+  );
+  authCancel.addEventListener("click", closeAuth);
+
+  accountClose.addEventListener("click", () => accountDialog.close());
+  accountSignout.addEventListener("click", async () => {
+    await signOutUser();
+    session = null;
+    accountDialog.close();
+    renderHeader();
+    notify();
+    toast("Signed out.");
+  });
+
+  accountDelete.addEventListener("click", async () => {
+    if (!session) return;
+    if (
+      !confirm(
+        "Delete your Everwold account? This removes your journey, activities and progress permanently.",
+      )
+    ) {
+      return;
+    }
+    if (!confirm("Last check: this cannot be undone. Delete everything?")) return;
+    try {
+      await deleteAccount(session);
+      try {
+        await signOutUser();
+      } catch {
+        // The auth user is already gone; a stale local session is harmless.
+      }
+      session = null;
+      accountDialog.close();
+      renderHeader();
+      notify();
+      toast("Account deleted.");
+    } catch (error) {
+      toast(error?.message ?? "Could not delete the account.");
+    }
+  });
+
+  stravaConnect.addEventListener("click", async () => {
+    if (!session) return openAuth("signin");
+    try {
+      await startStravaLink(session);
+    } catch (error) {
+      toast(error?.message ?? "Could not start Strava linking.");
+    }
+  });
+
+  stravaDisconnect.addEventListener("click", async () => {
+    if (!session) return;
+    if (!confirm("Disconnect Strava? Your journey stays, but new activities stop syncing.")) {
+      return;
+    }
+    try {
+      await disconnectStrava(session);
+      toast("Strava disconnected.");
+      renderAccountDetails();
+      notify();
+    } catch (error) {
+      toast(error?.message ?? "Could not disconnect Strava.");
+    }
+  });
+
+  const params = new URLSearchParams(location.search);
+  const strava = params.get("strava");
+  if (strava) {
+    const messages = {
+      linked: "Strava connected.",
+      denied: "Strava connection was cancelled.",
+      missing: "Strava did not return a code.",
+      bad_state: "That Strava link expired. Try again.",
+      expired: "That Strava link expired. Try again.",
+      exchange_failed: "Strava could not complete the connection.",
+    };
+    toast(messages[strava] ?? "Strava connection finished.");
+    params.delete("strava");
+    const query = params.toString();
+    history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}`);
+  }
+
+  session = await currentSession();
+  renderHeader();
+  notify();
+
+  onAuth((next) => {
+    session = next;
+    renderHeader();
+    notify();
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+    if (target.dataset.openAuth === "signin") openAuth("signin");
+    if (target.dataset.openAuth === "signup") openAuth("signup");
+  });
+
+  return { getSession: () => session };
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Everwold lantern">
+  <rect width="512" height="512" rx="96" fill="#11170f"/>
+  <circle cx="256" cy="256" r="228" fill="none" stroke="#c79a4b" stroke-width="5" opacity="0.8"/>
+  <circle cx="256" cy="78" r="17" fill="none" stroke="#d7a54a" stroke-width="7"/>
+  <path d="M256 98 L334 148 L178 148 Z" fill="#9c6f2f"/>
+  <path d="M256 112 L314 148 L198 148 Z" fill="#d7a54a"/>
+  <rect x="186" y="148" width="140" height="242" rx="18" fill="#9c6f2f"/>
+  <rect x="198" y="160" width="116" height="218" rx="14" fill="#d7a54a"/>
+  <rect x="212" y="178" width="88" height="182" rx="9" fill="#f6d28a"/>
+  <line x1="240" y1="178" x2="240" y2="360" stroke="#d7a54a" stroke-width="7"/>
+  <line x1="272" y1="178" x2="272" y2="360" stroke="#d7a54a" stroke-width="7"/>
+  <path d="M256 206 L276 250 L236 250 Z" fill="#ffb347"/>
+  <ellipse cx="256" cy="276" rx="30" ry="48" fill="#ffb347"/>
+  <ellipse cx="256" cy="290" rx="13" ry="21" fill="#fff3cc"/>
+  <rect x="172" y="390" width="168" height="34" rx="13" fill="#9c6f2f"/>
+  <rect x="184" y="390" width="144" height="24" rx="9" fill="#d7a54a"/>
+</svg>

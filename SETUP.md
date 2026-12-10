@@ -1,0 +1,114 @@
+# Everwold setup
+
+New accounts, new deployment, no shared secrets with Wayfarer.
+
+## 0. What you need
+
+- A **new Strava account** for Everwold and its own API application.
+- A **new Supabase project** (EU West / Ireland).
+- A **new Cloudflare project** and the `everwold.app` domain.
+- About 20 minutes for the first setup.
+
+Wayfarer’s repo, Supabase project, Strava application and Cloudflare deployment
+are not touched.
+
+## 1. New Strava account and API application
+
+Wayfarer’s setup notes say Strava allows one API application per account, so use
+a separate Strava account for Everwold. This also keeps rate limits and branding
+separate.
+
+1. Create the new Strava account (use an email you control).
+2. Go to <https://www.strava.com/settings/api>.
+3. Create an application:
+   - **Application name:** Everwold
+   - **Category:** Other
+   - **Website:** `https://everwold.app`
+   - **Authorization Callback Domain:** `<project-ref>.supabase.co`
+     (the Supabase project ref, not the full URL)
+4. Note the **Client ID** and **Client Secret**.
+5. The consent screen should say Everwold, not Wayfarer.
+
+## 2. Supabase
+
+1. Create a new project named `everwold`, region EU West / Ireland.
+2. Open **SQL Editor** and run, in order:
+   - `supabase/migrations/0001_init.sql`
+   - `supabase/migrations/0002_grants.sql`
+3. Set the edge function secrets from `supabase/README.md`:
+   - `STRAVA_CLIENT_ID`
+   - `STRAVA_CLIENT_SECRET`
+   - `STRAVA_WEBHOOK_VERIFY_TOKEN`
+   - `APP_URL` (`http://localhost:8123` for local; `https://everwold.app` later)
+   - `CRON_SECRET`
+4. Deploy the functions with the `verify_jwt` flags in `supabase/README.md`.
+5. In **Authentication → URL Configuration**, set:
+   - Site URL: `http://localhost:8123` for local dev.
+   - Redirect URLs: `http://localhost:8123/**` and later
+     `https://everwold.app/**`.
+6. In **Authentication → Providers → Email**, turn **Confirm email** off for the
+   private beta. Turn it on before public launch, or use magic links later.
+
+## 3. Browser config
+
+Edit `public/js/config.js`:
+
+```js
+export const SUPABASE_URL = "https://<project-ref>.supabase.co";
+export const SUPABASE_ANON_KEY = "<publishable key>";
+export const STRAVA_CLIENT_ID = "<new Strava client id>";
+```
+
+These values are public by design. The Strava client secret and the Supabase
+`service_role` key must never be in the browser bundle.
+
+## 4. Build and run locally
+
+```powershell
+python scripts/build_content.py
+python scripts/sync_public.py
+cd public
+python -m http.server 8123
+```
+
+Open <http://localhost:8123>.
+
+The prologue is readable without an account. Sign up, connect Strava, and the
+journey card appears. Reading progress, choices and rewards are added in later
+phases; this scaffold proves the content model, auth and Strava link.
+
+## 5. Deploy to Cloudflare
+
+The site is static. `wrangler.jsonc` publishes `public/`.
+
+```powershell
+npx wrangler deploy
+```
+
+Then add `everwold.app` as a custom domain in the Cloudflare dashboard and point
+the DNS at the Worker. Update the Supabase `APP_URL` secret to
+`https://everwold.app` and add the production URL to Supabase Auth redirects.
+
+## 6. Production checklist
+
+- [ ] `everwold.app` registered and on Cloudflare.
+- [ ] New Supabase project created and migrations run.
+- [ ] New Strava account and API application created.
+- [ ] `APP_URL` secret set to the production origin.
+- [ ] Supabase Auth site URL and redirects updated.
+- [ ] Strava webhook subscription created (see `supabase/README.md`).
+- [ ] Email confirmation and password reset configured before public signup.
+- [ ] Privacy policy, terms and data-controller contact added.
+- [ ] Art provenance and licensing verified.
+
+## 7. Local vs production
+
+| Setting | Local | Production |
+| --- | --- | --- |
+| `APP_URL` secret | `http://localhost:8123` | `https://everwold.app` |
+| Supabase Site URL | `http://localhost:8123` | `https://everwold.app` |
+| Strava callback domain | `<project-ref>.supabase.co` | `<project-ref>.supabase.co` |
+| Browser config | local values | production values |
+
+The Strava callback domain stays the Supabase project domain in both cases; only
+the function’s `APP_URL` changes where the user lands after linking.

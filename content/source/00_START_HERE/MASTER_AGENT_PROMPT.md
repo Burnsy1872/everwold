@@ -1,0 +1,19 @@
+# Everwold — instructions for the coding agent
+Build the original woodland fantasy adventure Everwold, Book I: The Long Road Home, using this package as the creative source. Scott owns creative approval; you own technical architecture, Strava, authentication, persistence, hosting and implementation. Do not rewrite the story or add lore.
+
+Read README first, then Canon Lock, Story Bible, chapter index, master milestone JSON, choice/collectable/achievement JSON, artwork manifest and Outstanding. Canon Lock v1.0 overrides historical pending-approval annotations in the exact manuscript v0.4 and Bible v0.1. The Bible distinguishes provisional lore from established facts. The interactive data is a working implementation baseline with draft labels; report ambiguities to Scott rather than silently changing content.
+
+Use stable EW_B01 IDs. The prologue is freely available before connection; CH01 opens at zero; 5–500 km unlocks follow the master milestones. Every 25 km is a major chapter, not an additional encounter. Preserve ordering, allow rest days, keep fictional time independent of real time. Use exact chapter slices for reading; do not display both master and slices. Journal and Meanwhile scenes are embedded; preserve their position. Optional choices rejoin the same story and never gate progress. Follow supplied reward rules; no duplicate grants or spoilers. Finish with CH21, final journal, completion achievement/UI, then epilogue without extra distance.
+
+Use the artwork manifest and chapter index to resolve files. Candidate artwork can be replaced by Scott without changing story IDs. Use route index rather than unverified concept map geography. Do not invent missing images or canon without permission. Keep developer-only mysteries hidden from players.
+
+Before implementation, report your understanding of the content hierarchy, any conflicts or missing assets, and your proposed technical approach. Before release, validate the content counts, path mappings, story order and reward transitions. Technical choices are yours; creative changes require Scott’s approval.
+
+## Checkpoint v1.4 — world map
+The manually plotted schematic map is the designated route reference for development, supplied as PNG and editable SVG. Use route_index.json for milestone order and distances; coordinates are illustrative, not to scale. Earlier concept maps are visual inspiration only and must not drive route logic. Cinematic map polish is deferred; chapter emblem corrections, exact artwork revision verification, badge background cleanup and final handover review remain outstanding.
+
+## v1.5 — creative handover decision (7 December 2026)
+Scott accepted the four existing chapter illustrations (CH07, CH11, CH15, CH20) with minor emblem discrepancies. Do not regenerate them. Artwork stage closed for development; exact revision provenance of other staged artwork remains unverified. Use the supplied schematic map and route index; cinematic polish is optional. Opaque badge backgrounds may be displayed on suitable cards; transparency cleanup is optional, not a development blocker. Interactive data remains a working baseline with historical draft labels; ask Scott about substantive conflicts only. No runtime or licensing certification is implied. Technical implementation including Strava belongs to the coding agent. This decision supersedes earlier outstanding artwork tasks.
+
+## v1.6 — approved illustrated map
+Use `05_ARTWORK/world_map/Everwold_Illustrated_Map_Polished.webp` as the player-facing map. PNG and self-contained editable SVG are included. Retain the schematic map and route_index.json for route logic; the illustrated map is not to scale and uses different display coordinates. The illustrated route contains all eleven milestones in order, with the final green detour. Earlier concept maps are not production assets. This supersedes previous map-polish deferrals; other v1.5 caveats remain.

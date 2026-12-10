@@ -1,0 +1,656 @@
+[
+  {
+    "id": "prologue",
+    "file": "05_ARTWORK/chapters/prologue.webp",
+    "source": "a_richly_detailed_cinematic_high_detail_fantasy.png",
+    "source_sha256": "c292a6f71ad9afb43af4873afeb7022a6becb9ddb5d04adf54fb0aa8482ba92d",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch01",
+    "file": "05_ARTWORK/chapters/ch01.webp",
+    "source": "a_dramatic_cinematic_highly_detailed_fantasy_ill.png",
+    "source_sha256": "1a282c136c3804469c23bdff1a602237f10b482ff85c5f85de99abf362655a97",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch02",
+    "file": "05_ARTWORK/chapters/ch02.webp",
+    "source": "a_highly_detailed_fantasy_storybook_scene_three_a.png",
+    "source_sha256": "63ace49d851a534e34f7b4dde8c06e32936d1c4be0d4297b641cad660e59dfc9",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch03",
+    "file": "05_ARTWORK/chapters/ch03.webp",
+    "source": "a_richly_detailed_fantasy_storybook_scene_mosswic.png",
+    "source_sha256": "6cff97dd7f6df21d0df8c749fa78a22ee3c655dd42c6f92381e3f9577cb71172",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch04",
+    "file": "05_ARTWORK/chapters/ch04.webp",
+    "source": "a_highly_detailed_cinematic_storybook_style_fore.png",
+    "source_sha256": "b88c8d4191999bcf8654539add5fc41e517c6f78d8da56ffc1b8ac860fb0c318",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch05",
+    "file": "05_ARTWORK/chapters/ch05.webp",
+    "source": "a_highly_detailed_cinematic_fantasy_illustration_7.png",
+    "source_sha256": "b9473bca8f96afed41303a0aeffd68ef0cc950a2f9c4ff5f82489c9e1695cddf",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch06",
+    "file": "05_ARTWORK/chapters/ch06.webp",
+    "source": "a_highly_detailed_cinematic_fantasy_illustration_6.png",
+    "source_sha256": "00a11511312a9815064b6be7365776ec85da3196128f8458c69077e2688259d6",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch07",
+    "file": "05_ARTWORK/chapters/ch07.webp",
+    "source": "a_cinematic_highly_detailed_fantasy_illustration.png",
+    "source_sha256": "ea90c151171af3fb317199e1b986df81a8155395c265bdf621fe95a0e4b2998a",
+    "status": "accepted for development by Scott; minor emblem discrepancies retained"
+  },
+  {
+    "id": "ch08",
+    "file": "05_ARTWORK/chapters/ch08.webp",
+    "source": "a_cinematic_highly_detailed_digital_illustration.png",
+    "source_sha256": "c7dfc33b863e28974f4f0a8d8717ba054b078704a84580a0bcdb2963e2082353",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch09",
+    "file": "05_ARTWORK/chapters/ch09.webp",
+    "source": "a_highly_detailed_fantasy_illustration_scene_like.png",
+    "source_sha256": "405d6fc76c34a3e2f739cd42fe218c173cd82bc3d59ec45e58016f6632096055",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch10",
+    "file": "05_ARTWORK/chapters/ch10.webp",
+    "source": "a_highly_detailed_cinematic_storybook_style_digi.png",
+    "source_sha256": "edbc0af5d4416fa904f103fa0f7ae7a6cace7647552d84aa20fac8d6dc4caa99",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch11",
+    "file": "05_ARTWORK/chapters/ch11.webp",
+    "source": "Seven-Leaf Emblem in the Ruined Hall.png",
+    "source_sha256": "aeeeda856cc853526d247713a8e93f2fc14b5c66cd5bd4b9940aefca9c7ba070",
+    "status": "accepted for development by Scott; minor emblem discrepancies retained"
+  },
+  {
+    "id": "ch12",
+    "file": "05_ARTWORK/chapters/ch12.webp",
+    "source": "a_detailed_cinematic_highly_detailed_fantasy_ill_2.png",
+    "source_sha256": "d3c506e5bb5544a5e65056ab81d116cd8f8891efddf862d3f54d3b108807c466",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch13",
+    "file": "05_ARTWORK/chapters/ch13.webp",
+    "source": "a_detailed_fantasy_storybook_style_illustration_a.png",
+    "source_sha256": "3c2f30bfdadfa14d793c0d2424b2e04466889e3e0ccacdf85874f12019aeca14",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch14",
+    "file": "05_ARTWORK/chapters/ch14.webp",
+    "source": "a_stunning_highly_detailed_fantasy_illustration_t.png",
+    "source_sha256": "099c4dd6fd331182936d70b16d80ea66587da6b5d46c44df7cc41638bd8cde5d",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch15",
+    "file": "05_ARTWORK/chapters/ch15.webp",
+    "source": "a_richly_detailed_fantasy_illustration_similar_to.png",
+    "source_sha256": "749e0ca387a8bb559dc111396201cec32c610c1ad4dbfae00882266c9df2dd55",
+    "status": "accepted for development by Scott; minor emblem discrepancies retained"
+  },
+  {
+    "id": "ch16",
+    "file": "05_ARTWORK/chapters/ch16.webp",
+    "source": "Snowy Ledge Rescue<div>.png",
+    "source_sha256": "8124e4be0cd4403c1ffc6f3b9fbbb51b33e33ccbb87a0beceef1c9f9b093c75a",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch17",
+    "file": "05_ARTWORK/chapters/ch17.webp",
+    "source": "a_detailed_cinematic_highly_detailed_illustratio.png",
+    "source_sha256": "9bb153257812c3321698ec73206f2b51d7828828112ea915a0c56b28917fa611",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch18",
+    "file": "05_ARTWORK/chapters/ch18.webp",
+    "source": "a_highly_detailed_anthropomorphic_fantasy_illustra.png",
+    "source_sha256": "a627a04fe653c8f9b73359429eeed0a7444557f94b26268ab1a77a5bdf795a4e",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch19",
+    "file": "05_ARTWORK/chapters/ch19.webp",
+    "source": "a_highly_detailed_cinematic_storybook_fantasy_il_2.png",
+    "source_sha256": "f244a73c58772971a4f3ecfb19426f3e38fcabaa444a94a8b3217bf94c26b622",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "ch20",
+    "file": "05_ARTWORK/chapters/ch20.webp",
+    "source": "a_detailed_cinematic_highly_detailed_fantasy_ill.png",
+    "source_sha256": "01949c3ae04388f0a62b20aafc8d6aafa1c9e60805e21df9dc521ae84e665a69",
+    "status": "accepted for development by Scott; minor emblem discrepancies retained"
+  },
+  {
+    "id": "ch21",
+    "file": "05_ARTWORK/chapters/ch21.webp",
+    "source": "a_richly_detailed_cinematic_highly_detailed_fant.png",
+    "source_sha256": "cba2417c928b3fd2dc6af7c30d61673f8c90b2b1d7d652d4e12e425d93b80432",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "epilogue",
+    "file": "05_ARTWORK/chapters/epilogue.webp",
+    "source": "a_detailed_fantasy_illustration_same_raven_like_c.png",
+    "source_sha256": "afcc123e160b41fb8ea40315da64949a949843c4e3a2c75905f5ef52a87ec604",
+    "status": "staged visual match; exact approved revision not verified"
+  },
+  {
+    "id": "pip",
+    "file": "05_ARTWORK/reference/pip.webp",
+    "source": "a_detailed_high_quality_cinematic_fantasy_illustr.png",
+    "source_sha256": "a042f2d21fd174648e30efc9e16e11abc0842f0dc013a486508d152961621ac7",
+    "status": "reference candidate; exact approved revision not verified"
+  },
+  {
+    "id": "rowan",
+    "file": "05_ARTWORK/reference/rowan.webp",
+    "source": "a_detailed_high_quality_cute_3d_illustration_sty.png",
+    "source_sha256": "0ca5baf31ad305478b1d34d6c594493a33a971a8f6135f2e3595cad50b45e749",
+    "status": "reference candidate; exact approved revision not verified"
+  },
+  {
+    "id": "bramble",
+    "file": "05_ARTWORK/reference/bramble.webp",
+    "source": "a_detailed_high_quality_3d_cg_fantasy_illustratio.png",
+    "source_sha256": "95366c5b01612a787eb6b2ad055a1a3c828e079c14eb1cc104068efa6f20b55c",
+    "status": "reference candidate; exact approved revision not verified"
+  },
+  {
+    "id": "aelori_emblem",
+    "file": "05_ARTWORK/reference/aelori_emblem.webp",
+    "source": "a_detailed_high_resolution_fantasy_emblem_close_u.png",
+    "source_sha256": "eef7454b01e10eb854211cdef7e9e581f39692db2336d04b70b063db7ec2b4f4",
+    "status": "reference candidate; exact approved revision not verified"
+  },
+  {
+    "id": "agnes",
+    "file": "05_ARTWORK/supporting/agnes.webp",
+    "source": "a_highly_detailed_warm_cinematic_3d_style_fantas.png",
+    "source_sha256": "c3c19987f600346a7b78de3a552a6816ca5b20ee83dfa1dcd89e0d75b9316611",
+    "status": "supporting portrait candidate; exact approval not verified"
+  },
+  {
+    "id": "tobin",
+    "file": "05_ARTWORK/supporting/tobin.webp",
+    "source": "a_highly_detailed_warm_storybook_style_fantasy_i.png",
+    "source_sha256": "c5c35ac59c7aa0c8fc540c773ba1c07983302d8c2256c3471500501db1fb646b",
+    "status": "supporting portrait candidate; exact approval not verified"
+  },
+  {
+    "id": "alder",
+    "file": "05_ARTWORK/supporting/alder.webp",
+    "source": "a_highly_detailed_warm_cinematic_fantasy_illustr_3.png",
+    "source_sha256": "7a3ed046216dff7ad664b5f0b2e92cafe1bff746981dc66a23c44e28e65dc863",
+    "status": "supporting portrait candidate; exact approval not verified"
+  },
+  {
+    "id": "elspeth",
+    "file": "05_ARTWORK/supporting/elspeth.webp",
+    "source": "a_detailed_highly_detailed_realistic_fantasy_3d.png",
+    "source_sha256": "ef5d94e5ee12dabe5b7f074d477e92e296f1f5819262e927e116abc7c49df762",
+    "status": "supporting portrait candidate; exact approval not verified"
+  },
+  {
+    "id": "edmund",
+    "file": "05_ARTWORK/supporting/edmund.webp",
+    "source": "a_highly_detailed_warm_storybook_style_3d_render.png",
+    "source_sha256": "bd41c121652097eaf95dc501f8d67dce905b7542cd4b3b0ebdae098e306db13f",
+    "status": "supporting portrait candidate; exact approval not verified"
+  },
+  {
+    "id": "elsie",
+    "file": "05_ARTWORK/supporting/elsie.webp",
+    "source": "a_detailed_cinematic_highly_detailed_3d_illustra.png",
+    "source_sha256": "16349b1aefd3b7142ca508158e714ff1dfb0ab78169e2e9c401f2275f39f41ea",
+    "status": "supporting portrait candidate; exact approval not verified"
+  },
+  {
+    "id": "captain",
+    "file": "05_ARTWORK/supporting/captain.webp",
+    "source": "a_detailed_fantasy_storybook_style_realistic_3d_i.png",
+    "source_sha256": "1afd6cd7eb24ca1d6330f43b897d403db6dceb7c37d58899b606b34c406b4b4f",
+    "status": "supporting portrait candidate; exact approval not verified"
+  },
+  {
+    "id": "corvin",
+    "file": "05_ARTWORK/supporting/corvin.webp",
+    "source": "a_highly_detailed_fantasy_style_cinematic_illustra.png",
+    "source_sha256": "4132b643dfacd8f64f8416b1870159c84ad320322e71984497dc6428f14a1cac",
+    "status": "supporting portrait candidate; exact approval not verified"
+  },
+  {
+    "id": "hazel",
+    "file": "05_ARTWORK/supporting/hazel.webp",
+    "source": "a_detailed_warm_cinematic_fantasy_illustration_p.png",
+    "source_sha256": "e4dfa749800b4f3bc40fef66415c6f1a9714d7a4cb59c244779e737a60d2931b",
+    "status": "supporting portrait candidate; exact approval not verified"
+  },
+  {
+    "id": "rosie",
+    "file": "05_ARTWORK/supporting/rosie.webp",
+    "source": "a_detailed_warm_highly_detailed_fantasy_animatio.png",
+    "source_sha256": "194ee86458b5c8e2fa1b658fa4c61cab66071f9da4bfa57f8ea720ca1390b03c",
+    "status": "supporting portrait candidate; exact approval not verified"
+  },
+  {
+    "id": "finn",
+    "file": "05_ARTWORK/supporting/finn.webp",
+    "source": "a_warm_detailed_cinematic_fantasy_illustration_o.png",
+    "source_sha256": "902de8e1bfca58594c540e3170d7f10a664d95dc188bae34f2d79ad59cb62c0c",
+    "status": "supporting portrait candidate; exact approval not verified"
+  },
+  {
+    "id": "mabel",
+    "file": "05_ARTWORK/supporting/mabel.webp",
+    "source": "a_highly_detailed_cinematic_storybook_style_illu.png",
+    "source_sha256": "bc28cd85da3d9a1555d3616f26969d72d43412f198be6dbfaae0df053d83f343",
+    "status": "supporting portrait candidate; exact approval not verified"
+  },
+  {
+    "id": "willow",
+    "file": "05_ARTWORK/supporting/willow.webp",
+    "source": "a_highly_detailed_cinematic_realistic_illustrati.png",
+    "source_sha256": "71f29345c1afa5b0e2f19d05343790409a6728784963fdd3548f279b0fbfe8b3",
+    "status": "supporting portrait candidate; exact approval not verified"
+  },
+  {
+    "id": "concept_map_01",
+    "file": "05_ARTWORK/concept_maps/map_01.webp",
+    "source": "a_detailed_illustrated_fantasy_storybook_map_of.png",
+    "source_sha256": "49e16e1bb9b2bb7037445777d52ec3ed1ab8fb0a9798f853840068e0aa9c438c",
+    "status": "historical visual reference only; superseded for route geography"
+  },
+  {
+    "id": "concept_map_02",
+    "file": "05_ARTWORK/concept_maps/map_02.webp",
+    "source": "a_highly_detailed_illustrated_fantasy_map_of_everw.png",
+    "source_sha256": "9187948f1bffa6839ed04c562223b1edf37cb6887541fa33f539c95903ea4e6c",
+    "status": "historical visual reference only; superseded for route geography"
+  },
+  {
+    "id": "concept_map_03",
+    "file": "05_ARTWORK/concept_maps/map_03.webp",
+    "source": "a_highly_detailed_illustrated_fantasy_map_poster.png",
+    "source_sha256": "d82fcbe0886120632a05fee1175049b062488fb83af01f9c5c270cc3bbc06fde",
+    "status": "historical visual reference only; superseded for route geography"
+  },
+  {
+    "id": "concept_map_04",
+    "file": "05_ARTWORK/concept_maps/map_04.webp",
+    "source": "a_richly_detailed_hand_painted_fantasy_map_illust.png",
+    "source_sha256": "a94a254863df4d7e626fcf65868c422bb04e53e7f7becdfeb822b48cc581db0c",
+    "status": "historical visual reference only; superseded for route geography"
+  },
+  {
+    "id": "concept_map_05",
+    "file": "05_ARTWORK/concept_maps/map_05.webp",
+    "source": "a_richly_detailed_illustrated_fantasy_map_in_warm.png",
+    "source_sha256": "cd01e2710eda7011d74fabb100e60b3358f7448f187a63db34cf80ee7d47821d",
+    "status": "historical visual reference only; superseded for route geography"
+  },
+  {
+    "id": "concept_map_06",
+    "file": "05_ARTWORK/concept_maps/map_06.webp",
+    "source": "a_richly_detailed_illustrated_fantasy_map_poster.png",
+    "source_sha256": "6afc694fb14f6851a9592eed2aba8753cf508ed922a6b746d410e4fe368135ec",
+    "status": "historical visual reference only; superseded for route geography"
+  },
+  {
+    "id": "EW_B01_COL_FEATHER",
+    "file": "05_ARTWORK/collectables/feather.webp",
+    "original": "05_ARTWORK/collectables/originals/feather.png",
+    "source": "a_detailed_high_resolution_illustrative_icon_on_a.png",
+    "source_file_id": "file_0000000074108210917878edb20c6d38",
+    "source_sha256": "22a43a90857d5cbebfbf293a9c52627bb70ea7c8fe7b3755a1605b2fddb02fb7",
+    "distance_km": 25,
+    "status": "owner accepted in conversation",
+    "webp_sha256": "8a747ca4c5dcf05a96bc815d8d553c20788447a1d6bfd96694fd4d491ee7f1d9"
+  },
+  {
+    "id": "EW_B01_COL_PEBBLE",
+    "file": "05_ARTWORK/collectables/pebble.webp",
+    "original": "05_ARTWORK/collectables/originals/pebble.png",
+    "source": "a_highly_detailed_realistic_macro_still_life_of_t.png",
+    "source_file_id": "file_000000000f5081f4975fb218bdd96a6b",
+    "source_sha256": "21df138479c52a58c231db4e6a2849f72a80fdd134184baba0016c38b970204c",
+    "distance_km": 25,
+    "status": "owner accepted in conversation",
+    "webp_sha256": "c1a726031145fb611fbdd10fd147fa176136bdfefdd1efcc362d0a87d04bd8df"
+  },
+  {
+    "id": "EW_B01_COL_NATURAL_ACORN",
+    "file": "05_ARTWORK/collectables/natural_acorn.webp",
+    "original": "05_ARTWORK/collectables/originals/natural_acorn.png",
+    "source": "a_highly_detailed_close_up_macro_still_life_of_a.png",
+    "source_file_id": "file_00000000057881f4ae55e841915b182e",
+    "source_sha256": "d8e89453bada056a8e8b03eb7ad4e5949331de89326d7c463cce41c1bcd9dc69",
+    "distance_km": 25,
+    "status": "owner accepted in conversation",
+    "webp_sha256": "f2dcddcf15a01216936c370771446c6d2f3effac78b9e1b876c9687400501601"
+  },
+  {
+    "id": "EW_B01_COL_WOODEN_ACORN",
+    "file": "05_ARTWORK/collectables/wooden_acorn.webp",
+    "original": "05_ARTWORK/collectables/originals/wooden_acorn.png",
+    "source": "a_highly_detailed_warm_high_contrast_fantasy_rea.png",
+    "source_file_id": "file_00000000fbd881f4ac029fa3f5bc14e4",
+    "source_sha256": "c51b537e026ebe0780c75e46142b6c756ff7e71035ebadbf1dccdf946ac8066f",
+    "distance_km": 50,
+    "status": "owner accepted in conversation",
+    "webp_sha256": "01bb06ec9165efd02abb27f2499b4543c345a10adcc11e0b542c5cd41deaf8f2"
+  },
+  {
+    "id": "EW_B01_COL_BRONZE_LEAF",
+    "file": "05_ARTWORK/collectables/bronze_leaf.webp",
+    "original": "05_ARTWORK/collectables/originals/bronze_leaf.png",
+    "source": "a_highly_detailed_cinematic_close_up_still_life_o.png",
+    "source_file_id": "file_0000000026088210abbe28886cc4502e",
+    "source_sha256": "4a799a60abf348c07c1801e798abefc49c7d2c539c0f0a92d09c301e91f9b135",
+    "distance_km": 125,
+    "status": "owner accepted in conversation",
+    "webp_sha256": "4ba54d4ea65952ae0066a5f414a884d2148ff9f4de788f61c5561779b14418ea"
+  },
+  {
+    "id": "EW_B01_COL_BOAT",
+    "file": "05_ARTWORK/collectables/boat.webp",
+    "original": "05_ARTWORK/collectables/originals/boat.png",
+    "source": "a_highly_detailed_realistic_close_up_still_life_o.png",
+    "source_file_id": "file_00000000df848210b1ac8d7c66877d47",
+    "source_sha256": "82a10e69497ef974e87aba609dd8f462b6e7dfd1f5e6cb2c2fa8bf2abec4e495",
+    "distance_km": 200,
+    "status": "owner accepted in conversation",
+    "webp_sha256": "d81a84a2e98b870202c301b535a2805f07b5147f4eef45d97bfa16394bc76630"
+  },
+  {
+    "id": "EW_B01_COL_TOKEN",
+    "file": "05_ARTWORK/collectables/token.webp",
+    "original": "05_ARTWORK/collectables/originals/token.png",
+    "source": "a_highly_detailed_realistic_fantasy_style_close_u.png",
+    "source_file_id": "file_000000007b1081f48d274b93fc8f8dab",
+    "source_sha256": "78b31cf000968b57503b9c710e95fc96c80d44e47b6b0a4548043cb39c379e0b",
+    "distance_km": 250,
+    "status": "owner accepted in conversation",
+    "webp_sha256": "5eecc0d5e735ef0dfa8f16d79bdbc0025741d690a869253c98996f7cc1d4e3c3"
+  },
+  {
+    "id": "EW_B01_COL_CAIRN",
+    "file": "05_ARTWORK/collectables/cairn.webp",
+    "original": "05_ARTWORK/collectables/originals/cairn.png",
+    "source": "a_detailed_cinematic_landscape_scene_at_golden_su.png",
+    "source_file_id": "file_00000000d59881f48ca8210c368846dc",
+    "source_sha256": "d2ecc83bd6dfdb59c811df91cafceda9d57685c6e5b6cbe34828f5a70faf4919",
+    "distance_km": 275,
+    "status": "owner accepted in conversation",
+    "webp_sha256": "34b4f70b3abf223fd188048c8011b15a1d6069b651f1772ec296ebe5fbcec5f9"
+  },
+  {
+    "id": "EW_B01_COL_LANTERN",
+    "file": "05_ARTWORK/collectables/lantern.webp",
+    "original": "05_ARTWORK/collectables/originals/lantern.png",
+    "source": "a_detailed_cinematic_close_up_still_life_scene_a.png",
+    "source_file_id": "file_0000000072b081f4a19e0bd47da08569",
+    "source_sha256": "86d57360a4dd2664c158c05e0d822cdc73e37b890bdb38b2c747608591fb25d3",
+    "distance_km": 450,
+    "status": "owner accepted in conversation",
+    "webp_sha256": "0af8af1c48e53c78e5396107ba102be3d97c46d248803453e0525a34ced1ed62"
+  },
+  {
+    "id": "EW_B01_COL_FOXES",
+    "file": "05_ARTWORK/collectables/foxes.webp",
+    "original": "05_ARTWORK/collectables/originals/foxes.png",
+    "source": "a_detailed_photorealistic_warm_golden_lit_close.png",
+    "source_file_id": "file_00000000b5c48210a49904cd7c284e97",
+    "source_sha256": "b987d9f96cb1e2769f46f3a6cc97afc8084a405ec1d57d87440548b20f196382",
+    "distance_km": 500,
+    "status": "owner accepted in conversation",
+    "webp_sha256": "889ead802c4529e7b40b4f54a9b8278113ae4e84acf4ffababa6631a60a72cb3"
+  },
+  {
+    "id": "EW_B01_ACH_CH05",
+    "name": "The First Hundred",
+    "file": "05_ARTWORK/achievements/01_the_first_hundred.webp",
+    "original": "05_ARTWORK/achievements/originals/01_the_first_hundred.png",
+    "source": "a_detailed_high_resolution_fantasy_achievement_ba.png",
+    "source_sha256": "e792dcac27dddf36cd72a6dc7d88abfdea0bf2c345252ac7fdb75e5941840d1d",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": true,
+    "background_note": "Existing alpha preserved"
+  },
+  {
+    "id": "EW_B01_ACH_CH09",
+    "name": "Beyond the Mist",
+    "file": "05_ARTWORK/achievements/02_beyond_the_mist.webp",
+    "original": "05_ARTWORK/achievements/originals/02_beyond_the_mist.png",
+    "source": "a_detailed_ornate_fantasy_achievement_badge_a_ci.png",
+    "source_sha256": "7044a46010aef4d93fea55be677ef2c6e840ea3fee8626e2fa279baeb6f25e79",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": true,
+    "background_note": "Existing alpha preserved"
+  },
+  {
+    "id": "EW_B01_ACH_CH11",
+    "name": "Halfway Home",
+    "file": "05_ARTWORK/achievements/03_halfway_home.webp",
+    "original": "05_ARTWORK/achievements/originals/03_halfway_home.png",
+    "source": "a_detailed_richly_detailed_fantasy_style_achievem.png",
+    "source_sha256": "1737d3ccf330355630d49fb3f5af112105a1e4d0bd93354768f3d4c6c6287e69",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": true,
+    "background_note": "Existing alpha preserved"
+  },
+  {
+    "id": "EW_B01_ACH_CH13",
+    "name": "Heart of Stone",
+    "file": "05_ARTWORK/achievements/04_heart_of_stone.webp",
+    "original": "05_ARTWORK/achievements/originals/04_heart_of_stone.png",
+    "source": "a_detailed_polished_fantasy_badge_medallion_in_th.png",
+    "source_sha256": "e52b89e464537c2ecc738ebd605bcac4e25998f55ce30c2cdce75cd0892d49f0",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": false,
+    "background_note": "Opaque background retained; needs cleanup if transparency required"
+  },
+  {
+    "id": "EW_B01_ACH_CH15",
+    "name": "Among the Peaks",
+    "file": "05_ARTWORK/achievements/05_among_the_peaks.webp",
+    "original": "05_ARTWORK/achievements/originals/05_among_the_peaks.png",
+    "source": "a_detailed_polished_fantasy_digital_illustration.png",
+    "source_sha256": "0262e1301f4f293e160f316c3a0244c3dc7b172bf0271ae04a4e24283d809541",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": false,
+    "background_note": "Opaque background retained; needs cleanup if transparency required"
+  },
+  {
+    "id": "EW_B01_ACH_CH17",
+    "name": "Beyond the Mountains",
+    "file": "05_ARTWORK/achievements/06_beyond_the_mountains.webp",
+    "original": "05_ARTWORK/achievements/originals/06_beyond_the_mountains.png",
+    "source": "a_highly_detailed_realistic_fantasy_illustration.png",
+    "source_sha256": "fbf5e5164cbcc621d11a0e2a7947e14d6adc7539b0b871730a9a5c036f51f940",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": true,
+    "background_note": "Existing alpha preserved"
+  },
+  {
+    "id": "EW_B01_ACH_CH19",
+    "name": "A Light to Guide You",
+    "file": "05_ARTWORK/achievements/07_a_light_to_guide_you.webp",
+    "original": "05_ARTWORK/achievements/originals/07_a_light_to_guide_you.png",
+    "source": "a_detailed_ornate_badge_medallion_illustration_a.png",
+    "source_sha256": "16ece38fab022d6b85910c88125f61a5b7da4c06cc5f7f8174c2ca5a2a6e90f6",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": true,
+    "background_note": "Existing alpha preserved"
+  },
+  {
+    "id": "EW_B01_ACH_CH21",
+    "name": "The Keeper of Three Lanterns",
+    "file": "05_ARTWORK/achievements/08_the_keeper_of_three_lanterns.webp",
+    "original": "05_ARTWORK/achievements/originals/08_the_keeper_of_three_lanterns.png",
+    "source": "a_highly_detailed_fantasy_storybook_badge_medalli.png",
+    "source_sha256": "d5ecbbc84760d675b9cd0c986c0b1f4aa394d98dea804083750801496d657bc9",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": true,
+    "background_note": "Existing alpha preserved"
+  },
+  {
+    "id": "EW_B01_ACH_FIRST_STEP",
+    "name": "The Road Begins",
+    "file": "05_ARTWORK/achievements/09_the_road_begins.webp",
+    "original": "05_ARTWORK/achievements/originals/09_the_road_begins.png",
+    "source": "a_highly_detailed_fantasy_style_circular_badge_me.png",
+    "source_sha256": "829848fceb5a5b2434eb0baac5bfc3246194e4a2c9aac377dfb9a1d999a052b8",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": false,
+    "background_note": "Opaque background retained; needs cleanup if transparency required"
+  },
+  {
+    "id": "EW_B01_ACH_MOSSWICK",
+    "name": "A Kind Welcome",
+    "file": "05_ARTWORK/achievements/10_a_kind_welcome.webp",
+    "original": "05_ARTWORK/achievements/originals/10_a_kind_welcome.png",
+    "source": "a_detailed_highly_detailed_fantasy_medieval_style.png",
+    "source_sha256": "b5ed024c197fdb0c7bda02ea64b88ba648d12d25b9220eac2fde0c377867a81b",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": false,
+    "background_note": "Opaque background retained; needs cleanup if transparency required"
+  },
+  {
+    "id": "EW_B01_ACH_STONES",
+    "name": "The Whispering Circle",
+    "file": "05_ARTWORK/achievements/11_the_whispering_circle.webp",
+    "original": "05_ARTWORK/achievements/originals/11_the_whispering_circle.png",
+    "source": "a_highly_detailed_fantasy_achievement_badge_a_cir.png",
+    "source_sha256": "83830f59ca76c4f95d3212450753c4399415964661546855ff9d2375092417cc",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": false,
+    "background_note": "Opaque background retained; needs cleanup if transparency required"
+  },
+  {
+    "id": "EW_B01_ACH_TREASURES",
+    "name": "Little Things, Great Memories",
+    "file": "05_ARTWORK/achievements/12_little_things_great_memories.webp",
+    "original": "05_ARTWORK/achievements/originals/12_little_things_great_memories.png",
+    "source": "a_highly_detailed_richly_lit_fantasy_style_badge.png",
+    "source_sha256": "79bc516d261157fc32bdc4f12c127fe18a2cfc0416e5c39c07e0e912a2b7b3fd",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": false,
+    "background_note": "Opaque background retained; needs cleanup if transparency required"
+  },
+  {
+    "id": "EW_B01_ACH_FEATHER",
+    "name": "A Feather for a Friend",
+    "file": "05_ARTWORK/achievements/13_a_feather_for_a_friend.webp",
+    "original": "05_ARTWORK/achievements/originals/13_a_feather_for_a_friend.png",
+    "source": "a_highly_detailed_realistic_fantasy_medieval_styl.png",
+    "source_sha256": "c4b2bf56c218ffe88c0ea5b1a90b55fe74a660051135b0e4da6dcdb127b3fb96",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": false,
+    "background_note": "Opaque background retained; needs cleanup if transparency required"
+  },
+  {
+    "id": "EW_B01_ACH_REFLECTION",
+    "name": "A Thought Along the Way",
+    "file": "05_ARTWORK/achievements/14_a_thought_along_the_way.webp",
+    "original": "05_ARTWORK/achievements/originals/14_a_thought_along_the_way.png",
+    "source": "a_highly_detailed_digital_illustration_badge_emble.png",
+    "source_sha256": "9fc4b823c77c36ec32c07a8306ee6fdb157c1c66f3296ba1f19d65c8c48b9522",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": false,
+    "background_note": "Opaque background retained; needs cleanup if transparency required"
+  },
+  {
+    "id": "EW_B01_ACH_ENCOUNTERS",
+    "name": "Every Little Moment",
+    "file": "05_ARTWORK/achievements/15_every_little_moment.webp",
+    "original": "05_ARTWORK/achievements/originals/15_every_little_moment.png",
+    "source": "a_highly_detailed_fantasy_style_badge_emblem_like.png",
+    "source_sha256": "83fb3e2a2da14e24ab6d2ce5c2aa9db7f35c3a1c6b645f1edb5b31618566afe2",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": false,
+    "background_note": "Opaque background retained; needs cleanup if transparency required"
+  },
+  {
+    "id": "EW_B01_ACH_EPILOGUE",
+    "name": "Remember the First",
+    "file": "05_ARTWORK/achievements/16_remember_the_first.webp",
+    "original": "05_ARTWORK/achievements/originals/16_remember_the_first.png",
+    "source": "a_highly_detailed_realistic_fantasy_styled_circul.png",
+    "source_sha256": "fb975aa76db6e8c4f1602f884522a528c159e22b60d79e0e0b53815e5692779a",
+    "status": "final reviewed design; matched visually to conversation",
+    "transparent": false,
+    "background_note": "Opaque background retained; needs cleanup if transparency required"
+  },
+  {
+    "id": "EW_B01_COMPLETION_MEDAL",
+    "name": "500 km completion medal",
+    "file": "05_ARTWORK/completion_medal/completion_medal.webp",
+    "original": "05_ARTWORK/completion_medal/originals/completion_medal.png",
+    "source": "Everwold_Completion_Medal_Seven_Leaves.png",
+    "source_sha256": "7e7aa4a639f69280c5bc1c328547eab9776497c768f871cf14fc32e4e3565ce7",
+    "status": "owner approved corrected seven-leaf version",
+    "transparent": true,
+    "background_note": "Existing alpha preserved."
+  },
+  {
+    "id": "world_map_png",
+    "file": "05_ARTWORK/world_map/Everwold_World_Map.png",
+    "source": "Everwold_World_Map.png",
+    "source_sha256": "fccd4e94c1a47049cf2be5329cfdafe305e5174f9d20d1f70151e27f3ae76f7d",
+    "status": "designated schematic route reference; not to scale"
+  },
+  {
+    "id": "world_map_svg",
+    "file": "05_ARTWORK/world_map/Everwold_World_Map.svg",
+    "source": "Everwold_World_Map.svg",
+    "source_sha256": "c908fbe104b959448fa5f58bcc6f421246148bcf82fe5811b7bc22a807b95c34",
+    "status": "designated schematic route reference; not to scale"
+  },
+  {
+    "id": "world_map_illustrated_png",
+    "file": "05_ARTWORK/world_map/Everwold_Illustrated_Map_Polished.png",
+    "source": "Everwold_Illustrated_Map_Polished.png",
+    "source_sha256": "3127ce1015e5fcc37a58fd8d89a07ece52163a586fa7dd0d1c526c66067cdb79",
+    "status": "owner approved player-facing illustrated map; not to scale"
+  },
+  {
+    "id": "world_map_illustrated_svg",
+    "file": "05_ARTWORK/world_map/Everwold_Illustrated_Map_Polished.svg",
+    "source": "Everwold_Illustrated_Map_Polished.svg",
+    "source_sha256": "dd72a431ba6712638e344741ef4a5bd9a42d9a3738ff9bdf2b91162fb4988e99",
+    "status": "owner approved player-facing illustrated map; not to scale"
+  },
+  {
+    "id": "world_map_illustrated_webp",
+    "file": "05_ARTWORK/world_map/Everwold_Illustrated_Map_Polished.webp",
+    "source": "Everwold_Illustrated_Map_Polished.webp",
+    "source_sha256": "a7a9d397b324f12b5fcb848f721baef0ef588e1f46e15a945191a7b1e1df0da3",
+    "status": "owner approved player-facing illustrated map; not to scale"
+  }
+]

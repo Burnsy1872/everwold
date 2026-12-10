@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Everwold — Book I: The Long Road Home</title>
+    <meta
+      name="description"
+      content="An original woodland fantasy that unfolds as you run and walk. Your miles. Their journey."
+    />
+    <meta name="application-name" content="Everwold" />
+    <meta name="apple-mobile-web-app-title" content="Everwold" />
+    <meta name="theme-color" content="#11170f" />
+    <link rel="stylesheet" href="assets/fonts/fonts.css?v=1" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icon-180.png" />
+    <link rel="stylesheet" href="css/base.css?v=1" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Everwold home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">Everwold</span>
+      </a>
+      <div id="account" class="account"></div>
+    </header>
+
+    <main id="app" aria-live="polite">
+      <p class="loading">Lighting the lanterns…</p>
+    </main>
+
+    <footer class="site-footer">
+      <p>Everwold · Book I — The Long Road Home</p>
+      <p class="fine">An original woodland fantasy. Your miles. Their journey.</p>
+    </footer>
+
+    <dialog id="auth-dialog" class="dialog">
+      <form id="auth-form" class="dialog-card" method="dialog">
+        <h2 id="auth-title">Sign in</h2>
+        <p class="dialog-note" id="auth-note">
+          Your journey is personal. No leaderboards, no sharing.
+        </p>
+        <label>
+          <span>Email</span>
+          <input id="auth-email" name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input
+            id="auth-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            minlength="8"
+            required
+          />
+        </label>
+        <label id="auth-name-field" hidden>
+          <span>Your name</span>
+          <input id="auth-name" name="name" type="text" autocomplete="nickname" />
+        </label>
+        <p class="form-error" id="auth-error" role="alert"></p>
+        <button class="button primary" id="auth-submit" type="submit">Sign in</button>
+        <button class="button subtle" id="auth-switch" type="button">
+          Need an account? Create one
+        </button>
+        <button class="button ghost" id="auth-cancel" type="button">Cancel</button>
+      </form>
+    </dialog>
+
+    <dialog id="account-dialog" class="dialog">
+      <section class="dialog-card">
+        <h2>Your account</h2>
+        <p class="dialog-note" id="account-summary"></p>
+
+        <div class="account-block">
+          <h3>Strava</h3>
+          <p id="strava-status" class="status-line">Checking…</p>
+          <button class="button primary" id="strava-connect" type="button">
+            Connect Strava
+          </button>
+          <button class="button subtle" id="strava-disconnect" type="button" hidden>
+            Disconnect Strava
+          </button>
+          <p class="fine" id="strava-note"></p>
+        </div>
+
+        <div class="account-block">
+          <h3>Journey</h3>
+          <p id="journey-status" class="status-line"></p>
+        </div>
+
+        <div class="account-actions">
+          <button class="button subtle" id="account-close" type="button">Close</button>
+          <button class="button ghost" id="account-signout" type="button">Sign out</button>
+          <button class="button ghost danger" id="account-delete" type="button">Delete account</button>
+        </div>
+      </section>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js").catch(console.error);
+      }
+    </script>
+    <script type="module" src="js/app.js?v=1"></script>
+  </body>
+</html>

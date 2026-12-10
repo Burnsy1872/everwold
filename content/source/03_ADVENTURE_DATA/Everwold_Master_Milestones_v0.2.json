@@ -1,0 +1,1066 @@
+{
+  "schema_version": "1.0",
+  "content_version": "0.2",
+  "status": "consolidated draft awaiting approval",
+  "book": "The Long Road Home",
+  "canon": "v1.0",
+  "progression_note": "Distance thresholds represent player exercise, not literal character movement. Read in order; rest days have no penalty.",
+  "non_distance_unlocks": [
+    {
+      "id": "EW_B01_PROLOGUE",
+      "type": "prologue",
+      "unlock": "before_connection",
+      "source": "Everwold_Master_Manuscript_v0.4.md"
+    },
+    {
+      "id": "EW_B01_EPILOGUE",
+      "type": "epilogue",
+      "unlock": "after_CH21_completion_sequence",
+      "source": "Everwold_Master_Manuscript_v0.4.md"
+    }
+  ],
+  "milestones": [
+    {
+      "distance_km": 0,
+      "id": "EW_B01_CH01",
+      "type": "chapter",
+      "title": "The Night the River Rose",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": null,
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 5,
+      "id": "EW_B01_EN005",
+      "type": "encounter",
+      "title": "What the River Left Behind",
+      "body": "At the edge of the woodland, Rowan unfolded the torn sailcloth he had carried from the riverbank. One corner was badly ripped, but the rest would keep some of the rain away. Pip held it whilst he folded it into a bundle. Bramble glanced back towards the river. “We’ll tell someone about the crew as soon as we find help.” Rowan tucked the cloth beneath his arm. None of them spoke for a little while.",
+      "continuity_note": "Recovered sailcloth; no return to wreck or new survivors.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 10,
+      "id": "EW_B01_EN010",
+      "type": "encounter",
+      "title": "A Little Spring",
+      "body": "A trickle of water emerged between two stones beneath a bank of ferns. Bramble stopped to examine it. “A useful place to remember.” He marked the spot on his map whilst Rowan rested. Pip listened to the little stream. After the roar of the river, she was rather glad that water could still make a gentle sound.",
+      "continuity_note": "Water source noted; no claim that untreated water is safe.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 15,
+      "id": "EW_B01_EN015",
+      "type": "encounter",
+      "title": "A Modest Harvest",
+      "body": "Pip spotted two bruised apples beneath an apple tree on higher ground, well away from the floodwater. She showed them to Rowan. “Not quite a basket of groceries.” He examined them and tucked the usable fruit away for supper. Bramble looked at the little mouse. “A baker and a provisioner, it seems.” Pip stood a little taller.",
+      "continuity_note": "Two apples reserved for Chapter II; berries are deferred to avoid changing the meal.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 20,
+      "id": "EW_B01_EN020",
+      "type": "encounter",
+      "title": "Before Nightfall",
+      "body": "The light was fading when Rowan found a sheltered hollow beneath the trees. Bramble helped him choose a place away from the river. Pip produced a rather damp loaf from amongst the things they had gathered after the wreck. “I don’t think Mother would sell this.” Rowan glanced at the sailcloth. “Then we’d better make ourselves a kitchen.”",
+      "continuity_note": "Ends before Chapter II shelter, fire and supper; loaf is salvage, not ruined backpack provisions.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 25,
+      "id": "EW_B01_CH02",
+      "type": "chapter",
+      "title": "Three Strangers",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": null,
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 30,
+      "id": "EW_B01_EN030",
+      "type": "encounter",
+      "title": "A Roof of Leaves",
+      "body": "A passing shower sent the three beneath a broad overhang of roots on a raised bank. Rowan kept his bandaged paw close to his chest whilst Bramble checked the trail ahead. Pip watched the rain drip from the leaves. “At least we don’t have to build a roof this time.” Rowan chuckled. Before long the shower passed, and they continued.",
+      "continuity_note": "After Chapter II; paw remains injured.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 35,
+      "id": "EW_B01_EN035",
+      "type": "encounter",
+      "title": "A Quiet Rest",
+      "body": "Beside a woodland brook, the companions stopped to rest. Pip checked that Rowan’s bandage was still in place. “Doctor’s orders?” he asked. “Very important doctor’s orders.” Bramble settled beside them and studied the direction of the stream. For a little while there was nothing to do but listen.",
+      "continuity_note": "Water/rest encounter; no new injury or cure.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 40,
+      "id": "EW_B01_EN040",
+      "type": "encounter",
+      "title": "Someone Has Been Here",
+      "body": "Rowan noticed a fallen branch with a neatly cut end. Further along, the undergrowth had been cleared from the path. “Someone’s been working here,” he said. Pip hurried a few steps ahead, then waited for the others. Bramble examined the cut wood. “Aye. We’re not the only travellers in these parts.”",
+      "continuity_note": "First evidence of nearby people, not direct sight or smell of Mosswick.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 45,
+      "id": "EW_B01_EN045",
+      "type": "encounter",
+      "title": "The Worn Path",
+      "body": "The narrow trail joined a wider path, worn smooth by many passing paws. Bramble folded his map. “This looks rather more promising.” Pip brushed the mud from her coat. “Do you think there’ll be a bakery?” Rowan smiled. “I’d settle for a chair.” They followed the path together.",
+      "continuity_note": "Preserves bread smell as first direct indication of Mosswick in Chapter III.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 50,
+      "id": "EW_B01_CH03",
+      "type": "chapter",
+      "title": "The Kindness of Mosswick",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": null,
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 55,
+      "id": "EW_B01_EN055",
+      "type": "encounter",
+      "title": "A Gift of Kindness",
+      "body": "Pip held the little wooden acorn in her paw as they walked. She remembered the squirrel who had given it to her, and Agnes’s warm kitchen. “When we get home, I think I’ll make something for someone I don’t know.” Rowan asked what she had in mind. “Bread, obviously.”",
+      "continuity_note": "Acorn already acquired in Chapter III; no duplicate reward.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 60,
+      "id": "EW_B01_EN060",
+      "type": "encounter",
+      "title": "The Long Way Round",
+      "body": "A fallen tree lay across the path. Rowan began looking for a way over it, but Bramble pointed to a clear stretch of ground around its roots. “Not every obstacle needs climbing.” Pip followed the old badger around the tree. Rowan came after them, taking care of his injured paw.",
+      "continuity_note": "No new injury; no major route choice.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 65,
+      "id": "EW_B01_EN065",
+      "type": "encounter",
+      "title": "A Piece of Wood",
+      "body": "Rowan noticed a sound piece of fallen wood, large enough for two small carvings beside the trail. He turned it over, studying the grain, before slipping it into his satchel. “What’s that for?” Pip asked. “Not sure yet.” He looked at the wood again. “Something small, perhaps.”",
+      "continuity_note": "Enough wood for both gifts; their purpose remains unrevealed.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 70,
+      "id": "EW_B01_EN070",
+      "type": "encounter",
+      "title": "A Place for Everything",
+      "body": "Bramble stopped to tighten the straps on his travelling bag. Pip offered to help and carefully held his notebook whilst he adjusted them. “Is this the one you draw in?” she asked. “Aye. My own notes.” He returned it to the bag beside Hazel’s journal. “Best keep the two together.”",
+      "continuity_note": "Distinguishes journals; Pip does not read Hazel’s final page.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 75,
+      "id": "EW_B01_CH04",
+      "type": "chapter",
+      "title": "Beyond the Familiar",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": null,
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 80,
+      "id": "EW_B01_EN080",
+      "type": "encounter",
+      "title": "Three of Us",
+      "body": "Pip thought about Tobin as they walked beneath the trees. “Do you think he’s home by now?” Rowan looked back along the trail. “I hope so.” Bramble tapped his staff against a root. “We got him to a path he knew. That was the best we could do.” Pip moved closer to her companions.",
+      "continuity_note": "No confirmation of Tobin’s arrival; staff recovered in Chapter IV.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 85,
+      "id": "EW_B01_EN085",
+      "type": "encounter",
+      "title": "A Shared Load",
+      "body": "Rowan adjusted his satchel with his uninjured paw. Bramble offered to carry some of the provisions for a while. Rowan almost refused, then handed him a small bundle. “Thank you.” Pip looked pleased. “See? We’re getting rather good at this travelling business.”",
+      "continuity_note": "Temporary transfer of provisions only; injury not healed yet.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 90,
+      "id": "EW_B01_EN090",
+      "type": "encounter",
+      "title": "Beneath the Branches",
+      "body": "The trees grew taller, and the afternoon light fell in narrow shafts between their branches. Pip tried to count the roots crossing the path, but soon lost track. Bramble waited whilst she caught up. “There’s no hurry, lass.” She took one last look upwards before following him.",
+      "continuity_note": "No early Aelori or Waystone reveal.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 95,
+      "id": "EW_B01_EN095",
+      "type": "encounter",
+      "title": "The Forest Ahead",
+      "body": "At a bend in the path, the companions paused beneath the shelter of the trees. Rowan checked their provisions. Bramble studied the trail ahead. Pip tucked her scarf more securely around her neck. “Ready?” Rowan asked. She nodded. Together they continued into the Elderwood.",
+      "continuity_note": "No new supernatural event; Chapter V owns the ancient shelter and glowing Waystone reveal.",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 100,
+      "id": "EW_B01_CH05",
+      "type": "chapter",
+      "title": "Into the Elderwood",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": "The First Hundred",
+      "act": 1,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 105,
+      "id": "EW_B01_EN105",
+      "type": "encounter",
+      "title": "A Road Beneath the Roots",
+      "body": "A straight line of flat stones disappeared beneath the roots of an enormous tree. Pip tried to follow it with her eyes. “Do you think it goes all the way home?” Bramble crouched beside the stones. “I think the tree has had rather more time to decide where it’s going than we have.” Rowan helped him to his feet, and they followed the woodland trail.",
+      "continuity_note": "No confirmed ancient road until Chapter VI.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 110,
+      "id": "EW_B01_EN110",
+      "type": "encounter",
+      "title": "The Smallest Shelter",
+      "body": "A shower rattled through the canopy. Pip tucked herself beneath Rowan’s cloak whilst Bramble wrapped his journal in a dry cloth. “Room for one more?” asked the badger. Rowan looked at the size of him. “Not unless you’ve become considerably smaller.” They waited beneath the branches until the rain eased.",
+      "continuity_note": "Hazel’s journal protected; no new discovery.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 115,
+      "id": "EW_B01_EN115",
+      "type": "encounter",
+      "title": "A Familiar Stitch",
+      "body": "Pip noticed a loose thread on her purple scarf and carefully tucked it back into the wool. “Mother would have fixed that in a moment.” Rowan sat beside her. “Willow always says my repairs look better on furniture than on clothes.” Pip laughed. She left the thread alone.",
+      "continuity_note": "Scarf retained; no new supplies.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 120,
+      "id": "EW_B01_EN120",
+      "type": "encounter",
+      "title": "The Shape of a Road",
+      "body": "The trees began to thin, and the ground ahead looked unusually level. Bramble paused to compare the landscape with his map. Pip peered over its edge. “Are we lost again?” “We are investigating,” he replied. Rowan grinned. “That sounds considerably better.”",
+      "continuity_note": "Approaches Chapter VI without revealing the road early.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 125,
+      "id": "EW_B01_CH06",
+      "type": "chapter",
+      "title": "Echoes of the Forgotten",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": null,
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 130,
+      "id": "EW_B01_EN130",
+      "type": "encounter",
+      "title": "A Leaf That Never Falls",
+      "body": "Pip took out her bronze leaf and held it beside a fallen oak leaf. The shapes were different, but both fitted neatly across her little paw. “This one won’t crumble.” She wrapped the bronze leaf again before putting it away. Bramble watched her with a quiet smile.",
+      "continuity_note": "Existing bronze leaf only; no magical properties.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 135,
+      "id": "EW_B01_EN135",
+      "type": "encounter",
+      "title": "Something Taking Shape",
+      "body": "During a rest, Pip noticed Rowan working at the piece of wood he had picked up earlier. “Is it a spoon?” “Not quite.” “A very small chair?” Rowan brushed away a shaving. “You’ll have to wait and see.” Pip decided that waiting was a particularly difficult sort of work.",
+      "continuity_note": "Carving setup from 65 km; no completed gift or new tool specification.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 140,
+      "id": "EW_B01_EN140",
+      "type": "encounter",
+      "title": "The Sound of Water",
+      "body": "A breeze carried the sound of running water from somewhere beyond the trees. Pip stopped to listen. After the silent river, even that distant trickle was comforting. Bramble made no attempt to find its source. They had a road to follow, and daylight was slipping away.",
+      "continuity_note": "Does not establish recovery of the silent river.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 145,
+      "id": "EW_B01_EN145",
+      "type": "encounter",
+      "title": "An Unfinished Question",
+      "body": "Pip walked beside Bramble for a while. “Did Hazel ask lots of questions?” “Constantly.” “More than me?” Bramble considered this with exaggerated seriousness. “It was a close contest.” Pip seemed rather pleased by the answer.",
+      "continuity_note": "No new expedition facts; maintains Bramble’s guardedness.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 150,
+      "id": "EW_B01_CH07",
+      "type": "chapter",
+      "title": "The Whispering Stones",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": null,
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 155,
+      "id": "EW_B01_EN155",
+      "type": "encounter",
+      "title": "Six Little Marks",
+      "body": "Pip drew seven little shapes in her notebook and shaded six of them. She left the last one empty. “So I remember,” she explained when Rowan glanced over. He nodded. Neither of them had an answer for the seventh stone.",
+      "continuity_note": "Records known observation; no new explanation.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 160,
+      "id": "EW_B01_EN160",
+      "type": "encounter",
+      "title": "The Changing Ground",
+      "body": "The firm woodland trail gradually softened beneath their boots. Bramble stopped to examine a muddy patch from the edge of the path. “We’ll need to be a little more careful from here.” Pip moved closer to Rowan. For once, she had no objection to walking in the middle.",
+      "continuity_note": "Approach to marshes; no premature rescue.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 165,
+      "id": "EW_B01_EN165",
+      "type": "encounter",
+      "title": "A Useful Length of Rope",
+      "body": "Rowan checked the coil of rope they had been given in Mosswick and secured it where it could be reached easily. Pip watched him. “Do you think we’ll need that?” “I hope not.” Bramble tapped his staff against the firm trail. “Hope and preparation make rather good travelling companions.”",
+      "continuity_note": "Existing Agnes rope prepared for Chapter VIII.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 170,
+      "id": "EW_B01_EN170",
+      "type": "encounter",
+      "title": "A Different Kind of Quiet",
+      "body": "The last tall trees stood behind them. Ahead, reeds rustled and mist gathered in the hollows. Pip started to ask whether the marshes had an end, then decided that Bramble probably had enough questions to answer. She pulled her scarf closer and stayed beside her companions.",
+      "continuity_note": "No new supernatural event; ends before Chapter VIII danger.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 175,
+      "id": "EW_B01_CH08",
+      "type": "chapter",
+      "title": "Into the Hollow Marshes",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": null,
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 180,
+      "id": "EW_B01_EN180",
+      "type": "encounter",
+      "title": "One Plank at a Time",
+      "body": "Rowan led the way along the raised boardwalk, keeping his pace slow enough for Pip. She watched the lanterns rather than the water beneath them. “I like roads that tell you where they are.” Bramble agreed that this was a perfectly reasonable quality in a road.",
+      "continuity_note": "After rescue and discovery of lantern boardwalk.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 185,
+      "id": "EW_B01_EN185",
+      "type": "encounter",
+      "title": "A Rather Muddy Mouse",
+      "body": "Pip examined the dried mud on her coat. “Mother will think I’ve been gardening.” Rowan looked at his own boots. “Then we must have planted an entire field.” Bramble gave a small chuckle. Pip found that laughing made the memory of the marsh a little less frightening.",
+      "continuity_note": "Mud and fear persist; no new injury.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 190,
+      "id": "EW_B01_EN190",
+      "type": "encounter",
+      "title": "The Lantern Ahead",
+      "body": "Mist drifted between the boardwalk lanterns, hiding one whilst revealing the next. Bramble kept the companions together. Pip counted the lights as they passed. She thought of the little lantern at home and wondered whether Mother still lit it in the evenings.",
+      "continuity_note": "Pip does not know the Meanwhile scenes.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 195,
+      "id": "EW_B01_EN195",
+      "type": "encounter",
+      "title": "The Sound of Home",
+      "body": "Another bell sounded across the water. This time it seemed much nearer. Pip imagined a warm room, a chair and something that had not been carried in a backpack. “Do you think they have bread?” Rowan smiled. “I suspect we’re about to find out.”",
+      "continuity_note": "Ends before entering Reedhaven; no early meeting with Alder or Corvin.",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 200,
+      "id": "EW_B01_CH09",
+      "type": "chapter",
+      "title": "The Bells of Reedhaven",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": "Beyond the Mist",
+      "act": 2,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 205,
+      "id": "EW_B01_EN205",
+      "type": "encounter",
+      "title": "A Window Above the Water",
+      "body": "Pip sat beside the guesthouse window, watching the reflections ripple between the wooden supports. “Do you think Mother can see these same stars?” Rowan pulled a chair beside her. “If the clouds let her.” Pip rested her chin upon her paws. She hoped the sky above Fernhollow was clear.",
+      "continuity_note": "Reedhaven evening; no knowledge of the letter’s eventual delivery.",
+      "act": 3,
+      "map_location_policy": "retain_current_story_location",
+      "story_timing": "stationary_interlude",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 210,
+      "id": "EW_B01_EN210",
+      "type": "encounter",
+      "title": "A Familiar Silence",
+      "body": "Bramble turned Hazel’s journal over in his paws. From the other side of the room came the gentle sound of Pip settling beneath her blanket. He had so many questions for Corvin, yet could not decide which to ask first. He put the journal beside him and listened to the water.",
+      "continuity_note": "Private Bramble viewpoint after Chapter IX; no revelation to companions.",
+      "act": 3,
+      "map_location_policy": "retain_current_story_location",
+      "story_timing": "stationary_interlude",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 215,
+      "id": "EW_B01_EN215",
+      "type": "encounter",
+      "title": "The Last Crumb",
+      "body": "Pip remembered the bread they had eaten the previous evening.\n\n“I think bread tastes better when you haven’t had enough of it for a while.”\n\nRowan glanced at her. “You said that about dry socks.”\n\n“I can appreciate two things.”\n\nShe folded her blanket with considerable satisfaction.",
+      "continuity_note": "Remembered supper; before Chapter X breakfast.",
+      "act": 3,
+      "map_location_policy": "retain_current_story_location",
+      "story_timing": "stationary_interlude",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 220,
+      "id": "EW_B01_EN220",
+      "type": "encounter",
+      "title": "Beyond the Window",
+      "body": "Through the window, Rowan watched reeds bend in the morning breeze. The mountains seemed a little nearer than they had yesterday. He thought of the workshop at home and the two little faces that would appear whenever he opened its door. Then he turned to help Pip gather her belongings.",
+      "continuity_note": "Before Chapter X breakfast and introduction; no departure yet.",
+      "act": 3,
+      "map_location_policy": "retain_current_story_location",
+      "story_timing": "stationary_interlude",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 225,
+      "id": "EW_B01_CH10",
+      "type": "chapter",
+      "title": "An Old Friend",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": null,
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 230,
+      "id": "EW_B01_EN230",
+      "type": "encounter",
+      "title": "Room for Four",
+      "body": "At the campsite Pip shifted a bundle away from the fire. “There. A place for Corvin.” The raven looked down from his branch. “Most considerate.” “You can come down if you like.” “I rather enjoy the view.” Pip considered the branch. “I think I prefer my place.”",
+      "continuity_note": "After reunion; Corvin remains temporary companion.",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 235,
+      "id": "EW_B01_EN235",
+      "type": "encounter",
+      "title": "Two Little Ears",
+      "body": "During a rest Rowan brushed a shaving from the wood in his paws. Pip tilted her head. “That looks like a fox.” Rowan turned it over. “It might do, eventually.” “A very small fox.” He smiled. “That is rather the idea.”",
+      "continuity_note": "Carving payoff setup from 65 and 135 km; gift unfinished.",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 240,
+      "id": "EW_B01_EN240",
+      "type": "encounter",
+      "title": "The Old Road East",
+      "body": "The road rose gently above the wet ground. Bramble compared its direction with his map whilst Corvin watched from a nearby branch. “Still trust those old maps?” the raven asked. “More than I trust your directions.” Pip giggled. Rowan waited until they had agreed which way to go.",
+      "continuity_note": "Approach Sunken City; no new route or lore established.",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 245,
+      "id": "EW_B01_EN245",
+      "type": "encounter",
+      "title": "A Decision Together",
+      "body": "Pip noticed Bramble had grown quiet as they walked. She did not ask another question. Instead, she matched his slower steps. Rowan waited at a bend in the road, and Corvin settled nearby. For a little while nobody hurried anyone.",
+      "continuity_note": "Preserves decision to enter city in Chapter XI.",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 250,
+      "id": "EW_B01_CH11",
+      "type": "chapter",
+      "title": "The Sunken City",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": "Halfway Home",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 255,
+      "id": "EW_B01_EN255",
+      "type": "encounter",
+      "title": "Back Beneath the Sky",
+      "body": "Pip looked up at the open sky from their hillside camp. “I like ceilings that are very far away.” Rowan glanced at the clouds. “That one should suit you.” She drew her scarf closer and settled beside him. The evening breeze felt rather wonderful after the darkness below.",
+      "continuity_note": "After evacuation; no return to unstable ruins.",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 260,
+      "id": "EW_B01_EN260",
+      "type": "encounter",
+      "title": "Somewhere to Belong",
+      "body": "Pip traced the seven leaves on her little traveller’s token before putting it safely away. “Do you think someone carried it a very long way?” Bramble considered the question. “Perhaps, lass.” She wondered whether its owner had once been as eager to reach home as she was.",
+      "continuity_note": "Token is ordinary, nonmagical; no owner confirmed.",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 265,
+      "id": "EW_B01_EN265",
+      "type": "encounter",
+      "title": "A Little More Room",
+      "body": "Rowan noticed Bramble struggling to fit his notebook beside the old journal. He held the bag open whilst the badger rearranged its contents. “You could ask, you know.” Bramble gave a small sigh. “Aye. I suppose I could.” Rowan waited until he was finished.",
+      "continuity_note": "Separate historical journal and current notebook; no new items.",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 270,
+      "id": "EW_B01_EN270",
+      "type": "encounter",
+      "title": "The Things We Cannot Say",
+      "body": "Corvin flew ahead and settled on a low branch. Bramble stopped beneath it. For a moment it seemed that one of them might speak. Neither did. Pip and Rowan waited further along the path. When the badger resumed walking, the raven followed.",
+      "continuity_note": "No premature apology or reconciliation before Chapter XII.",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 275,
+      "id": "EW_B01_CH12",
+      "type": "chapter",
+      "title": "The Weight of Secrets",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": null,
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 280,
+      "id": "EW_B01_EN280",
+      "type": "encounter",
+      "title": "A Gentler Road",
+      "body": "Pip walked between Bramble and Rowan whilst Corvin glided above the trail. “Do you think Hazel would have liked this view?” she asked. Bramble looked across the hills. “Aye, lass. I think she would.” He stopped for a moment longer before continuing.",
+      "continuity_note": "After cairn and apology; grief remains, no new Hazel history.",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 285,
+      "id": "EW_B01_EN285",
+      "type": "encounter",
+      "title": "A Place in the Sky",
+      "body": "Pip watched Corvin disappear briefly beyond a ridge before returning to a nearby tree. “I wish I could fly.” Rowan adjusted his satchel. “You would still find something to put in your backpack.” Pip thought about that. “I would need a very good backpack.”",
+      "continuity_note": "Corvin still with group; no early farewell.",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 290,
+      "id": "EW_B01_EN290",
+      "type": "encounter",
+      "title": "The Mountain Air",
+      "body": "A cold breeze swept down from the higher slopes. Pip tucked her paws beneath her coat sleeves. Rowan suggested they keep moving until they found a sheltered place to rest. Bramble studied the peaks. They looked much larger now than they had from the marshes.",
+      "continuity_note": "Approach Stonewatch; winter equipment acquired in Chapter XIII.",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 295,
+      "id": "EW_B01_EN295",
+      "type": "encounter",
+      "title": "A Sound of Hammers",
+      "body": "A faint metallic ringing carried across the valley. Pip stopped. “Is that a bell?” Rowan listened. “Sounds more like a hammer.” Another strike followed. Bramble folded his map. “Then I suspect we’re not far away.” Pip quickened her steps.",
+      "continuity_note": "No entry into Stonewatch or meeting Elspeth before Chapter XIII.",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 300,
+      "id": "EW_B01_CH13",
+      "type": "chapter",
+      "title": "The Walls of Stonewatch",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": "Heart of Stone",
+      "act": 3,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 305,
+      "id": "EW_B01_EN305",
+      "type": "encounter",
+      "title": "The First Ascent",
+      "body": "Pip stopped beside a bend in the road and looked up at the rising slopes. “Are all mountains this tall?”\n\n“Some are taller,” Bramble replied.\n\n“Please don’t tell this one. It might get ideas.”\n\nRowan laughed and waited for her to catch her breath before they continued.",
+      "continuity_note": "After Stonewatch; no injury yet.",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 310,
+      "id": "EW_B01_EN310",
+      "type": "encounter",
+      "title": "A Warmer Pair of Paws",
+      "body": "Pip tucked her mitten-covered paws beneath her arms. “I think Elspeth might be my favourite mountain goat.”\n\n“How many mountain goats do you know?” Rowan asked.\n\n“One. But she’s set a very high standard.”\n\nBramble adjusted his scarf against the breeze.",
+      "continuity_note": "Uses clothing obtained at Stonewatch.",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 315,
+      "id": "EW_B01_EN315",
+      "type": "encounter",
+      "title": "The World Below",
+      "body": "Through a gap between the pines, Rowan could see the road curling away into the valley. Pip tried to find Stonewatch, but the trees hid it from sight.\n\n“Funny,” she said. “It felt enormous when we were there.”\n\nBramble rested on his staff. “A different view can change a great many things.”",
+      "continuity_note": "Stonewatch no longer visible; no sight of home.",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 320,
+      "id": "EW_B01_EN320",
+      "type": "encounter",
+      "title": "A Mountain’s Patience",
+      "body": "Rowan suggested a short rest beside a sheltered bend. Pip sat down with such enthusiasm that Bramble chuckled.\n\n“Thought you wanted to get home quickly, lass.”\n\n“I do. My legs have a slightly different opinion.”\n\nThey waited until everyone was ready. The mountain could wait a little longer.",
+      "continuity_note": "Rest is narrative only; no real-world exercise penalty.",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 325,
+      "id": "EW_B01_CH14",
+      "type": "chapter",
+      "title": "Above the Clouds",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": null,
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 330,
+      "id": "EW_B01_EN330",
+      "type": "encounter",
+      "title": "A Message for a Stranger",
+      "body": "Pip wondered aloud who might find their note at the Wanderer’s Rest.\n\n“Perhaps a traveller with a very long way to go,” Rowan said.\n\n“Or someone who’s already nearly home.”\n\nShe liked both possibilities. Somewhere behind them, a few kind words were waiting for someone she might never meet.",
+      "continuity_note": "After departure; note already left in Chapter XIV.",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 335,
+      "id": "EW_B01_EN335",
+      "type": "encounter",
+      "title": "The Smallest Fox",
+      "body": "During a sheltered rest, Rowan took out the unfinished carving. Pip studied its little ears.\n\n“Will Rosie know it’s her?”\n\n“I hope so.”\n\n“Make sure Finn’s fox doesn’t look too sensible.”\n\nRowan laughed. “That shouldn’t be difficult.”\n\nHe tucked the carving away before they continued.",
+      "continuity_note": "Second fox remains unfinished until Chapter XVIII.",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 340,
+      "id": "EW_B01_EN340",
+      "type": "encounter",
+      "title": "Footprints in the Snow",
+      "body": "Pip glanced back at their footprints. The wind was already softening their edges.\n\n“Soon nobody will know we were here.”\n\nBramble tapped his notebook. “We will.”\n\nPip considered that, then promised herself to draw the mountains when they next stopped.",
+      "continuity_note": "No new collectible or magical phenomenon.",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 345,
+      "id": "EW_B01_EN345",
+      "type": "encounter",
+      "title": "The Tower Ahead",
+      "body": "The distant tower appeared between two ridges. Bramble slowed, studying its familiar outline.\n\n“Are you all right?” Rowan asked.\n\n“Aye. Just remembering.”\n\nPip walked beside him without asking another question. For once, she understood that silence could be a kindness.",
+      "continuity_note": "No tower entry or inscription before Chapter XV.",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 350,
+      "id": "EW_B01_CH15",
+      "type": "chapter",
+      "title": "Frostgate Pass",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": "Among the Peaks",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 355,
+      "id": "EW_B01_EN355",
+      "type": "encounter",
+      "title": "Waiting for the Sky",
+      "body": "Snow drifted past the narrow window. Pip counted the flakes until she lost track.\n\n“Still snowing,” she announced.\n\n“An excellent observation,” Bramble replied.\n\nRowan settled beside their belongings. They had shelter, and there was no reason to hurry into the storm.",
+      "continuity_note": "Tower waiting period; no departure.",
+      "act": 4,
+      "map_location_policy": "retain_current_story_location",
+      "story_timing": "stationary_interlude",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 360,
+      "id": "EW_B01_EN360",
+      "type": "encounter",
+      "title": "A Little Piece of Hazel",
+      "body": "Bramble thought again of the little heart beside Hazel’s initials. He remembered how pleased she had been whenever they found somewhere worth returning to.\n\nPip noticed his smile.\n\n“Good memory?”\n\n“A very good one, lass.”\n\nHe closed his journal and joined his friends.",
+      "continuity_note": "After initials discovery; final journal page remains unread.",
+      "act": 4,
+      "map_location_policy": "retain_current_story_location",
+      "story_timing": "stationary_interlude",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 365,
+      "id": "EW_B01_EN365",
+      "type": "encounter",
+      "title": "The Strength to Wait",
+      "body": "Pip inspected a loose thread on her coat. Rowan helped her tuck it beneath a toggle.\n\n“Being ready and not going anywhere is rather annoying.”\n\n“Sometimes waiting is the sensible thing.”\n\n“Even when you really want to go?”\n\n“Especially then.”\n\nShe examined the toggle. At least something was ready.",
+      "continuity_note": "No requirement for player to rest or exercise.",
+      "act": 4,
+      "map_location_policy": "retain_current_story_location",
+      "story_timing": "stationary_interlude",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 370,
+      "id": "EW_B01_EN370",
+      "type": "encounter",
+      "title": "When the Clouds Part",
+      "body": "A pale patch of sky appeared beyond the window, then vanished behind another cloud.\n\n“Nearly?” Pip asked.\n\n“Perhaps,” Bramble said.\n\nRowan kept their belongings together. They would leave when the weather allowed, not a moment before.",
+      "continuity_note": "Before Chapter XVI departure; no avalanche foreshadowing beyond canon.",
+      "act": 4,
+      "map_location_policy": "retain_current_story_location",
+      "story_timing": "stationary_interlude",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 375,
+      "id": "EW_B01_CH16",
+      "type": "chapter",
+      "title": "Against the Mountain",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": null,
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 380,
+      "id": "EW_B01_EN380",
+      "type": "encounter",
+      "title": "A Slower Step",
+      "body": "Bramble paused on the lower trail, leaning on both supports. Rowan stopped beside him without a word.\n\n“You needn’t stop every time I do.”\n\n“Good view from here,” Rowan replied.\n\nPip turned towards the hills. “Very good view.”\n\nBramble suspected neither of them had been looking at it until that moment. He was grateful all the same.",
+      "continuity_note": "After avalanche and descent; ankle still injured, both supports retained.",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 385,
+      "id": "EW_B01_EN385",
+      "type": "encounter",
+      "title": "Doctor Pip Returns",
+      "body": "“How is the patient?” Pip asked during a rest.\n\n“Surviving the expense,” Bramble replied.\n\n“Excellent. No additional biscuits required today.”\n\nRowan grinned. Bramble was moving a little more comfortably, but nobody suggested increasing their pace.",
+      "continuity_note": "Gradual recovery only; no medical claims or actual biscuit transaction.",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 390,
+      "id": "EW_B01_EN390",
+      "type": "encounter",
+      "title": "The First Green Leaves",
+      "body": "Pip found a little cluster of green leaves beside the trail. After so much snow, their colour seemed almost impossibly bright.\n\n“Look, Bramble.”\n\n“A welcome sight, lass.”\n\nThey left the plant untouched and continued. There was comfort in finding ordinary things again.",
+      "continuity_note": "Healthy local vegetation does not establish Hollowing defeated.",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 395,
+      "id": "EW_B01_EN395",
+      "type": "encounter",
+      "title": "A Familiar Breeze",
+      "body": "The breeze carried the scent of damp earth and grass. Rowan breathed deeply.\n\n“Smells a bit like home.”\n\nPip tightened the straps of her backpack. “Do you think Mother’s baking today?”\n\n“I should imagine so.”\n\nBramble smiled as they followed the road towards the valley, keeping their pace gentle.",
+      "continuity_note": "Before Edmund encounter; no knowledge of letters received.",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 400,
+      "id": "EW_B01_CH17",
+      "type": "chapter",
+      "title": "The Greenvale",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": "Beyond the Mountains",
+      "act": 4,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 405,
+      "id": "EW_B01_EN405",
+      "type": "encounter",
+      "title": "A Taste of the Greenvale",
+      "body": "Pip carefully divided the last of her honey cake into three pieces.\n\n“Edmund gave you one each,” Rowan reminded her.\n\n“Yes, but this is mine. Sharing mine is different.”\n\nBramble accepted his little piece with a solemn bow. It tasted all the sweeter for being offered.",
+      "continuity_note": "Honey cakes from Edmund; no new inventory.",
+      "act": 5,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 410,
+      "id": "EW_B01_EN410",
+      "type": "encounter",
+      "title": "A Little Further",
+      "body": "At a quiet bend, Bramble found himself relying less upon the extra walking stick. He was tempted to put it away, but thought better of it.\n\n“No hurry,” Rowan said.\n\n“Aye. I am beginning to appreciate that.”\n\nThey rested beside the road before continuing.",
+      "continuity_note": "Gradual recovery; both supports retained until 425 km.",
+      "act": 5,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 415,
+      "id": "EW_B01_EN415",
+      "type": "encounter",
+      "title": "The Familiar Things",
+      "body": "Pip recognised the shape of the gates along the fields.\n\n“Did you make any of these, Rowan?”\n\n“Not these ones.”\n\nShe examined a particularly crooked gate. “I thought not.”\n\nRowan gave a delighted laugh.",
+      "continuity_note": "No new repairs or delays.",
+      "act": 5,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 420,
+      "id": "EW_B01_EN420",
+      "type": "encounter",
+      "title": "A Promise for Breakfast",
+      "body": "“When we get home,” Pip announced, “you must both come to the bakery.”\n\n“Is that an invitation or an instruction?” Bramble asked.\n\n“An invitation. With instructions.”\n\nRowan promised to come whenever he could. Bramble said he would consider the matter very seriously indeed.",
+      "continuity_note": "Friendship continues after homecoming; no fixed schedule.",
+      "act": 5,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 425,
+      "id": "EW_B01_CH18",
+      "type": "chapter",
+      "title": "The Familiar Road",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": null,
+      "act": 5,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 430,
+      "id": "EW_B01_EN430",
+      "type": "encounter",
+      "title": "Those Still Away",
+      "body": "For a while after leaving the trading post, the companions spoke little.\n\n“I hope they find the others,” Pip said at last.\n\n“So do I,” Rowan replied.\n\nBramble watched the road ahead. Somewhere, other families were still waiting for news.",
+      "continuity_note": "Two missing crew remain unaccounted for; no resolution implied.",
+      "act": 5,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 435,
+      "id": "EW_B01_EN435",
+      "type": "encounter",
+      "title": "Two Small Gifts",
+      "body": "Rowan checked the cloth around the two little wooden foxes.\n\n“Do you think Rosie will like hers?”\n\nPip nodded. “Especially if Finn likes his.”\n\nHe tucked them safely into his satchel. For the first time in weeks, he could almost imagine placing them in his children’s paws.",
+      "continuity_note": "Both carvings completed in Chapter XVIII; gifts not delivered yet.",
+      "act": 5,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 440,
+      "id": "EW_B01_EN440",
+      "type": "encounter",
+      "title": "A Road Well Travelled",
+      "body": "Bramble stopped to let a cart pass along the narrow road. Its driver raised a paw in greeting.\n\nPip waved back. “I used to think travelling meant going somewhere nobody had ever been.”\n\n“And now?”\n\n“Sometimes it means going somewhere everybody knows.”",
+      "continuity_note": "Ordinary local traffic; not the reporting traveller.",
+      "act": 5,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 445,
+      "id": "EW_B01_EN445",
+      "type": "encounter",
+      "title": "The Hill Ahead",
+      "body": "The road began to climb again. Pip looked at Bramble’s staff, then at the slope.\n\n“Another mountain?”\n\n“Merely a hill, lass.”\n\n“Mountains probably start out saying that.”\n\nThey took their time, following the road towards Lantern Hill.",
+      "continuity_note": "Original staff only; Fernhollow not visible until Chapter XIX.",
+      "act": 5,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 450,
+      "id": "EW_B01_CH19",
+      "type": "chapter",
+      "title": "Lantern Hill",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": "A Light to Guide You",
+      "act": 5,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 455,
+      "id": "EW_B01_EN455",
+      "type": "encounter",
+      "title": "A Light Behind Us",
+      "body": "Before leaving the shelter of Elsie’s cottage, Pip thought about the lantern they had lit together.\n\n“Do you think it will still be burning when someone else comes?”\n\n“Perhaps,” Bramble said. “And perhaps they will light one of their own.”\n\nPip liked the thought of strangers sharing a little warmth.",
+      "continuity_note": "Interlude before departure in Chapter XX; no magical lantern.",
+      "act": 5,
+      "map_location_policy": "retain_current_story_location",
+      "story_timing": "stationary_interlude",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 460,
+      "id": "EW_B01_EN460",
+      "type": "encounter",
+      "title": "The Keeper’s Window",
+      "body": "Elsie had set a chair near the window. Pip sat there for a while, watching the valley grow dark.\n\nShe could not distinguish the bakery among the distant lights, but she knew it was there.\n\nFor once, she was content simply to sit.",
+      "continuity_note": "Lantern Hill evening; no premature reunion.",
+      "act": 5,
+      "map_location_policy": "retain_current_story_location",
+      "story_timing": "stationary_interlude",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 465,
+      "id": "EW_B01_EN465",
+      "type": "encounter",
+      "title": "A Traveller on the Valley Road",
+      "body": "At Elsie’s gate, a hare with a travelling bag asked Rowan about the valley road.\n\n“Perhaps I shall see you there,” he said.\n\n*Later, on the valley road…*\n\nThe same hare caught up with the three companions. He recognised Pip’s purple scarf and wished them a safe journey.\n\n“I’m bound for Fernhollow myself,” he said, continuing ahead.\n\nPip waved until he disappeared around the bend.",
+      "continuity_note": "Explicit flash-forward to Chapter XX travel, before the traveller reports their whereabouts; no arrival shown.",
+      "act": 5,
+      "story_timing": "flash_forward",
+      "map_location_policy": "retain_current_story_location",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 470,
+      "id": "EW_B01_EN470",
+      "type": "encounter",
+      "title": "Ready for the Road",
+      "body": "Rowan checked the straps of his satchel while Pip gathered her belongings. Bramble laid his staff beside the door.\n\n“Everything ready?” Rowan asked.\n\n“Almost,” Pip said, folding her scarf neatly beside her bag.\n\nTomorrow they would follow the valley road. Tonight there was nothing more to do but sleep.",
+      "continuity_note": "Pre-departure interlude; scarf retained and worn next day.",
+      "act": 5,
+      "map_location_policy": "retain_current_story_location",
+      "story_timing": "stationary_interlude",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 475,
+      "id": "EW_B01_CH20",
+      "type": "chapter",
+      "title": "The Last Miles",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": null,
+      "act": 5,
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 480,
+      "id": "EW_B01_EN480",
+      "type": "encounter",
+      "title": "A Place for Every Treasure",
+      "body": "Pip checked the fastening of her backpack. Her wooden acorn, bronze leaf, little boat and traveller’s token were safely inside.\n\n“Four treasures,” she said.\n\nBramble raised an eyebrow.\n\n“And two friends,” she added. “But you won’t fit in my bag.”",
+      "continuity_note": "Memory of the final camp evening before sleep; Four named keepsakes",
+      "act": 5,
+      "story_timing": "previous_evening_memory",
+      "map_location_policy": "retain_current_story_location",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 485,
+      "id": "EW_B01_EN485",
+      "type": "encounter",
+      "title": "What Shall We Tell Them?",
+      "body": "“Where do we start?” Pip asked.\n\n“With what?” Rowan said.\n\n“Everything. The mountains, the marshes, the stones...”\n\nBramble considered this. “Perhaps start by saying hello.”\n\nPip laughed. That seemed a very good place to begin.",
+      "continuity_note": "Memory of the final camp evening before sleep; Conversation",
+      "act": 5,
+      "story_timing": "previous_evening_memory",
+      "map_location_policy": "retain_current_story_location",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 490,
+      "id": "EW_B01_EN490",
+      "type": "encounter",
+      "title": "Together",
+      "body": "Rowan offered to help Pip check her backpack for tomorrow. She shook her head, then held out one of the straps for him to straighten.\n\nBramble laid his staff beside his blanket.\n\nThere was no need to ask whether they would finish the journey together.\n\nThey had known the answer for a very long time.",
+      "continuity_note": "Memory of the final camp evening before sleep; Friendship",
+      "act": 5,
+      "story_timing": "previous_evening_memory",
+      "map_location_policy": "retain_current_story_location",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 495,
+      "id": "EW_B01_EN495",
+      "type": "encounter",
+      "title": "Before the Dawn",
+      "body": "Pip lay beneath her blanket, listening to the last little sounds of the night. Her companions slept nearby. She thought of the bakery and wondered whether Mother would recognise her muddy coat. She tucked her scarf closer and waited for morning.",
+      "continuity_note": "Night before Chapter XXI; Pip can fall asleep again and wake first.",
+      "act": 5,
+      "story_timing": "night_before_final_chapter",
+      "map_location_policy": "retain_current_story_location",
+      "unlock_distance_kind": "player_earned_km"
+    },
+    {
+      "distance_km": 500,
+      "id": "EW_B01_CH21",
+      "type": "chapter",
+      "title": "The Long Road Home",
+      "source": "Everwold_Master_Manuscript_v0.4.md",
+      "achievement": "The Keeper of Three Lanterns",
+      "act": 5,
+      "unlock_distance_kind": "player_earned_km"
+    }
+  ]
+}

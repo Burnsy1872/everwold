@@ -1,0 +1,646 @@
+{
+  "package": "Everwold_Creative_Handover_v1.6_Final_Map",
+  "zipSha256": "3398CE85E59B0F76DADD7ED73ACAB10796F699119722BD50E6373DE79D296679",
+  "files": [
+    {
+      "path": "00_START_HERE/MASTER_AGENT_PROMPT.md",
+      "sha256": "89265e83680900a50de63c479319f56ed6fe342245343c534c9e9309e87160cb",
+      "bytes": 3939
+    },
+    {
+      "path": "01_STORY/chapter_index.json",
+      "sha256": "649f13c4bce7a451a6a482ffd4c41dbde90df1d526e729ab9feaa4ef1d80bb65",
+      "bytes": 7418
+    },
+    {
+      "path": "01_STORY/chapters/ch01.md",
+      "sha256": "33aa9a8c317d13efcb0e734e29b3f1806d5650a1cbe54e655738c1d370c05d32",
+      "bytes": 4722
+    },
+    {
+      "path": "01_STORY/chapters/ch02.md",
+      "sha256": "91104c5ba668aa07bf78fa4cf8be7ccb0261ae70be98109bec714f466658c445",
+      "bytes": 4791
+    },
+    {
+      "path": "01_STORY/chapters/ch03.md",
+      "sha256": "a0fcaadbad830ecd340da6cdde603d70226dc9ce7bda565dd9a68ad5a13227c0",
+      "bytes": 4961
+    },
+    {
+      "path": "01_STORY/chapters/ch04.md",
+      "sha256": "f4294801e8a5a3b1600c63daa3dc4de5a8d6cd90b8abb85b1816e1701f1efe94",
+      "bytes": 4489
+    },
+    {
+      "path": "01_STORY/chapters/ch05.md",
+      "sha256": "2d0464483497932b560b85288433a1d7160af1e6a81449834901e89ec8c38bf1",
+      "bytes": 5820
+    },
+    {
+      "path": "01_STORY/chapters/ch06.md",
+      "sha256": "5c18761147b748c78bfc20ae188f4efcac44940822672bce8979818769695741",
+      "bytes": 4655
+    },
+    {
+      "path": "01_STORY/chapters/ch07.md",
+      "sha256": "7d4ef28cf00958f6a306e3be526f70da5d909a0bb9eaae971d782cdb8650b98d",
+      "bytes": 5135
+    },
+    {
+      "path": "01_STORY/chapters/ch08.md",
+      "sha256": "5648763a2e159270a9450c585575f1656f4cf861f31df36b66bbe045b76376ab",
+      "bytes": 4629
+    },
+    {
+      "path": "01_STORY/chapters/ch09.md",
+      "sha256": "10834be2f9a0db399739bf686d8be998078befe16ee792d6eed5e671d637854f",
+      "bytes": 7249
+    },
+    {
+      "path": "01_STORY/chapters/ch10.md",
+      "sha256": "0b0d3d68d06482c02699c29489e175bc27fb59cda061ee1b290fcbafa5ad46dd",
+      "bytes": 6792
+    },
+    {
+      "path": "01_STORY/chapters/ch11.md",
+      "sha256": "dcaadf3b526f83d317afe519871e3e3b1aae09e47180dcbef232cd57abe06006",
+      "bytes": 8223
+    },
+    {
+      "path": "01_STORY/chapters/ch12.md",
+      "sha256": "fe993fb371edc78956179086ef67071a3db7953b5cfeb15f90f63460b12a7da1",
+      "bytes": 6589
+    },
+    {
+      "path": "01_STORY/chapters/ch13.md",
+      "sha256": "09af29326b5df0e78d495eb72cef308770100c17638967bc8b52f5455efff8de",
+      "bytes": 8116
+    },
+    {
+      "path": "01_STORY/chapters/ch14.md",
+      "sha256": "75a832d6b1ada5f33d8f41e77887605c981cad488d7a23f478581a9bf7ccf8b3",
+      "bytes": 7142
+    },
+    {
+      "path": "01_STORY/chapters/ch15.md",
+      "sha256": "f6d14383dacbb71d059bb6739245048998bdb60118b43666af514acedb6494b9",
+      "bytes": 7702
+    },
+    {
+      "path": "01_STORY/chapters/ch16.md",
+      "sha256": "d69d83fea771612dc97fbfc9c1518e7cfb1a86ad03e43dd18b240406fd5c24fb",
+      "bytes": 5724
+    },
+    {
+      "path": "01_STORY/chapters/ch17.md",
+      "sha256": "41fa58ece7ae09170ff7794884ba8f3c586518c0491b7d1b304d3ed6a7604da0",
+      "bytes": 7390
+    },
+    {
+      "path": "01_STORY/chapters/ch18.md",
+      "sha256": "d4ba70f44ee0ef2338780b96a0fb9a3bb1459a6b8d71f6ba6acdc2540066bdea",
+      "bytes": 6413
+    },
+    {
+      "path": "01_STORY/chapters/ch19.md",
+      "sha256": "069ab2884fa6d65a6c2b7635ac9e0543b65995a4b7ac17d247724c67504a31f3",
+      "bytes": 7015
+    },
+    {
+      "path": "01_STORY/chapters/ch20.md",
+      "sha256": "6c71f2b916164a414fedfe534e17899bac1c5c10df7f2785c22dda706fafb9d1",
+      "bytes": 6451
+    },
+    {
+      "path": "01_STORY/chapters/ch21.md",
+      "sha256": "fb92f5fdac0bfd116dba32bcfc6725e42625062243fbc5e512405628b280e668",
+      "bytes": 9870
+    },
+    {
+      "path": "01_STORY/chapters/epilogue.md",
+      "sha256": "28ad745e19aa80e792cf9cd5ec401e6043b16ae3b46778b577c9852525370aab",
+      "bytes": 2426
+    },
+    {
+      "path": "01_STORY/chapters/prologue.md",
+      "sha256": "33706a6aa1d105265afea90176f9d82b323b1fd49b1d8a86ec611d7128092f61",
+      "bytes": 3112
+    },
+    {
+      "path": "01_STORY/Everwold_Master_Manuscript_v0.4.md",
+      "sha256": "ca126dc23641442af90f1408e02b52faf6f83cd7596150e292d858ab6f731474",
+      "bytes": 139537
+    },
+    {
+      "path": "02_WORLD_AND_CANON/Everwold_Canon_Lock_v1.0.md",
+      "sha256": "c0ca1688f4f8cc1fed081e9fabda4f7348d66ec35071bf6a6fc9f7bd5dc0887f",
+      "bytes": 1589
+    },
+    {
+      "path": "02_WORLD_AND_CANON/Everwold_Mystery_Register_Audit.md",
+      "sha256": "edd213a126d27a65976340ef6c44d825c0fb3a412301866096b5fa1aeecf82ea",
+      "bytes": 4785
+    },
+    {
+      "path": "02_WORLD_AND_CANON/Everwold_Story_Bible_v0.1.md",
+      "sha256": "215556784ea5f8dacd1a6f264b2c92618116db57878926e845f486805b83e187",
+      "bytes": 17863
+    },
+    {
+      "path": "02_WORLD_AND_CANON/route_index.json",
+      "sha256": "24b9c2dc72dbc4cdf64ed8860105cdca7301c649197d626bfd8ea0f6dd2fdedb",
+      "bytes": 652
+    },
+    {
+      "path": "03_ADVENTURE_DATA/Everwold_Branching_Choices_v0.1.json",
+      "sha256": "3e05b1f4fca142317489e7e3537c5dad11c0f6853ad3b906b4c0974a07ed37da",
+      "bytes": 15214
+    },
+    {
+      "path": "03_ADVENTURE_DATA/Everwold_Branching_Choices_v0.1.md",
+      "sha256": "64e8f97207a8ca4f27927cf8ba945712f9ea18b574dcffeb5d93acafd6249846",
+      "bytes": 8572
+    },
+    {
+      "path": "03_ADVENTURE_DATA/Everwold_Master_Encounters_v0.2.md",
+      "sha256": "391013d457825cc803e3bb2fa37a91f930d160f394805a3495c41c6d3b7321c7",
+      "bytes": 37727
+    },
+    {
+      "path": "03_ADVENTURE_DATA/Everwold_Master_Milestones_v0.2.json",
+      "sha256": "2cce09df34c25b7894fb3da6ffd9b69b2c0dd03b30bb05e0c48d741d11e8e106",
+      "bytes": 55045
+    },
+    {
+      "path": "04_JOURNAL_AND_REWARDS/Everwold_Achievements_and_Rewards_v0.1.md",
+      "sha256": "e9a23a7938aeedede2ed823ceea5ba169025e7f6798c8cbab6812faef12a4dfe",
+      "bytes": 4551
+    },
+    {
+      "path": "04_JOURNAL_AND_REWARDS/Everwold_Achievements_v0.1.json",
+      "sha256": "ba91ed6762c443293fe4a00ec1a2cac1cb49a4f5efaff7357e89568fe2c4b54d",
+      "bytes": 9076
+    },
+    {
+      "path": "04_JOURNAL_AND_REWARDS/Everwold_Collectables_and_Inventory_v0.1.md",
+      "sha256": "1051fabf72215d48e2cc46a4397b6559efdaadec5b32f4fbd1483bff1e1990d5",
+      "bytes": 4948
+    },
+    {
+      "path": "04_JOURNAL_AND_REWARDS/Everwold_Collectables_v0.1.json",
+      "sha256": "c44f6674a92292acd746f835a592aa49c375a2bd092863ef3af8bb9d03e0b222",
+      "bytes": 11318
+    },
+    {
+      "path": "04_JOURNAL_AND_REWARDS/Everwold_Completion_UI_v0.3.md",
+      "sha256": "a6b51518500e4b81f14a3cac61a903f746c3d54400de0eaeb49287b52af541c4",
+      "bytes": 394
+    },
+    {
+      "path": "04_JOURNAL_AND_REWARDS/READ_ME.md",
+      "sha256": "3818dc28d4c6a53af2f416bfc0a1a10fad12c9ea79dee84343b86df65d8609c3",
+      "bytes": 400
+    },
+    {
+      "path": "05_ARTWORK/achievements/01_the_first_hundred.webp",
+      "sha256": "a66fd211befdc37b6e1075fcfd181efa74afb025e5c2db811fd243597301353d",
+      "bytes": 291228
+    },
+    {
+      "path": "05_ARTWORK/achievements/02_beyond_the_mist.webp",
+      "sha256": "114e0756e88ec69dba7398e0ee59fb7eb84bfbe3618c569f02e5326a60108b1d",
+      "bytes": 252364
+    },
+    {
+      "path": "05_ARTWORK/achievements/03_halfway_home.webp",
+      "sha256": "dc6a6f4792ee7fc3559e347b922d1f95c15ebac6bc0bdb5947b00142858635d4",
+      "bytes": 258938
+    },
+    {
+      "path": "05_ARTWORK/achievements/04_heart_of_stone.webp",
+      "sha256": "6419723929730a62832aeebc054bed21f7cfac953a1a607158115fbcf83e2812",
+      "bytes": 213538
+    },
+    {
+      "path": "05_ARTWORK/achievements/05_among_the_peaks.webp",
+      "sha256": "0bedf9df2c12eccf34e1c7b07aec6266e12b2d904e8792e875c5a6323b06feaa",
+      "bytes": 208222
+    },
+    {
+      "path": "05_ARTWORK/achievements/06_beyond_the_mountains.webp",
+      "sha256": "fbcf829e2b70624d79b08c9c1f42d35ec8fcbab8a9aa04e83db46b846de80e40",
+      "bytes": 263906
+    },
+    {
+      "path": "05_ARTWORK/achievements/07_a_light_to_guide_you.webp",
+      "sha256": "7e05dbaccda5b89154bd5f260409c029ad60229f2251ab958863ac529022aa9a",
+      "bytes": 260630
+    },
+    {
+      "path": "05_ARTWORK/achievements/08_the_keeper_of_three_lanterns.webp",
+      "sha256": "c7344ea47d1b7e3dfce99fd956258345652a5e848f352e749a137af0a3abb425",
+      "bytes": 269250
+    },
+    {
+      "path": "05_ARTWORK/achievements/09_the_road_begins.webp",
+      "sha256": "e9914ae10690328017e2bfaaf62c0e42dc834547578df12a695b2ce09993e645",
+      "bytes": 202206
+    },
+    {
+      "path": "05_ARTWORK/achievements/10_a_kind_welcome.webp",
+      "sha256": "295a0b3f72fd911da1e5d41a8205aa8c3bf950dcc9cbd946ae17dfdca5205fc1",
+      "bytes": 210486
+    },
+    {
+      "path": "05_ARTWORK/achievements/11_the_whispering_circle.webp",
+      "sha256": "4325262234fbe137a48d5696b548ceb59727d1d2acdb1baf31e61335cbad5592",
+      "bytes": 211506
+    },
+    {
+      "path": "05_ARTWORK/achievements/12_little_things_great_memories.webp",
+      "sha256": "777de038735ad0ebac6f032d8426557913ccab18c278b3055da96a366a23308e",
+      "bytes": 202308
+    },
+    {
+      "path": "05_ARTWORK/achievements/13_a_feather_for_a_friend.webp",
+      "sha256": "0e01b5b22af13fa1a9b87b06eb69d28a76d07f4e97127723c5be6d552ee0a4f7",
+      "bytes": 198252
+    },
+    {
+      "path": "05_ARTWORK/achievements/14_a_thought_along_the_way.webp",
+      "sha256": "65ea1b8e1b71d2f0797cd7e8d265c2882ad489e8249f896369b760447705668b",
+      "bytes": 222356
+    },
+    {
+      "path": "05_ARTWORK/achievements/15_every_little_moment.webp",
+      "sha256": "364d355b8dc2c1ad4d0e1b564a8f56d4751e65c563d1cf31032ebfa7b6e57038",
+      "bytes": 213374
+    },
+    {
+      "path": "05_ARTWORK/achievements/16_remember_the_first.webp",
+      "sha256": "5102e0fb70241cd88d1c8f960da14558b9118cdb93a4700f1b59c428a8a15285",
+      "bytes": 197174
+    },
+    {
+      "path": "05_ARTWORK/achievements/README.md",
+      "sha256": "b9f53856e8538f565e112895291fef31ee76ca75a842bfb391fc4e319a8b5b82",
+      "bytes": 1634
+    },
+    {
+      "path": "05_ARTWORK/asset_manifest.json",
+      "sha256": "a5505bf1a02c9d2e460f6a8c3c9c724790650e5afd70953ada328f76cbfdc1bf",
+      "bytes": 30752
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch01.webp",
+      "sha256": "70cbd97592a6172f4356893a24ecd49ecc58f31a4266f5049e0f6d52fbc31083",
+      "bytes": 605374
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch02.webp",
+      "sha256": "827d4b945075b3ea34675f48e450c2dbff97a61570364870f4cc38ca1946608c",
+      "bytes": 514796
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch03.webp",
+      "sha256": "e97faafec381ad89933d9000c08ae7aef5d6ac3947697eb193e983ae6e0b11c6",
+      "bytes": 603696
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch04.webp",
+      "sha256": "3d7d5a71a274753b5898ef37b64f67d9d52ef94899c8152cbc7581ca8ee32b17",
+      "bytes": 529496
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch05.webp",
+      "sha256": "ca24cde00d893b1394c2c24552a3a088004395012a50c29d53b4e71ae156ba41",
+      "bytes": 504352
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch06.webp",
+      "sha256": "214e1af58ea57e1656c681e437a5bd3024f7bf9658a5c01bc8d696dec8fe18fa",
+      "bytes": 507496
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch07.webp",
+      "sha256": "e7c5ae2aaee700d9ffa7c2df9a7f4f548d4beafdcc074d5540a62a27e310d9d8",
+      "bytes": 494276
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch08.webp",
+      "sha256": "b26e269cade415e23871e53236b4105420267e923aa6eeed526e3cc917808175",
+      "bytes": 463548
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch09.webp",
+      "sha256": "83adfe19e00ba1af06b02a65a6f3f996bb0fc11c27d028ee34fbccc4e2332f52",
+      "bytes": 489506
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch10.webp",
+      "sha256": "0ca1200231589f92f54b8bf93750fa133cb1ffb1683f2d3f3ac214010943a685",
+      "bytes": 465848
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch11.webp",
+      "sha256": "9d3a0c3a79f23b1516739afe4fb14bb06c99eee2b5bb09ad0bb07026af4f84c6",
+      "bytes": 575190
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch12.webp",
+      "sha256": "5f90f3983da3015bd7f4a4509c2329b10730c3aec882466568775a131a725813",
+      "bytes": 482138
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch13.webp",
+      "sha256": "1ded295560031df9d3b78fb315680d72241a8a55090d0bf3d7fe55572b63aa9b",
+      "bytes": 473250
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch14.webp",
+      "sha256": "3057d440aa3973b4787ed3f985ff36482db3ddd3c6de28ad7559043fbf460c35",
+      "bytes": 454904
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch15.webp",
+      "sha256": "0758ea14b3a95f2af4e1c873a3e92fe37ae7f7fc638efb01f2046451de4690f9",
+      "bytes": 512634
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch16.webp",
+      "sha256": "d2faa1e8cc41ea448ba352ebfe5f55e55bf7e5367ad7bffea75dcc3a5e93e67a",
+      "bytes": 448458
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch17.webp",
+      "sha256": "5dfd312b37a818d13b023a1c58b4a4ba286294f634cd32787da225121546be58",
+      "bytes": 556702
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch18.webp",
+      "sha256": "b9aad87bbaef1098da9d0e092e9bc019e49675f07965d2b95e406fc60772e154",
+      "bytes": 528428
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch19.webp",
+      "sha256": "39502651b7b59eb0a14bf5d362ca74e3dbd19dc90ad6c1f9ae726919fc2c9844",
+      "bytes": 593482
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch20.webp",
+      "sha256": "fbae7debc6ad4170c200c82f96fb08acb1ce8582ffff0efc5de7985db55c55a6",
+      "bytes": 578350
+    },
+    {
+      "path": "05_ARTWORK/chapters/ch21.webp",
+      "sha256": "dc9e51421748ae1be5f21b96601ef43bd240cb3054e55b0832b2b52ebb2f3a90",
+      "bytes": 659662
+    },
+    {
+      "path": "05_ARTWORK/chapters/epilogue.webp",
+      "sha256": "71b24b4e5600f940c6444ee1ee65815477c0f92b5bc51ffece1c9d3eec7bd050",
+      "bytes": 501642
+    },
+    {
+      "path": "05_ARTWORK/chapters/prologue.webp",
+      "sha256": "bbfd547d5116fe0824dd510b4217c8c109e22b4dd01e703db1ebf103d5810eae",
+      "bytes": 612422
+    },
+    {
+      "path": "05_ARTWORK/collectables/boat.webp",
+      "sha256": "d81a84a2e98b870202c301b535a2805f07b5147f4eef45d97bfa16394bc76630",
+      "bytes": 301386
+    },
+    {
+      "path": "05_ARTWORK/collectables/bronze_leaf.webp",
+      "sha256": "4ba54d4ea65952ae0066a5f414a884d2148ff9f4de788f61c5561779b14418ea",
+      "bytes": 552378
+    },
+    {
+      "path": "05_ARTWORK/collectables/cairn.webp",
+      "sha256": "34b4f70b3abf223fd188048c8011b15a1d6069b651f1772ec296ebe5fbcec5f9",
+      "bytes": 349916
+    },
+    {
+      "path": "05_ARTWORK/collectables/feather.webp",
+      "sha256": "8a747ca4c5dcf05a96bc815d8d553c20788447a1d6bfd96694fd4d491ee7f1d9",
+      "bytes": 333682
+    },
+    {
+      "path": "05_ARTWORK/collectables/foxes.webp",
+      "sha256": "889ead802c4529e7b40b4f54a9b8278113ae4e84acf4ffababa6631a60a72cb3",
+      "bytes": 315948
+    },
+    {
+      "path": "05_ARTWORK/collectables/lantern.webp",
+      "sha256": "0af8af1c48e53c78e5396107ba102be3d97c46d248803453e0525a34ced1ed62",
+      "bytes": 281034
+    },
+    {
+      "path": "05_ARTWORK/collectables/natural_acorn.webp",
+      "sha256": "f2dcddcf15a01216936c370771446c6d2f3effac78b9e1b876c9687400501601",
+      "bytes": 259070
+    },
+    {
+      "path": "05_ARTWORK/collectables/pebble.webp",
+      "sha256": "c1a726031145fb611fbdd10fd147fa176136bdfefdd1efcc362d0a87d04bd8df",
+      "bytes": 556762
+    },
+    {
+      "path": "05_ARTWORK/collectables/README.md",
+      "sha256": "aaa680dfb4950d35f08c44115cdf98c01d1d6a16b4f572b3bed2313526dd3f42",
+      "bytes": 379
+    },
+    {
+      "path": "05_ARTWORK/collectables/token.webp",
+      "sha256": "5eecc0d5e735ef0dfa8f16d79bdbc0025741d690a869253c98996f7cc1d4e3c3",
+      "bytes": 510098
+    },
+    {
+      "path": "05_ARTWORK/collectables/wooden_acorn.webp",
+      "sha256": "01bb06ec9165efd02abb27f2499b4543c345a10adcc11e0b542c5cd41deaf8f2",
+      "bytes": 542534
+    },
+    {
+      "path": "05_ARTWORK/completion_medal/completion_medal.webp",
+      "sha256": "22332341b45ac3d75ce1104fb4cf2e46d945fa1b4c8e7056498b8d9fd9324ddf",
+      "bytes": 208328
+    },
+    {
+      "path": "05_ARTWORK/completion_medal/README.md",
+      "sha256": "5fb414c08ff34142e9c87c8ddf1cd6357f1d2ce32c8ec3bcd18f13e366da21de",
+      "bytes": 311
+    },
+    {
+      "path": "05_ARTWORK/reference/aelori_emblem.webp",
+      "sha256": "37ccd9f6c3d15098c62eb09e463654f1077a89eb9bcac300984a428e26d6d99f",
+      "bytes": 466800
+    },
+    {
+      "path": "05_ARTWORK/reference/bramble.webp",
+      "sha256": "dd5c9238444eedafa086cf48b182bd84bf94f6540fb742e2428f5248213c3dd2",
+      "bytes": 388642
+    },
+    {
+      "path": "05_ARTWORK/reference/pip.webp",
+      "sha256": "12a59c87a821779b1c1894f3a1e4f6b639062ed550afbab139a29703a67f02e5",
+      "bytes": 373060
+    },
+    {
+      "path": "05_ARTWORK/reference/rowan.webp",
+      "sha256": "c40ffeee162bd2ce592f41b8f41a39d266bfb5cdfefca19256bed684d0a71316",
+      "bytes": 317650
+    },
+    {
+      "path": "05_ARTWORK/supporting/agnes.webp",
+      "sha256": "053ddd697a5421d28a750dc705e2fe3adaf360139be5103ddcbdb1c6bca9592a",
+      "bytes": 639076
+    },
+    {
+      "path": "05_ARTWORK/supporting/alder.webp",
+      "sha256": "179089fb4634d8dfafea960e39399a4fbd8645ef797e2b6b65adc73d7240b519",
+      "bytes": 609270
+    },
+    {
+      "path": "05_ARTWORK/supporting/captain.webp",
+      "sha256": "46686aa7098a4728b0c0dc8446c3b214c093f171e6049eafb7edd183b17a3c5b",
+      "bytes": 604234
+    },
+    {
+      "path": "05_ARTWORK/supporting/corvin.webp",
+      "sha256": "5b4a4ceb524a1dfa9e59762b9858704b51b5e71218c084ca7c101cbac88c77d3",
+      "bytes": 571866
+    },
+    {
+      "path": "05_ARTWORK/supporting/edmund.webp",
+      "sha256": "fdb61007473d079b0c3a17db7af9358a12fc9122e26319f469481b6f28a93308",
+      "bytes": 626952
+    },
+    {
+      "path": "05_ARTWORK/supporting/elsie.webp",
+      "sha256": "89970ac46c5fa2acd8bebeac03faae9796a0b18a9c30c73adc1b47269ba3b318",
+      "bytes": 648688
+    },
+    {
+      "path": "05_ARTWORK/supporting/elspeth.webp",
+      "sha256": "aabfc784a934ef0c3cc9511e7514cab2d991e15af4c5f6d1275afc2d98514130",
+      "bytes": 635148
+    },
+    {
+      "path": "05_ARTWORK/supporting/finn.webp",
+      "sha256": "9abde90dd3029b43b986a3a2881945f12e550245ba78dfb5fd5fe3a16c79c087",
+      "bytes": 499192
+    },
+    {
+      "path": "05_ARTWORK/supporting/hazel.webp",
+      "sha256": "4620da5553118fd273680b52e37cd95599a1fcf8c36fa9d3e3360dfc41dca649",
+      "bytes": 568794
+    },
+    {
+      "path": "05_ARTWORK/supporting/mabel.webp",
+      "sha256": "ca70e5d454eed9efde92fb493076da2e2da6880d0656b0f599cff4c865fd3df1",
+      "bytes": 587764
+    },
+    {
+      "path": "05_ARTWORK/supporting/rosie.webp",
+      "sha256": "9878b60bf52a0ac59443ed6f44291af9eb0b97bc6c22d44669906397e2c7b892",
+      "bytes": 555956
+    },
+    {
+      "path": "05_ARTWORK/supporting/tobin.webp",
+      "sha256": "88ccd004bff91e966424b8581790ddc0fad81935878a99defac108144fcba30c",
+      "bytes": 631760
+    },
+    {
+      "path": "05_ARTWORK/supporting/willow.webp",
+      "sha256": "0504b680df26a1a7e5d09234ed9263c86bb5b487427df096ba28c28651472bfd",
+      "bytes": 573304
+    },
+    {
+      "path": "05_ARTWORK/world_map/Everwold_Illustrated_Map_Polished.png",
+      "sha256": "3127ce1015e5fcc37a58fd8d89a07ece52163a586fa7dd0d1c526c66067cdb79",
+      "bytes": 6950289
+    },
+    {
+      "path": "05_ARTWORK/world_map/Everwold_Illustrated_Map_Polished.svg",
+      "sha256": "dd72a431ba6712638e344741ef4a5bd9a42d9a3738ff9bdf2b91162fb4988e99",
+      "bytes": 5944631
+    },
+    {
+      "path": "05_ARTWORK/world_map/Everwold_Illustrated_Map_Polished.webp",
+      "sha256": "a7a9d397b324f12b5fcb848f721baef0ef588e1f46e15a945191a7b1e1df0da3",
+      "bytes": 1231596
+    },
+    {
+      "path": "05_ARTWORK/world_map/Everwold_World_Map.png",
+      "sha256": "fccd4e94c1a47049cf2be5329cfdafe305e5174f9d20d1f70151e27f3ae76f7d",
+      "bytes": 571409
+    },
+    {
+      "path": "05_ARTWORK/world_map/Everwold_World_Map.svg",
+      "sha256": "c908fbe104b959448fa5f58bcc6f421246148bcf82fe5811b7bc22a807b95c34",
+      "bytes": 53230
+    },
+    {
+      "path": "05_ARTWORK/world_map/README.md",
+      "sha256": "9f3674217a90b30a63f213762e39c92975428cf86ff3408c144a8c72bf904a67",
+      "bytes": 1838
+    },
+    {
+      "path": "06_CREATIVE_GUIDELINES/Presentation.md",
+      "sha256": "705a9c723b75297c68d7e403616d5cef8e91637dc5f1896fb1aaa67df331467d",
+      "bytes": 775
+    },
+    {
+      "path": "07_QUALITY_ASSURANCE/Everwold_Approved_Amendment_Audit.md",
+      "sha256": "cf7714b2e043ecbb517e781386f091bef92183bfece5a4ace7317365a405c27a",
+      "bytes": 5359
+    },
+    {
+      "path": "07_QUALITY_ASSURANCE/Everwold_Continuity_Audit_Chronology.md",
+      "sha256": "f6fa9800b04b9a35b4d0b372a4e879c410f6c653909bc62fe4f26112b429a2bd",
+      "bytes": 5184
+    },
+    {
+      "path": "07_QUALITY_ASSURANCE/Everwold_Cross_Act_Encounter_Audit_v0.1.md",
+      "sha256": "66543097aa59220891379a3804b2ec03e4177e015080450d9e57519da0722b43",
+      "bytes": 4088
+    },
+    {
+      "path": "07_QUALITY_ASSURANCE/Everwold_Encounter_Consolidation_Log_v0.2.md",
+      "sha256": "62b82d91cb38cdf9a69c7a419897e9948555c2e4bb5fa7bcd649e3b440058e03",
+      "bytes": 6176
+    },
+    {
+      "path": "07_QUALITY_ASSURANCE/Everwold_v0.4_Change_Log.md",
+      "sha256": "e6ca7e9899e6a9c56f047014b1d63cd00ea30ce0911b6a11c4614841c1d854ad",
+      "bytes": 6182
+    },
+    {
+      "path": "07_QUALITY_ASSURANCE/FINAL_HANDOVER_v1.5.md",
+      "sha256": "0808a8f45567e411b60a6e3eae89e815421ae5b23da0b90ec3037e1c38117584",
+      "bytes": 1247
+    },
+    {
+      "path": "07_QUALITY_ASSURANCE/Outstanding.md",
+      "sha256": "a9963ed1da4864014c1412460f54d40f6d957b685b222de8957439acbf3619a8",
+      "bytes": 3489
+    },
+    {
+      "path": "07_QUALITY_ASSURANCE/Validation.md",
+      "sha256": "36e4939b220bef3c1326631663da96240cb269dbaf70238b607445d4c89ecd8d",
+      "bytes": 787
+    },
+    {
+      "path": "CHECKPOINT_v1.2.md",
+      "sha256": "406fd8a2866685a2b10df0ec84f3c037a723619406b786aa2b7dd53c90391dd1",
+      "bytes": 293
+    },
+    {
+      "path": "README.md",
+      "sha256": "15ab5b1c6770cdf4f2e5a258a86f1833556997810167ac7b991c07bc5f86e1e4",
+      "bytes": 3594
+    }
+  ]
+}

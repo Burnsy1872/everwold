@@ -1,0 +1,209 @@
+[
+  {
+    "id": "EW_B01_PROLOGUE",
+    "title": "Prologue — A Morning in Fernhollow",
+    "distance_km": null,
+    "unlock": "before_connection",
+    "story_file": "01_STORY/chapters/prologue.md",
+    "artwork": "05_ARTWORK/chapters/prologue.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH01",
+    "title": "Chapter I — The Night the River Rose",
+    "distance_km": 0,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch01.md",
+    "artwork": "05_ARTWORK/chapters/ch01.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH02",
+    "title": "Chapter II — Three Strangers",
+    "distance_km": 25,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch02.md",
+    "artwork": "05_ARTWORK/chapters/ch02.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH03",
+    "title": "Chapter III — The Kindness of Mosswick",
+    "distance_km": 50,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch03.md",
+    "artwork": "05_ARTWORK/chapters/ch03.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH04",
+    "title": "Chapter IV — Beyond the Familiar",
+    "distance_km": 75,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch04.md",
+    "artwork": "05_ARTWORK/chapters/ch04.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH05",
+    "title": "Chapter V — Into the Elderwood",
+    "distance_km": 100,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch05.md",
+    "artwork": "05_ARTWORK/chapters/ch05.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH06",
+    "title": "Chapter VI — Echoes of the Forgotten",
+    "distance_km": 125,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch06.md",
+    "artwork": "05_ARTWORK/chapters/ch06.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH07",
+    "title": "Chapter VII — The Whispering Stones",
+    "distance_km": 150,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch07.md",
+    "artwork": "05_ARTWORK/chapters/ch07.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH08",
+    "title": "Chapter VIII — Into the Hollow Marshes",
+    "distance_km": 175,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch08.md",
+    "artwork": "05_ARTWORK/chapters/ch08.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH09",
+    "title": "Chapter IX — The Bells of Reedhaven",
+    "distance_km": 200,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch09.md",
+    "artwork": "05_ARTWORK/chapters/ch09.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH10",
+    "title": "Chapter X — An Old Friend",
+    "distance_km": 225,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch10.md",
+    "artwork": "05_ARTWORK/chapters/ch10.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH11",
+    "title": "Chapter XI — The Sunken City",
+    "distance_km": 250,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch11.md",
+    "artwork": "05_ARTWORK/chapters/ch11.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH12",
+    "title": "Chapter XII — The Weight of Secrets",
+    "distance_km": 275,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch12.md",
+    "artwork": "05_ARTWORK/chapters/ch12.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH13",
+    "title": "Chapter XIII — The Walls of Stonewatch",
+    "distance_km": 300,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch13.md",
+    "artwork": "05_ARTWORK/chapters/ch13.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH14",
+    "title": "Chapter XIV — Above the Clouds",
+    "distance_km": 325,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch14.md",
+    "artwork": "05_ARTWORK/chapters/ch14.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH15",
+    "title": "Chapter XV — Frostgate Pass",
+    "distance_km": 350,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch15.md",
+    "artwork": "05_ARTWORK/chapters/ch15.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH16",
+    "title": "Chapter XVI — Against the Mountain",
+    "distance_km": 375,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch16.md",
+    "artwork": "05_ARTWORK/chapters/ch16.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH17",
+    "title": "Chapter XVII — The Greenvale",
+    "distance_km": 400,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch17.md",
+    "artwork": "05_ARTWORK/chapters/ch17.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH18",
+    "title": "Chapter XVIII — The Familiar Road",
+    "distance_km": 425,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch18.md",
+    "artwork": "05_ARTWORK/chapters/ch18.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH19",
+    "title": "Chapter XIX — Lantern Hill",
+    "distance_km": 450,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch19.md",
+    "artwork": "05_ARTWORK/chapters/ch19.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH20",
+    "title": "Chapter XX — The Last Miles",
+    "distance_km": 475,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch20.md",
+    "artwork": "05_ARTWORK/chapters/ch20.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_CH21",
+    "title": "Chapter XXI — The Long Road Home",
+    "distance_km": 500,
+    "unlock": "distance",
+    "story_file": "01_STORY/chapters/ch21.md",
+    "artwork": "05_ARTWORK/chapters/ch21.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  },
+  {
+    "id": "EW_B01_EPILOGUE",
+    "title": "Epilogue — A Light in the Darkness",
+    "distance_km": null,
+    "unlock": "after_CH21_completion_sequence",
+    "story_file": "01_STORY/chapters/epilogue.md",
+    "artwork": "05_ARTWORK/chapters/epilogue.webp",
+    "notes": "Exact manuscript slice; includes embedded journal/Meanwhile where present."
+  }
+]
