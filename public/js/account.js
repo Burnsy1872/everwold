@@ -1,4 +1,4 @@
-/**
+﻿/**
  * The account bar, sign-in dialog and Strava connection.
  *
  * Mounts into #account and reports session changes through onChange. It does
@@ -6,20 +6,22 @@
  */
 
 import {
+  clearLocalSession,
   currentSession,
   displayName,
   onAuth,
   signIn,
   signOutUser,
   signUp,
-} from "./auth.js";
+} from "./auth.js?v=3";
 import {
   deleteAccount,
   disconnectStrava,
   fetchJourney,
   linkStatus,
   startStravaLink,
-} from "./strava.js";
+} from "./strava.js?v=3";
+import { STRAVA_READY } from "./config.js?v=3";
 
 const root = document.getElementById("account");
 const authDialog = document.getElementById("auth-dialog");
@@ -119,7 +121,13 @@ function renderAccountDetails() {
 
   Promise.all([linkStatus(session), fetchJourney(session)])
     .then(([link, journey]) => {
-      if (link && !link.deauthorized_at) {
+      if (!STRAVA_READY) {
+        stravaStatus.textContent = "Strava is not configured yet.";
+        stravaConnect.hidden = true;
+        stravaDisconnect.hidden = true;
+        stravaNote.textContent =
+          "Add the new Strava client ID when the API app is ready.";
+      } else if (link && !link.deauthorized_at) {
         stravaStatus.textContent = link.athlete_name
           ? `Connected as ${link.athlete_name}`
           : "Connected";
@@ -230,11 +238,7 @@ export async function mountAccount(callback) {
     if (!confirm("Last check: this cannot be undone. Delete everything?")) return;
     try {
       await deleteAccount(session);
-      try {
-        await signOutUser();
-      } catch {
-        // The auth user is already gone; a stale local session is harmless.
-      }
+      clearLocalSession();
       session = null;
       accountDialog.close();
       renderHeader();

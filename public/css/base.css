@@ -262,6 +262,14 @@ p {
   border-color: rgb(139 47 29 / 35%);
 }
 
+.prologue-card .button.subtle,
+.progress-card .button.subtle,
+.current-card .button.subtle {
+  background: rgb(67 86 58 / 8%);
+  color: var(--ink);
+  border-color: rgb(120 90 45 / 30%);
+}
+
 /* ---------- landing hero ---------- */
 
 .landing {
@@ -694,6 +702,7 @@ p {
   padding: clamp(1.3rem, 4vw, 2rem);
   display: grid;
   gap: 0.8rem;
+  overflow-wrap: anywhere;
 }
 
 .dialog-card h2 {

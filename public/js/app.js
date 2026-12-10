@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Everwold app shell.
  *
  * Phase 2 scope: load the generated content model, render the free prologue,
@@ -6,9 +6,9 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js";
-import { fetchJourney } from "./strava.js";
-import { FALLBACK_GOAL_KM } from "./config.js";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=3";
+import { fetchJourney } from "./strava.js?v=3";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=3";
 
 const app = document.getElementById("app");
 
@@ -211,7 +211,7 @@ function renderHome() {
           journey?.demo
             ? `<span class="fine">Local demo preview</span>`
             : `<button class="button subtle" type="button" data-open-account>
-                ${linked ? "Account" : "Connect Strava"}
+                ${linked || !STRAVA_READY ? "Account" : "Connect Strava"}
               </button>`
         }
       </div>

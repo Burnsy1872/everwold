@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Browser auth. Wraps Supabase Auth so the rest of the app never touches it.
  *
  * Email + password for v1: no SMTP dependency and no magic-link delivery
@@ -9,7 +9,7 @@
  */
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=3";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -57,6 +57,15 @@ export async function signUp(email, password, displayName) {
 export async function signOutUser() {
   const { error } = await supabase.auth.signOut();
   if (error) throw error;
+}
+
+/** Remove the Supabase auth token without calling the auth server. */
+export function clearLocalSession() {
+  for (const key of Object.keys(localStorage)) {
+    if (key.startsWith("sb-") && key.endsWith("-auth-token")) {
+      localStorage.removeItem(key);
+    }
+  }
 }
 
 export function displayName(session) {

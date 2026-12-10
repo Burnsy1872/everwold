@@ -9,11 +9,13 @@
  * See SETUP.md.
  */
 
-export const SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
+export const SUPABASE_URL = "https://xmmprtmtjikfdmabdumo.supabase.co";
 
-export const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+export const SUPABASE_ANON_KEY = "sb_publishable_z6_qEflAcqgc6C63PI05KA_ephvE7EO";
 
 export const STRAVA_CLIENT_ID = "YOUR_STRAVA_CLIENT_ID";
+
+export const STRAVA_READY = !STRAVA_CLIENT_ID.startsWith("YOUR_");
 
 export const APP_NAME = "Everwold";
 

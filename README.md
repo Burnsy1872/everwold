@@ -8,9 +8,10 @@ woodland fantasy. One story per account. No leaderboards.
 
 ## Status
 
-**Phase 2 — scaffold ready; awaiting the new external accounts.** Phase 1
-content model approved. The app shell, Supabase schema and Strava edge
-functions are in place. Wayfarer is untouched.
+**Phase 2 — Supabase live and tested; waiting for the new Strava credentials.**
+Phase 1 content model approved. Auth, the signup trigger, journey data, webhook
+validation, scheduled sync and account deletion are working against the Everwold
+Supabase project. Wayfarer is untouched.
 
 - [Phase 0 decisions](DECISIONS.md)
 - [Setup guide](SETUP.md)

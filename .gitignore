@@ -3,5 +3,7 @@ __pycache__/
 .venv/
 .env
 supabase/.env
+supabase/.temp/
+tools/
 .DS_Store
 Thumbs.db

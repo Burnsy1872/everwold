@@ -2,6 +2,20 @@
 
 New accounts, new deployment, no shared secrets with Wayfarer.
 
+## Current project (10 December 2026)
+
+- Supabase project: `everwold`
+- Project ref: `xmmprtmtjikfdmabdumo`
+- Project URL: `https://xmmprtmtjikfdmabdumo.supabase.co`
+- Functions: all seven deployed
+- Strava callback domain: `xmmprtmtjikfdmabdumo.supabase.co`
+- Strava redirect URI:
+  `https://xmmprtmtjikfdmabdumo.supabase.co/functions/v1/strava-callback`
+
+Auth, the signup trigger, `journey`, webhook validation, scheduled sync and
+account deletion have been tested end to end. The remaining live step is the new
+Strava account and client credentials.
+
 ## 0. What you need
 
 - A **new Strava account** for Everwold and its own API application.

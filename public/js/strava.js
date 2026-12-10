@@ -1,12 +1,12 @@
-/**
+﻿/**
  * Strava linking and journey data.
  *
  * The browser never sees the client secret: it only creates a one-time state
  * row and redirects to Strava. The edge function does the exchange.
  */
 
-import { supabase } from "./auth.js";
-import { SUPABASE_URL, SUPABASE_ANON_KEY, STRAVA_CLIENT_ID } from "./config.js";
+import { supabase } from "./auth.js?v=3";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, STRAVA_CLIENT_ID } from "./config.js?v=3";
 
 const CALLBACK = `${SUPABASE_URL}/functions/v1/strava-callback`;
 const AUTH_HEADERS = (session) => ({
