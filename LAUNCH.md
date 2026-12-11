@@ -69,7 +69,7 @@ Decisions recorded 11 December 2026:
 ## Production
 
 - [x] `everwold.app` resolves with HTTPS; custom domain attached.
-- [ ] `www.everwold.app` set up and redirected to the apex.
+- [x] `www.everwold.app` set up and redirected to the apex.
 - [x] `_headers` cache/security rules verified in production.
 - [ ] Cloudflare Builds disabled; GitHub Actions is the only deploy path.
 - [x] OG image and social preview added.
