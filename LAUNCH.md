@@ -75,7 +75,7 @@ Decisions recorded 11 December 2026:
 - [x] OG image and social preview added.
 - [x] PWA install and offline shell verified on Android (Chrome).
 - [x] PWA install and offline shell verified on iPhone (Safari).
-- [ ] Support inbox monitored for failed syncs and account requests.
+- [x] Support inbox delivery tested for `hello@` and `privacy@`; monitor Spam.
 
 ## QA
 
