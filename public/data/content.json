@@ -3498,88 +3498,88 @@
       {
         "km": 0,
         "name": "Driftwood Reach",
-        "x": 16.2,
-        "y": 53.7,
+        "x": 16.01,
+        "y": 59.24,
         "schematicX": 13.06,
         "schematicY": 71.82
       },
       {
         "km": 50,
         "name": "Mosswick",
-        "x": 21.5,
-        "y": 37.7,
+        "x": 20.75,
+        "y": 46.18,
         "schematicX": 18.89,
         "schematicY": 57.27
       },
       {
         "km": 100,
         "name": "Elderwood",
-        "x": 25.0,
-        "y": 25.5,
+        "x": 24.61,
+        "y": 31.11,
         "schematicX": 23.89,
         "schematicY": 38.18
       },
       {
         "km": 150,
         "name": "Whispering Stones",
-        "x": 37.0,
-        "y": 32.0,
+        "x": 37.31,
+        "y": 36.32,
         "schematicX": 33.89,
         "schematicY": 30.0
       },
       {
         "km": 200,
         "name": "Reedhaven",
-        "x": 41.0,
-        "y": 58.7,
+        "x": 41.13,
+        "y": 67.57,
         "schematicX": 41.67,
         "schematicY": 59.09
       },
       {
         "km": 250,
         "name": "Sunken City",
-        "x": 50.5,
-        "y": 67.7,
+        "x": 51.29,
+        "y": 79.03,
         "schematicX": 50.0,
         "schematicY": 69.09
       },
       {
         "km": 300,
         "name": "Stonewatch",
-        "x": 57.5,
-        "y": 48.4,
+        "x": 55.74,
+        "y": 56.11,
         "schematicX": 56.67,
         "schematicY": 55.45
       },
       {
         "km": 350,
         "name": "Frostgate Pass",
-        "x": 67.5,
-        "y": 31.1,
+        "x": 66.54,
+        "y": 40.0,
         "schematicX": 62.78,
         "schematicY": 31.36
       },
       {
         "km": 400,
         "name": "Greenvale",
-        "x": 75.0,
-        "y": 38.5,
+        "x": 78.61,
+        "y": 35.28,
         "schematicX": 72.22,
         "schematicY": 27.27
       },
       {
         "km": 450,
         "name": "Lantern Hill",
-        "x": 87.5,
-        "y": 24.2,
+        "x": 87.51,
+        "y": 24.38,
         "schematicX": 80.56,
         "schematicY": 31.82
       },
       {
         "km": 500,
         "name": "Fernhollow",
-        "x": 91.5,
-        "y": 53.3,
+        "x": 91.95,
+        "y": 58.19,
         "schematicX": 91.11,
         "schematicY": 48.18
       }

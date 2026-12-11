@@ -105,17 +105,17 @@ SCHEMATIC_VIEW = {"w": 1800, "h": 1100}
 
 # Percentages on the player-facing illustrated map (2361 x 1440).
 ILLUSTRATED_COORDS = [
-    (16.2, 53.7),   # Driftwood Reach
-    (21.5, 37.7),   # Mosswick
-    (25.0, 25.5),   # Elderwood
-    (37.0, 32.0),   # Whispering Stones
-    (41.0, 58.7),   # Reedhaven
-    (50.5, 67.7),   # Sunken City
-    (57.5, 48.4),   # Stonewatch
-    (67.5, 31.1),   # Frostgate Pass
-    (75.0, 38.5),   # Greenvale
-    (87.5, 24.2),   # Lantern Hill
-    (91.5, 53.3),   # Fernhollow
+    (16.01, 59.24),  # Driftwood Reach
+    (20.75, 46.18),  # Mosswick
+    (24.61, 31.11),  # Elderwood
+    (37.31, 36.32),  # Whispering Stones
+    (41.13, 67.57),  # Reedhaven
+    (51.29, 79.03),  # Sunken City
+    (55.74, 56.11),  # Stonewatch
+    (66.54, 40.00),  # Frostgate Pass
+    (78.61, 35.28),  # Greenvale
+    (87.51, 24.38),  # Lantern Hill
+    (91.95, 58.19),  # Fernhollow
 ]
 
 # Presentation markers. The earliest marker in a chapter is the start of

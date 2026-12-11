@@ -1236,38 +1236,33 @@ p {
 
 .map-pin {
   position: absolute;
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
-  border: 2px solid var(--cream);
+  width: clamp(5px, 0.9vw, 11px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: clamp(1px, 0.15vw, 2px) solid var(--cream);
   border-radius: 50%;
   background: var(--gold);
   box-shadow: 0 0 0 1px rgb(0 0 0 / 30%), 0 2px 5px rgb(0 0 0 / 30%);
 }
 
 .map-pin.locked {
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
+  width: clamp(4px, 0.6vw, 7px);
   border: 1px solid rgb(74 58 34 / 60%);
   background: rgb(246 236 216 / 55%);
   box-shadow: none;
 }
 
 .map-pin.passed {
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
+  width: clamp(6px, 0.85vw, 10px);
   background: var(--gold);
   border-color: #fff3cc;
 }
 
 .map-pin.current {
-  width: 20px;
-  height: 20px;
-  margin: -10px 0 0 -10px;
+  width: clamp(10px, 1.55vw, 19px);
   z-index: 2;
-  border: 3px solid #fff8e8;
+  border-width: clamp(2px, 0.25vw, 3px);
+  border-color: #fff8e8;
   background: var(--ember);
   box-shadow: 0 0 0 2px rgb(0 0 0 / 35%), 0 4px 10px rgb(0 0 0 / 35%);
   animation: mapPulse 2s ease-out infinite;
@@ -1706,33 +1701,6 @@ p {
   .keepsake-grid,
   .achievement-grid {
     grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  }
-
-  .map-pin {
-    width: 8px;
-    height: 8px;
-    margin: -4px 0 0 -4px;
-    border-width: 1.5px;
-  }
-
-  .map-pin.locked {
-    width: 6px;
-    height: 6px;
-    margin: -3px 0 0 -3px;
-    border-width: 1px;
-  }
-
-  .map-pin.passed {
-    width: 10px;
-    height: 10px;
-    margin: -5px 0 0 -5px;
-  }
-
-  .map-pin.current {
-    width: 18px;
-    height: 18px;
-    margin: -9px 0 0 -9px;
-    border-width: 2px;
   }
 
   .reader-nav {
