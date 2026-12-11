@@ -1,15 +1,15 @@
 ﻿/**
  * Browser auth. Wraps Supabase Auth so the rest of the app never touches it.
  *
- * Email + password for v1: no SMTP dependency and no magic-link delivery
- * delays. Magic link can be added later without changing the rest of the app.
+ * Email + password for v1. Password recovery sends the athlete to /reset via
+ * Supabase's recovery link. Transactional email needs production SMTP.
  *
  * Supabase's "Confirm email" setting must be OFF for instant sign-up during
  * the beta. Turn it on before public launch.
  */
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=30";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=31";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -33,6 +33,13 @@ export async function signIn(email, password) {
   });
   if (error) throw error;
   return data.session;
+}
+
+export async function sendPasswordReset(email) {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${location.origin}/reset`,
+  });
+  if (error) throw error;
 }
 
 export async function signUp(email, password, displayName) {

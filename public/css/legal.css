@@ -114,6 +114,84 @@ a {
   font-size: 0.92rem;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+.reset-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 28rem;
+  margin: 1.4rem 0 0;
+}
+
+.reset-form label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.reset-form input {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgb(120 90 45 / 35%);
+  border-radius: 4px;
+  background: #fffaf0;
+  color: var(--body);
+  font: inherit;
+}
+
+.reset-form input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.legal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0.7rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gold-2), var(--gold));
+  color: #2a2114;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.legal-button:hover {
+  filter: brightness(1.04);
+}
+
+.legal-button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.form-error {
+  min-height: 1.2em;
+  margin: 0;
+  color: #8b2f1d;
+  font-size: 0.95rem;
+}
+
+.reset-message {
+  color: var(--ink);
+}
+
+.reset-message p:first-child {
+  font-family: var(--display);
+  font-size: 1.2rem;
+}
+
+.reset-back {
+  margin-top: 1.5rem;
+}
+
+
 .legal-footer {
   margin-top: 1.2rem;
   color: #9d927f;

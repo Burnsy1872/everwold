@@ -10,10 +10,11 @@ import {
   currentSession,
   displayName,
   onAuth,
+  sendPasswordReset,
   signIn,
   signOutUser,
   signUp,
-} from "./auth.js?v=30";
+} from "./auth.js?v=31";
 import {
   deleteAccount,
   disconnectStrava,
@@ -21,8 +22,8 @@ import {
   linkStatus,
   startStravaLink,
   syncStrava,
-} from "./strava.js?v=30";
-import { STRAVA_READY } from "./config.js?v=30";
+} from "./strava.js?v=31";
+import { STRAVA_READY } from "./config.js?v=31";
 
 const root = document.getElementById("account");
 const authDialog = document.getElementById("auth-dialog");
@@ -31,11 +32,14 @@ const authTitle = document.getElementById("auth-title");
 const authNote = document.getElementById("auth-note");
 const authEmail = document.getElementById("auth-email");
 const authPassword = document.getElementById("auth-password");
+const authPasswordField = document.getElementById("auth-password-field");
 const authName = document.getElementById("auth-name");
 const authNameField = document.getElementById("auth-name-field");
 const authError = document.getElementById("auth-error");
+const authStatus = document.getElementById("auth-status");
 const authSubmit = document.getElementById("auth-submit");
 const authSwitch = document.getElementById("auth-switch");
+const authForgot = document.getElementById("auth-forgot");
 const authCancel = document.getElementById("auth-cancel");
 
 const accountDialog = document.getElementById("account-dialog");
@@ -67,14 +71,35 @@ export function toast(message) {
 function setMode(next) {
   mode = next;
   const signingIn = mode === "signin";
-  authTitle.textContent = signingIn ? "Sign in" : "Create an account";
-  authSubmit.textContent = signingIn ? "Sign in" : "Create account";
-  authSwitch.textContent = signingIn
-    ? "Need an account? Create one"
-    : "Already have an account? Sign in";
-  authNameField.hidden = signingIn;
+  const signingUp = mode === "signup";
+  const resetting = mode === "reset";
+
+  authTitle.textContent = resetting
+    ? "Reset your password"
+    : signingIn
+      ? "Sign in"
+      : "Create an account";
+  authNote.textContent = resetting
+    ? "Enter the email you signed up with and we’ll send a link to choose a new password."
+    : "Your journey is personal. No leaderboards, no sharing.";
+  authSubmit.textContent = resetting
+    ? "Send reset link"
+    : signingIn
+      ? "Sign in"
+      : "Create account";
+  authSwitch.textContent = resetting
+    ? "Back to sign in"
+    : signingIn
+      ? "Need an account? Create one"
+      : "Already have an account? Sign in";
+  authNameField.hidden = !signingUp;
+  authPasswordField.hidden = resetting;
+  authPassword.disabled = resetting;
   authPassword.autocomplete = signingIn ? "current-password" : "new-password";
+  authForgot.hidden = !signingIn;
   authError.textContent = "";
+  authStatus.hidden = true;
+  authStatus.textContent = "";
 }
 
 export function openAuth(nextMode = "signin") {
@@ -196,12 +221,26 @@ async function submitAuth(event) {
     const password = authPassword.value;
     const name = authName.value.trim();
 
+    if (mode === "reset") {
+      if (!email) {
+        authError.textContent = "Enter your email address.";
+        return;
+      }
+      await sendPasswordReset(email);
+      authStatus.textContent =
+        "If that email has an account, a reset link is on its way. Check your inbox and spam folder.";
+      authStatus.hidden = false;
+      authSubmit.textContent = "Resend link";
+      return;
+    }
+
     if (mode === "signup") {
       const next = await signUp(email, password, name);
       if (!next) {
-        authError.textContent =
-          "Account created. Check your email to confirm it, then sign in.";
         setMode("signin");
+        authStatus.textContent =
+          "Account created. Check your email to confirm it, then sign in.";
+        authStatus.hidden = false;
         return;
       }
       session = next;
@@ -215,6 +254,7 @@ async function submitAuth(event) {
     renderHeader();
     notify();
   } catch (error) {
+    authStatus.hidden = true;
     authError.textContent = error?.message ?? "Something went wrong.";
   } finally {
     busy = false;
@@ -231,9 +271,17 @@ export async function mountAccount(callback) {
   onChange = callback ?? (() => {});
 
   authForm.addEventListener("submit", submitAuth);
-  authSwitch.addEventListener("click", () =>
-    setMode(mode === "signin" ? "signup" : "signin"),
-  );
+  authSwitch.addEventListener("click", () => {
+    if (mode === "reset") {
+      setMode("signin");
+      return;
+    }
+    setMode(mode === "signin" ? "signup" : "signin");
+  });
+  authForgot.addEventListener("click", () => {
+    setMode("reset");
+    authEmail.focus();
+  });
   authCancel.addEventListener("click", closeAuth);
 
   accountClose.addEventListener("click", () => accountDialog.close());

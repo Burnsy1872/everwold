@@ -32,11 +32,11 @@
     <meta name="application-name" content="Everwold" />
     <meta name="apple-mobile-web-app-title" content="Everwold" />
     <meta name="theme-color" content="#11170f" />
-    <link rel="stylesheet" href="assets/fonts/fonts.css?v=30" />
+    <link rel="stylesheet" href="assets/fonts/fonts.css?v=31" />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/icon-180.png" />
-    <link rel="stylesheet" href="css/base.css?v=30" />
+    <link rel="stylesheet" href="css/base.css?v=31" />
   </head>
   <body>
     <div id="reading-progress" class="reading-progress" hidden><span></span></div>
@@ -70,7 +70,7 @@
           <span>Email</span>
           <input id="auth-email" name="email" type="email" autocomplete="email" required />
         </label>
-        <label>
+        <label id="auth-password-field">
           <span>Password</span>
           <input
             id="auth-password"
@@ -81,11 +81,15 @@
             required
           />
         </label>
+        <button class="auth-link" id="auth-forgot" type="button">
+          Forgot password?
+        </button>
         <label id="auth-name-field" hidden>
           <span>Your name</span>
           <input id="auth-name" name="name" type="text" autocomplete="nickname" />
         </label>
         <p class="form-error" id="auth-error" role="alert"></p>
+        <p class="form-note" id="auth-status" role="status" hidden></p>
         <button class="button primary" id="auth-submit" type="submit">Sign in</button>
         <button class="button subtle" id="auth-switch" type="button">
           Need an account? Create one
@@ -134,6 +138,6 @@
         navigator.serviceWorker.register("sw.js").catch(console.error);
       }
     </script>
-    <script type="module" src="js/app.js?v=30"></script>
+    <script type="module" src="js/app.js?v=31"></script>
   </body>
 </html>

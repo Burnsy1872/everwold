@@ -1406,6 +1406,28 @@ p {
   font-size: 0.95rem;
 }
 
+.form-note {
+  margin: 0;
+  color: var(--moss);
+  font-size: 0.95rem;
+}
+
+.auth-link {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--moss);
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.auth-link:hover {
+  color: var(--ink);
+}
+
 .account-block {
   border-top: 1px solid rgb(120 90 45 / 22%);
   padding-top: 0.9rem;

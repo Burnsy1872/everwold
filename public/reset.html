@@ -1,0 +1,66 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="Choose a new password for your Everwold account."
+    />
+    <title>Reset password — Everwold</title>
+    <link rel="stylesheet" href="assets/fonts/fonts.css?v=1" />
+    <link rel="stylesheet" href="css/legal.css?v=3" />
+    <script type="module" src="js/reset.js?v=31"></script>
+  </head>
+  <body>
+    <div class="legal-shell">
+      <nav class="legal-top">
+        <a href="./">✦ Everwold</a>
+        <a href="./">Back to the story</a>
+      </nav>
+      <main class="legal">
+        <p class="eyebrow">Account recovery</p>
+        <h1>Choose a new password</h1>
+        <p class="date" id="reset-intro">Checking your reset link…</p>
+
+        <form id="reset-form" class="reset-form" hidden>
+          <label>
+            <span>New password</span>
+            <input
+              id="reset-password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+          </label>
+          <label>
+            <span>Confirm new password</span>
+            <input
+              id="reset-confirm"
+              name="confirm"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+          </label>
+          <p class="form-error" id="reset-error" role="alert"></p>
+          <button class="legal-button" id="reset-submit" type="submit">
+            Update password
+          </button>
+        </form>
+
+        <div class="reset-message" id="reset-message" role="status" hidden></div>
+
+        <p class="reset-back"><a href="./">Return to Everwold</a></p>
+      </main>
+      <footer class="legal-footer">
+        <a href="privacy">Privacy</a> · <a href="terms">Terms</a> ·
+        <a href="./">Everwold</a>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -36,6 +36,9 @@ Decisions recorded 11 December 2026:
       host `smtp.resend.com`, port `465`, username `resend`, password = API key,
       sender `Everwold <hello@everwold.app>`.
 - [ ] Turn **Confirm email** back on.
+- [ ] Add `https://everwold.app/reset` and `http://localhost:8123/reset`
+      to Supabase Auth → URL Configuration → Redirect URLs.
+- [x] Add the in-app **Forgot password?** flow and `/reset` page.
 - [ ] Test signup confirmation and password reset end to end.
 - [ ] Upgrade the Strava API app from single-player to 10 athletes.
 - [ ] Invite 5–10 alpha athletes and watch sync, pacing and support.
