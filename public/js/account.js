@@ -13,7 +13,7 @@ import {
   signIn,
   signOutUser,
   signUp,
-} from "./auth.js?v=27";
+} from "./auth.js?v=30";
 import {
   deleteAccount,
   disconnectStrava,
@@ -21,8 +21,8 @@ import {
   linkStatus,
   startStravaLink,
   syncStrava,
-} from "./strava.js?v=27";
-import { STRAVA_READY } from "./config.js?v=27";
+} from "./strava.js?v=30";
+import { STRAVA_READY } from "./config.js?v=30";
 
 const root = document.getElementById("account");
 const authDialog = document.getElementById("auth-dialog");

@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=27";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=30";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=27";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=27";
-import { supabase } from "./auth.js?v=27";
+} from "./strava.js?v=30";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=30";
+import { supabase } from "./auth.js?v=30";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -138,6 +138,30 @@ function typeLabel(scene) {
   if (scene.type === "epilogue") return "Epilogue";
   if (scene.type === "chapter") return scene.act ? `Act ${scene.act}` : "Chapter";
   return "A moment on the road";
+}
+
+function sceneTeaser(scene) {
+  if (!scene?.body) return "";
+  const first = String(scene.body)
+    .split(/\n{2,}/)[0]
+    .replace(/^#+\s*/, "")
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/\*(.+?)\*/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!first) return "";
+  return first.length > 150 ? `${first.slice(0, 147).trimEnd()}…` : first;
+}
+
+function readingMinutes(scene) {
+  return Math.max(1, Math.ceil(Number(scene?.wordCount ?? 0) / 180));
+}
+
+function shortDate(iso) {
+  if (!iso) return "";
+  const date = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 }
 
 function artBlock(scene, className = "scene-art") {
@@ -270,8 +294,26 @@ function renderHome() {
   const next = nextScene();
   const lockedNext = nextLockedScene();
   const current = next ?? lockedNext;
+  const currentLocked = !next && Boolean(lockedNext);
   const linked = Boolean(journey?.strava?.linked);
   const chapters = content.scenes.filter((scene) => scene.type === "chapter");
+  const chaptersRead = chapters.filter((chapter) =>
+    completed.has(chapter.id),
+  ).length;
+  const remainingKm = Math.max(0, goal - km);
+  const currentTeaser = current ? sceneTeaser(current) : "";
+  const currentAct =
+    current && current.type !== "chapter" ? current.act : null;
+  const currentMeta = current
+    ? [
+        typeLabel(current),
+        current.type !== "chapter" && current.act ? `Act ${current.act}` : "",
+        `${current.distanceKm} km`,
+        `${readingMinutes(current)} min read`,
+      ]
+        .filter(Boolean)
+        .join(" · ")
+    : "";
   const heroChapter =
     [...chapters].reverse().find((chapter) => chapter.distanceKm <= km) ??
     chapters[0];
@@ -376,6 +418,12 @@ function renderHome() {
     .filter((activity) => new Date(`${activity.date}T00:00:00Z`) >= weekStart)
     .reduce((sum, activity) => sum + Number(activity.km ?? 0), 0);
   const latestActivity = recentActivities[0] ?? null;
+  const latestDate = latestActivity ? shortDate(latestActivity.date) : "";
+  const latestText = latestActivity
+    ? `<strong>${inline(latestActivity.name ?? "an outing")}</strong> · ${Number(latestActivity.km ?? 0).toFixed(1)} km${latestDate ? ` · ${latestDate}` : ""}`
+    : linked
+      ? "No Strava activity yet — your first step will appear here."
+      : "Connect Strava to bring your steps into the story.";
 
   const lockedKeepsakes = content.collectables.filter((item) => !granted[item.id]);
   const lockedAchievements = content.achievements.filter(
@@ -428,11 +476,10 @@ function renderHome() {
       <strong>${weekKm.toFixed(1)}</strong>
       <span>km this week</span>
     </div>
-    ${
-      latestActivity
-        ? `<p class="trail-latest">Last step: <strong>${inline(latestActivity.name ?? "an outing")}</strong> · ${Number(latestActivity.km ?? 0).toFixed(1)} km</p>`
-        : ""
-    }
+    <p class="trail-latest">
+      <span class="trail-latest-label">Last step</span>
+      <span>${latestText}</span>
+    </p>
   </section>`;
 
   const routePoints = content.route?.points ?? [];
@@ -550,6 +597,11 @@ function renderHome() {
         <span style="width:${barPercent}%"></span>
       </div>
       <p class="fine">${percentLabel}% of the road home</p>
+      <div class="progress-meta">
+        <span><strong>${remainingKm.toFixed(1)}</strong> km to go</span>
+        <span><strong>${chaptersRead}</strong> of ${chapters.length} chapters</span>
+        <span><strong>${scenesRead}</strong> of ${content.scenes.length} scenes</span>
+      </div>
       <div class="progress-actions">
         ${
           next
@@ -574,18 +626,17 @@ function renderHome() {
     <div class="current-card">
       <div class="current-copy">
         <p class="eyebrow">${
-          next ? "Next scene" : lockedNext ? "Next unlock" : "Journey complete"
-        }</p>
+          next ? "Next scene" : currentLocked ? "Next unlock" : "Journey complete"
+        }${currentAct ? ` · Act ${currentAct}` : ""}</p>
         <h2>${current ? inline(current.title) : "Book I complete"}</h2>
-        <p>${
-          next
-            ? `${typeLabel(next)} · ${next.distanceKm} km`
-            : lockedNext
-              ? `Unlocks at ${lockedNext.distanceKm} km`
-              : "Every scene has been read."
-        }</p>
+        <p class="current-meta">${currentMeta || "Every scene has been read."}</p>
         ${
-          !next && lockedNext
+          currentTeaser
+            ? `<p class="current-teaser">“${escapeHtml(currentTeaser)}”</p>`
+            : ""
+        }
+        ${
+          currentLocked
             ? `<div class="unlock-meter" role="progressbar" aria-label="Progress to the next scene" aria-valuemin="0" aria-valuemax="${lockedNext.distanceKm}" aria-valuenow="${km}">
                 <span style="width:${unlockPercent}%"></span>
               </div>
