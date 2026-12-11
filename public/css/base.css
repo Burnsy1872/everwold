@@ -1510,6 +1510,44 @@ p {
   color: var(--ink);
 }
 
+.reward-card {
+  text-align: center;
+}
+
+.reward-card .eyebrow {
+  color: var(--moss);
+}
+
+.reward-art {
+  margin: 0.9rem 0 0.8rem;
+  overflow: hidden;
+  border: 1px solid rgb(227 189 118 / 30%);
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 35%, #2c3824, #0f160e 78%);
+}
+
+.reward-art img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+}
+
+.reward-card h2 {
+  margin: 0.2rem 0 0.45rem;
+  color: var(--ink);
+}
+
+.reward-description {
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.reward-card .button {
+  width: 100%;
+}
+
 .account-block {
   border-top: 1px solid rgb(120 90 45 / 22%);
   padding-top: 0.9rem;

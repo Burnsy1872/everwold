@@ -32,11 +32,11 @@
     <meta name="application-name" content="Everwold" />
     <meta name="apple-mobile-web-app-title" content="Everwold" />
     <meta name="theme-color" content="#11170f" />
-    <link rel="stylesheet" href="assets/fonts/fonts.css?v=43" />
+    <link rel="stylesheet" href="assets/fonts/fonts.css?v=45" />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/icon-180.png" />
-    <link rel="stylesheet" href="css/base.css?v=43" />
+    <link rel="stylesheet" href="css/base.css?v=45" />
   </head>
   <body>
     <div id="reading-progress" class="reading-progress" hidden><span></span></div>
@@ -98,6 +98,19 @@
       </form>
     </dialog>
 
+    <dialog id="reward-dialog" class="dialog reward-dialog" aria-labelledby="reward-name" aria-describedby="reward-description">
+      <div class="dialog-card reward-card">
+        <p class="eyebrow" id="reward-kind">Keepsake unlocked</p>
+        <figure class="reward-art">
+          <img id="reward-image" alt="" />
+        </figure>
+        <h2 id="reward-name"></h2>
+        <p class="reward-description" id="reward-description"></p>
+        <p class="fine" id="reward-progress"></p>
+        <button class="button primary" id="reward-continue" type="button">Continue</button>
+      </div>
+    </dialog>
+
     <dialog id="account-dialog" class="dialog">
       <section class="dialog-card">
         <h2>Your account</h2>
@@ -138,6 +151,6 @@
         navigator.serviceWorker.register("sw.js").catch(console.error);
       }
     </script>
-    <script type="module" src="js/app.js?v=43"></script>
+    <script type="module" src="js/app.js?v=45"></script>
   </body>
 </html>

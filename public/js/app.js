@@ -6,18 +6,25 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAuth, toast } from "./account.js?v=43";
+import { mountAccount, openAuth, toast } from "./account.js?v=45";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=43";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=43";
-import { supabase } from "./auth.js?v=43";
+} from "./strava.js?v=45";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=45";
+import { supabase } from "./auth.js?v=45";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
 const readingBar = readingProgress?.querySelector("span");
+const rewardDialog = document.getElementById("reward-dialog");
+const rewardKind = document.getElementById("reward-kind");
+const rewardImage = document.getElementById("reward-image");
+const rewardName = document.getElementById("reward-name");
+const rewardDescription = document.getElementById("reward-description");
+const rewardProgress = document.getElementById("reward-progress");
+const rewardContinue = document.getElementById("reward-continue");
 
 let content = null;
 let session = null;
@@ -117,20 +124,93 @@ function nextLockedScene() {
   );
 }
 
-function showGrantToasts(granted) {
-  if (!granted) return;
-  const parts = [];
+let rewardQueue = [];
+let rewardTotal = 0;
+let rewardResolve = null;
 
-  for (const id of granted.collectables ?? []) {
+function rewardItems(granted) {
+  const items = [];
+  for (const id of granted?.collectables ?? []) {
     const item = collectableById.get(id);
-    if (item) parts.push(`Keepsake: ${item.name}`);
+    if (item) {
+      items.push({
+        kind: "Keepsake unlocked",
+        name: item.name,
+        description: item.description ?? "",
+        art: item.art ?? "",
+      });
+    }
   }
-  for (const id of granted.achievements ?? []) {
+  for (const id of granted?.achievements ?? []) {
     const item = achievementById.get(id);
-    if (item) parts.push(`Achievement: ${item.name}`);
+    if (item) {
+      items.push({
+        kind: "Achievement unlocked",
+        name: item.name,
+        description: item.description ?? "",
+        art: item.art ?? "",
+      });
+    }
+  }
+  return items;
+}
+
+function finishRewards() {
+  const resolve = rewardResolve;
+  rewardResolve = null;
+  rewardQueue = [];
+  rewardTotal = 0;
+  if (rewardDialog?.open) rewardDialog.close();
+  else rewardDialog?.removeAttribute("open");
+  if (resolve) resolve();
+}
+
+function renderReward() {
+  if (!rewardQueue.length) {
+    finishRewards();
+    return;
+  }
+  const item = rewardQueue[0];
+  rewardKind.textContent = item.kind;
+  rewardName.textContent = item.name;
+  rewardDescription.textContent = item.description;
+  rewardDescription.hidden = !item.description;
+  rewardImage.hidden = !item.art;
+  if (item.art) rewardImage.src = item.art;
+  else rewardImage.removeAttribute("src");
+  const current = rewardTotal - rewardQueue.length + 1;
+  rewardProgress.hidden = rewardTotal <= 1;
+  rewardProgress.textContent = rewardTotal > 1 ? `${current} of ${rewardTotal}` : "";
+  rewardContinue.textContent = rewardQueue.length > 1 ? "Next unlock" : "Continue";
+}
+
+function advanceReward() {
+  rewardQueue.shift();
+  if (rewardQueue.length) renderReward();
+  else finishRewards();
+}
+
+function showRewards(granted) {
+  const items = rewardItems(granted);
+  if (!items.length || !rewardDialog) return Promise.resolve();
+
+  if (rewardDialog?.open) {
+    rewardQueue.push(...items);
+    rewardTotal += items.length;
+    renderReward();
+    return Promise.resolve();
   }
 
-  if (parts.length) toast(parts.join(" · "));
+  rewardQueue = items;
+  rewardTotal = items.length;
+  renderReward();
+
+  return new Promise((resolve) => {
+    rewardResolve = resolve;
+    if (typeof rewardDialog?.showModal === "function") rewardDialog.showModal();
+    else rewardDialog?.setAttribute("open", "");
+    rewardContinue?.focus();
+  });
 }
 
 function typeLabel(scene) {
@@ -753,10 +833,11 @@ async function handleComplete(sceneId) {
       view = "completion";
       sceneId = null;
       render();
+      await showRewards(result.granted);
       return;
     }
 
-    showGrantToasts(result.granted);
+    await showRewards(result.granted);
 
     if (sceneId === "EW_B01_EPILOGUE") {
       goHome();
@@ -802,10 +883,10 @@ async function handleChoice(choiceId, optionId) {
     if (journey?.progress?.choices) {
       journey.progress.choices[choiceId] = optionId;
     }
-    showGrantToasts(result.granted);
     const scroll = window.scrollY;
     render();
     window.scrollTo({ top: scroll, behavior: "instant" });
+    await showRewards(result.granted);
   } catch (error) {
     toast(error.message ?? "Could not save that reflection.");
   }
@@ -1201,6 +1282,15 @@ app.addEventListener("click", (event) => {
   if (target.closest("[data-home]")) {
     goHome();
   }
+});
+
+rewardContinue?.addEventListener("click", advanceReward);
+rewardDialog?.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  advanceReward();
+});
+rewardDialog?.addEventListener("close", () => {
+  if (rewardResolve) finishRewards();
 });
 
 window.addEventListener("scroll", updateReadingProgress, { passive: true });
