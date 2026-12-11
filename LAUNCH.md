@@ -48,12 +48,12 @@ Decisions recorded 11 December 2026:
 ## Strava
 
 - [x] Decide the launch audience: private alpha first.
-- [ ] Upgrade the app to 10 athletes in the API dashboard.
+- [x] Upgrade the app to 10 athletes in the API dashboard.
 - [ ] Submit the app for Strava review before public signup beyond 10 athletes.
 - [ ] Check current rate limits and the API Agreement against expected traffic.
 - [x] Webhook subscription created and documented (`strava-subscribe`).
 - [x] Consent screen name, icon and website are Everwold.
-- [ ] Verify deauthorisation from Strava’s side removes tokens and stops syncing.
+- [x] Verify deauthorisation from Strava’s side removes tokens and stops syncing.
 - [x] Confirm the private-activities scope is requested and explained.
 
 ## Supabase and auth
@@ -82,7 +82,9 @@ Decisions recorded 11 December 2026:
 - [x] Mobile reader, map, choices, collection and completion screen.
 - [x] Multiple thresholds unlocked by one long activity, read in order.
 - [x] Reload, replay, skipped choices and duplicate sync.
-- [x] Account deletion tested; Strava-side deauthorisation still to check.
+- [x] Account deletion tested.
+- [x] Revoked Strava from Strava’s side; tokens cleared and the app showed disconnected.
+- [x] Reconnected Strava; journey and sync survived.
 - [x] Lighthouse accessibility, best practices and SEO on the main screens.
 - [ ] Remove the remaining test account and test activity from production.
 
