@@ -74,7 +74,7 @@ Decisions recorded 11 December 2026:
 - [ ] Cloudflare Builds disabled; GitHub Actions is the only deploy path.
 - [x] OG image and social preview added.
 - [x] PWA install and offline shell verified on Android (Chrome).
-- [ ] PWA install and offline shell verified on iPhone (Safari).
+- [x] PWA install and offline shell verified on iPhone (Safari).
 - [ ] Support inbox monitored for failed syncs and account requests.
 
 ## QA
