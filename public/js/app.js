@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=24";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=27";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=24";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=24";
-import { supabase } from "./auth.js?v=24";
+} from "./strava.js?v=27";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=27";
+import { supabase } from "./auth.js?v=27";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -377,6 +377,36 @@ function renderHome() {
     .reduce((sum, activity) => sum + Number(activity.km ?? 0), 0);
   const latestActivity = recentActivities[0] ?? null;
 
+  const lockedKeepsakes = content.collectables.filter((item) => !granted[item.id]);
+  const lockedAchievements = content.achievements.filter(
+    (item) => !earned.has(item.id),
+  );
+  const bothEmpty = !keepsakes.length && !earnedAchievements.length;
+  const teaser = (entries) =>
+    entries.length
+      ? `<div class="teaser-grid" aria-label="Still to find">
+          ${entries
+            .map(
+              ({ item, label }) => `<figure class="teaser">
+                <span class="teaser-art">
+                  <img src="${escapeHtml(item.art)}" alt="" loading="lazy" />
+                  <span class="teaser-mark" aria-hidden="true">?</span>
+                </span>
+                <figcaption>${label}</figcaption>
+              </figure>`,
+            )
+            .join("")}
+        </div>`
+      : "";
+  const combinedTeaser = teaser([
+    ...lockedKeepsakes
+      .slice(0, 3)
+      .map((item) => ({ item, label: "Keepsake" })),
+    ...lockedAchievements
+      .slice(0, 3)
+      .map((item) => ({ item, label: "Achievement" })),
+  ]);
+
   const trailStats = `<section class="trail-stats" aria-label="Journey at a glance">
     <div class="trail-stat">
       <strong>${km.toFixed(1)}</strong>
@@ -455,7 +485,13 @@ function renderHome() {
               )
               .join("")}
           </div>`
-        : `<p class="fine">Keepsakes appear here as Pip finds them.</p>`
+        : bothEmpty
+          ? ""
+          : teaser(
+              lockedKeepsakes
+                .slice(0, 4)
+                .map((item) => ({ item, label: "Keepsake" })),
+            )
     }
     ${
       earnedAchievements.length
@@ -469,6 +505,17 @@ function renderHome() {
               )
               .join("")}
           </div>`
+        : bothEmpty
+          ? combinedTeaser
+          : teaser(
+              lockedAchievements
+                .slice(0, 4)
+                .map((item) => ({ item, label: "Achievement" })),
+            )
+    }
+    ${
+      bothEmpty
+        ? `<p class="fine collection-hint">Keepsakes and achievements reveal themselves as the road unfolds.</p>`
         : ""
     }
   </section>`;

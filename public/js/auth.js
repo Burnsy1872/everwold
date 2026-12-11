@@ -9,7 +9,7 @@
  */
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=24";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=27";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 

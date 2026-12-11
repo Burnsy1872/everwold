@@ -1217,6 +1217,62 @@ p {
   text-align: center;
 }
 
+.teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 112px));
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.teaser {
+  margin: 0;
+  overflow: hidden;
+  border: 1px dashed rgb(120 90 45 / 30%);
+  border-radius: 4px;
+  background: rgb(255 255 255 / 12%);
+}
+
+.teaser-art {
+  position: relative;
+  display: block;
+  background: rgb(67 86 58 / 10%);
+}
+
+.teaser img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  opacity: 0.26;
+  filter: grayscale(1) blur(2px);
+  transform: scale(1.05);
+}
+
+.teaser-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgb(30 23 16 / 48%);
+  font-family: var(--display);
+  font-size: 1.5rem;
+}
+
+.teaser figcaption {
+  padding: 0.35rem 0.3rem;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.collection-hint {
+  margin: 0.9rem 0 0;
+}
+
 /* ---------- dialogs ---------- */
 
 .dialog {
