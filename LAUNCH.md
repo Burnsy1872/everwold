@@ -26,20 +26,21 @@ Decisions recorded 11 December 2026:
 
 ## Alpha email and invitations
 
-- [ ] Enable **Cloudflare Email Routing** for `everwold.app`.
-- [ ] Add Scott’s destination inbox and create `hello@everwold.app` and
+- [x] Enable **Cloudflare Email Routing** for `everwold.app`.
+- [x] Add Scott’s destination inbox and create `hello@everwold.app` and
       `privacy@everwold.app`.
-- [ ] Create a **Resend** account and add `everwold.app` as a sending domain.
-- [ ] Add Resend’s DNS records in Cloudflare and verify the domain.
-- [ ] Create a Resend API key.
-- [ ] In Supabase Auth → SMTP, set:
+- [x] Create a **Resend** account and add `everwold.app` as a sending domain.
+- [x] Add Resend’s DNS records in Cloudflare and verify the domain.
+- [x] Create a Resend API key.
+- [x] In Supabase Auth → SMTP, set:
       host `smtp.resend.com`, port `465`, username `resend`, password = API key,
       sender `Everwold <hello@everwold.app>`.
-- [ ] Turn **Confirm email** back on.
-- [ ] Add `https://everwold.app/reset` and `http://localhost:8123/reset`
+- [x] Turn **Confirm email** back on.
+- [x] Add `https://everwold.app/reset` and `http://localhost:8123/reset`
       to Supabase Auth → URL Configuration → Redirect URLs.
 - [x] Add the in-app **Forgot password?** flow and `/reset` page.
-- [ ] Test signup confirmation and password reset end to end.
+- [x] Test password reset end to end.
+- [x] Test signup confirmation end to end.
 - [ ] Upgrade the Strava API app from single-player to 10 athletes.
 - [ ] Invite 5–10 alpha athletes and watch sync, pacing and support.
 - [ ] Remove the test accounts before inviting the alpha.
@@ -57,7 +58,7 @@ Decisions recorded 11 December 2026:
 
 ## Supabase and auth
 
-- [ ] Turn **Confirm email** on and configure production SMTP.
+- [x] Turn **Confirm email** on and configure production SMTP.
 - [x] Auth Site URL and redirects set to `https://everwold.app` plus localhost.
 - [x] RLS reviewed; progress tables are read-only to the browser.
 - [x] `strava_tokens` has no browser policies and no grants.
