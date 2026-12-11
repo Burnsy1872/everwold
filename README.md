@@ -8,19 +8,18 @@ woodland fantasy. One story per account. No leaderboards.
 
 ## Status
 
-**Phase 5 — the full path, completion, journal and route map are live.** The
-entire 500 km, 102-scene path has been validated end to end: all 20 choices, 10
-collectables, 16 achievements, the completion medal and the epilogue. Pip’s
-journal downloads as an illustrated HTML file, and the dashboard now shows the
-illustrated route with all 11 waypoints.
+**Phase 6 — hardening in progress.** The full path, completion, route map and
+self-contained illustrated journal are live. The journal embeds its images, the
+last journey is cached for offline display, and [LAUNCH.md](LAUNCH.md) tracks the
+remaining launch gates.
 
 The site is live at <https://everwold.app>. Wayfarer is untouched.
 
-Next: **Phase 6 — hardening and launch polish** (illustrated-map pins, art
-provenance, edge cases and the public-launch checklist).
+Remaining: art provenance, public-launch legal/Strava gates and the final QA pass.
 
 - [Phase 0 decisions](DECISIONS.md)
 - [Setup guide](SETUP.md)
+- [Launch checklist](LAUNCH.md)
 - [Content review for Scott](content/REVIEW.md)
 - [Content model schema](content/SCHEMA.md)
 - [Build report](content/build/REPORT.md)

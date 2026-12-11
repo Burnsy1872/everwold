@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=14";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=20";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=14";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=14";
-import { supabase } from "./auth.js?v=14";
+} from "./strava.js?v=20";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=20";
+import { supabase } from "./auth.js?v=20";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -26,6 +26,8 @@ let view = "home";
 let sceneId = null;
 let activityChannel = null;
 let realtimeTimer = null;
+let preparedJournal = null;
+const JOURNEY_CACHE = "everwold:journey-cache";
 
 const sceneById = new Map();
 const distanceScenes = [];
@@ -356,7 +358,7 @@ function renderHome() {
             ? "current"
             : "locked";
       const label = `${point.name} — ${point.km} km`;
-      return `<span class="map-pin ${state}" style="left:${point.x}%;top:${point.y}%" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}"></span>`;
+      return `<span class="map-pin ${state}" style="left:${point.x}%;top:${point.y}%" title="${escapeHtml(label)}" aria-hidden="true"></span>`;
     })
     .join("");
 
@@ -365,8 +367,8 @@ function renderHome() {
       <h2>The road</h2>
       <span>${km.toFixed(1)} km · ${escapeHtml(currentPoint?.name ?? "Driftwood Reach")}</span>
     </div>
-    <div class="map-frame">
-      <img src="${escapeHtml(content.route.image)}" alt="Illustrated map of the Everwold route" loading="lazy" decoding="async" />
+    <div class="map-frame" role="img" aria-label="Illustrated map of the Everwold route with 11 waypoints">
+      <img src="${escapeHtml(content.route.image)}" alt="" loading="lazy" decoding="async" />
       ${mapPins}
     </div>
   </section>`;
@@ -422,7 +424,7 @@ function renderHome() {
         <span>${km.toFixed(1)} km</span>
         <span>${goal} km</span>
       </div>
-      <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${km}">
+      <div class="progress-bar" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${km}">
         <span style="width:${barPercent}%"></span>
       </div>
       <p class="fine">${percentLabel}% of the road home</p>
@@ -435,9 +437,9 @@ function renderHome() {
         ${
           journey?.demo
             ? `<span class="fine">Local demo preview</span>`
-            : `<button class="button subtle" type="button" data-open-account>
-                ${linked || !STRAVA_READY ? "Account" : "Connect Strava"}
-              </button>`
+            : !linked && STRAVA_READY
+              ? `<button class="button subtle" type="button" data-open-account>Connect Strava</button>`
+              : ""
         }
         ${
           completed.has("EW_B01_CH21")
@@ -603,12 +605,32 @@ async function handleChoice(choiceId, optionId) {
   }
 }
 
-function buildJournalHtml() {
+async function imageDataUrl(path, maxSize = 220) {
+  try {
+    const response = await fetch(path);
+    if (!response.ok) return "";
+    const blob = await response.blob();
+    const bitmap = await createImageBitmap(blob);
+    const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    context.drawImage(bitmap, 0, 0, width, height);
+    bitmap.close?.();
+    return canvas.toDataURL("image/webp", 0.85);
+  } catch {
+    return "";
+  }
+}
+
+async function buildJournalHtml() {
   const completion = content.completion;
   const saved = journey?.progress?.choices ?? {};
   const granted = journey?.progress?.collectables ?? {};
   const earned = new Set(journey?.progress?.achievements ?? []);
-  const base = location.origin;
 
   const entries = content.journal
     .map(
@@ -635,25 +657,48 @@ function buildJournalHtml() {
     })
     .join("");
 
-  const keepsakes = content.collectables
-    .filter((item) => granted[item.id])
+  const keepsakeItems = content.collectables.filter((item) => granted[item.id]);
+  const achievementItems = content.achievements.filter((item) =>
+    earned.has(item.id),
+  );
+
+  const [medalData, keepsakeImages, achievementImages] = await Promise.all([
+    imageDataUrl(`${completion.medalArt}?v=2`),
+    Promise.all(
+      keepsakeItems.map(async (item) => ({
+        ...item,
+        data: await imageDataUrl(item.art),
+      })),
+    ),
+    Promise.all(
+      achievementItems.map(async (item) => ({
+        ...item,
+        data: await imageDataUrl(item.art),
+      })),
+    ),
+  ]);
+
+  const keepsakes = keepsakeImages
     .map(
       (item) => `<figure>
-        <img src="${escapeHtml(`${base}/${item.art}`)}" alt="" />
+        ${item.data ? `<img src="${item.data}" alt="" />` : ""}
         <figcaption>${escapeHtml(item.name)}</figcaption>
       </figure>`,
     )
     .join("");
 
-  const achievements = content.achievements
-    .filter((item) => earned.has(item.id))
+  const achievements = achievementImages
     .map(
       (item) => `<figure>
-        <img src="${escapeHtml(`${base}/${item.art}`)}" alt="" />
+        ${item.data ? `<img src="${item.data}" alt="" />` : ""}
         <figcaption>${escapeHtml(item.name)}</figcaption>
       </figure>`,
     )
     .join("");
+
+  const medal = medalData
+    ? `<img class="medal" src="${medalData}" alt="" />`
+    : "";
 
   return `<!doctype html>
 <html lang="en">
@@ -715,7 +760,7 @@ function buildJournalHtml() {
 <body>
   <main class="page">
     <header class="cover">
-      <img class="medal" src="${escapeHtml(`${base}/${completion.medalArt}?v=2`)}" alt="" />
+      ${medal}
       <p class="eyebrow">${escapeHtml(completion.eyebrow)}</p>
       <h1>${escapeHtml(completion.title)}</h1>
       <p class="tagline">${escapeHtml(completion.tagline)}</p>
@@ -754,10 +799,19 @@ function buildJournalHtml() {
 </html>`;
 }
 
-function downloadJournal() {
-  const blob = new Blob([buildJournalHtml()], {
-    type: "text/html;charset=utf-8",
-  });
+function journalKey() {
+  const progress = journey?.progress ?? {};
+  return [
+    session?.user?.id ?? "",
+    progress.completedSceneIds?.length ?? 0,
+    Object.keys(progress.choices ?? {}).length,
+    Object.keys(progress.collectables ?? {}).length,
+    progress.achievements?.length ?? 0,
+  ].join(":");
+}
+
+function saveJournalBlob(html) {
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -765,7 +819,46 @@ function downloadJournal() {
   document.body.append(link);
   link.click();
   link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+async function downloadJournal() {
+  const key = journalKey();
+
+  // The second click happens inside a real user gesture, so the browser allows
+  // the large self-contained download.
+  if (preparedJournal?.key === key) {
+    saveJournalBlob(preparedJournal.html);
+    toast("Journal downloaded.");
+    return;
+  }
+
+  const buttons = [...document.querySelectorAll("[data-journal]")];
+  for (const button of buttons) {
+    button.dataset.label = button.textContent;
+    button.textContent = "Preparing…";
+    button.disabled = true;
+  }
+  toast("Preparing Pip’s journal…");
+
+  try {
+    const html = await buildJournalHtml();
+    preparedJournal = { key, html };
+    console.info("Everwold journal bytes", html.length);
+    for (const button of buttons) {
+      button.dataset.journalBytes = String(html.length);
+      button.textContent = "Save journal";
+      button.disabled = false;
+    }
+    toast("Journal ready. Click Save journal.");
+  } catch (error) {
+    console.error(error);
+    toast("Could not prepare the journal.");
+    for (const button of buttons) {
+      button.textContent = button.dataset.label ?? "Download journal";
+      button.disabled = false;
+    }
+  }
 }
 
 function updateReadingProgress() {
@@ -780,12 +873,32 @@ async function refreshJourney() {
     journey = null;
     return;
   }
+
   try {
-    journey = await fetchJourney(session);
+    const next = await fetchJourney(session);
+    if (next) {
+      journey = next;
+      localStorage.setItem(
+        JOURNEY_CACHE,
+        JSON.stringify({ userId: session.user.id, journey: next }),
+      );
+      return;
+    }
   } catch (error) {
-    console.warn("Journey fetch failed", error);
-    journey = null;
+    console.warn("Journey fetch failed; trying cache", error);
   }
+
+  try {
+    const cached = JSON.parse(localStorage.getItem(JOURNEY_CACHE) ?? "null");
+    if (cached?.userId === session.user.id) {
+      journey = cached.journey;
+      return;
+    }
+  } catch {
+    /* ignore cache errors */
+  }
+
+  journey = null;
 }
 
 function subscribeToActivities(nextSession) {
