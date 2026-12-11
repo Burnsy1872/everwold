@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Everwold — art fixes</title>
+    <title>Everwold — art and story fixes</title>
     <style>
       body {
         margin: 0;
@@ -42,67 +42,55 @@
       .refs figcaption { padding: 0.4rem 0.5rem; font-size: 0.78rem; color: #cfc2a8; text-align: center; }
       .note { padding: 0.9rem 1rem; border-left: 3px solid #c79a4b; background: rgb(255 248 232 / 5%); }
       .pill { display: inline-block; padding: 0.15rem 0.5rem; border: 1px solid rgb(227 189 118 / 35%); border-radius: 999px; color: #e3bd76; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      blockquote { margin: 0.8rem 0; padding-left: 1rem; border-left: 2px solid rgb(227 189 118 / 35%); color: #cfc2a8; font-style: italic; }
     </style>
   </head>
   <body>
     <div class="wrap">
-      <p class="eyebrow">Art fixes to revisit</p>
-      <h1>Two chapter images need regenerating</h1>
+      <p class="eyebrow">Art and story fixes</p>
+      <h1>Resolved in the text</h1>
       <p class="note">
-        The image generator is currently returning <strong>Invalid credential</strong>, so
-        these are the reference images and exact changes needed. Both should keep the
-        existing painterly storybook style, characters and 16:9 composition.
+        Both mismatches were fixed by small prose edits, so the existing chapter art can
+        stay. The story now describes what the illustrations actually show.
       </p>
 
       <section class="section">
-        <span class="pill">Fix 1</span>
+        <span class="pill">Fixed</span>
         <h2>Chapter VI — Echoes of the Forgotten</h2>
         <p class="meta">File: public/assets/chapters/ch06.webp</p>
-        <img class="image" src="http://localhost:8123/assets/chapters/ch06.webp" alt="Current Chapter VI art" />
-        <h3>What is wrong</h3>
+        <img class="image" src="http://localhost:8123/assets/chapters/ch06.webp" alt="Chapter VI art" />
+        <h3>What changed</h3>
+        <blockquote>
+          “Pip rummaged amongst the fallen leaves near the threshold and uncovered a small
+          bronze pendant, a leaf worked into its face.”
+        </blockquote>
         <p>
-          The story says Pip finds a <strong>small bronze pendant shaped like a leaf</strong>
-          inside a small stone building. The current image shows her holding a
-          <strong>round medallion with the seven-leaf token design</strong> — the object
-          that belongs to Chapter XI — and the find appears to happen outdoors at the ruins.
+          The old line said “shaped like a leaf”, which conflicted with the round medallion
+          in the art. The scene now places the find at the ruined threshold and describes a
+          leaf worked into the pendant’s face — matching the illustration.
         </p>
-        <h3>What it should show</h3>
-        <p>
-          The same three characters in the ruined stone building: Pip, Rowan and Bramble.
-          Pip holds up a <strong>leaf-shaped bronze pendant on a fine chain</strong>, clearly
-          a single leaf silhouette, not a round disc. Broken stone shelves, an overturned
-          stone bench, fallen autumn leaves and warm shafts of light. No text.
-        </p>
-        <h3>Reference for the pendant</h3>
-        <div class="refs">
-          <figure>
-            <img src="http://localhost:8123/assets/collectables/bronze_leaf.webp" alt="Bronze leaf pendant reference" />
-            <figcaption>Bronze leaf pendant — the correct object shape</figcaption>
-          </figure>
-        </div>
       </section>
 
       <section class="section">
-        <span class="pill">Fix 2</span>
+        <span class="pill">Fixed</span>
         <h2>Chapter XX — The Last Miles</h2>
         <p class="meta">File: public/assets/chapters/ch20.webp</p>
-        <img class="image" src="http://localhost:8123/assets/chapters/ch20.webp" alt="Current Chapter XX art" />
-        <h3>What is wrong</h3>
+        <img class="image" src="http://localhost:8123/assets/chapters/ch20.webp" alt="Chapter XX art" />
+        <h3>What changed</h3>
+        <blockquote>
+          The wooden acorn from Mosswick, polished smooth by handling.<br />
+          The bronze leaf from the Elderwood, green with age.<br />
+          The traveller’s token from the Sunken City, its face worn pale.<br />
+          The little boat from Reedhaven stayed wrapped in her pack, too fragile to risk
+          beside the fire.<br />
+          Her writing quill lay beside them.
+        </blockquote>
         <p>
-          The current image shows Pip holding a feather, a plain leaf, a stone and an acorn.
-          The four permanent treasures are the <strong>wooden acorn, bronze leaf, little
-          boat and traveller’s token</strong>. The loose feather and plain stone are not part
-          of that set.
+          The art shows a golden acorn, a green leaf, a pale token-like stone and a quill.
+          The boat is still part of her collection, but it stays wrapped until she unwraps
+          it later in the scene. This keeps all four permanent treasures canon while matching
+          the illustration.
         </p>
-        <h3>What it should show</h3>
-        <p>
-          Keep the night campfire, Bramble reading Hazel’s journal, Rowan, the teapot and the
-          distant Fernhollow lights. Pip should proudly hold or cradle the four permanent
-          treasures together: the carved wooden acorn, the leaf-shaped bronze pendant, the
-          little wooden boat, and the round bronze traveller’s token with the seven-leaf
-          symbol.
-        </p>
-        <h3>References for the keepsakes</h3>
         <div class="refs">
           <figure>
             <img src="http://localhost:8123/assets/collectables/wooden_acorn.webp" alt="Wooden acorn" />
@@ -114,7 +102,7 @@
           </figure>
           <figure>
             <img src="http://localhost:8123/assets/collectables/boat.webp" alt="Little wooden boat" />
-            <figcaption>Little boat</figcaption>
+            <figcaption>Little boat — wrapped in her pack</figcaption>
           </figure>
           <figure>
             <img src="http://localhost:8123/assets/collectables/token.webp" alt="Traveller's token" />
@@ -124,13 +112,13 @@
       </section>
 
       <section class="section">
-        <span class="pill">Optional check</span>
+        <span class="pill">Open question</span>
         <h2>Rowan’s wraps</h2>
         <p>
           Chapter VI says the last bandage is removed. Rowan’s forearm wraps still appear in
           <a href="http://localhost:8123/assets/chapters/ch08.webp">Chapter VIII</a> and
           <a href="http://localhost:8123/assets/chapters/ch12.webp">Chapter XII</a>. If those are
-          bandages, they should be removed; if they are bracers, no change is needed.
+          bandages, we can remove them; if they are bracers, no change is needed.
         </p>
       </section>
     </div>

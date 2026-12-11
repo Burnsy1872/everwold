@@ -1107,9 +1107,9 @@ Bramble smiled.
 
 Further along the road, they discovered the remains of a small stone building.
 
-Inside stood several broken shelves and an overturned stone bench.
+Its broken doorway opened onto several fallen shelves and an overturned stone bench.
 
-Pip rummaged amongst the fallen leaves and uncovered a small bronze pendant shaped like a leaf.
+Pip rummaged amongst the fallen leaves near the threshold and uncovered a small bronze pendant, a leaf worked into its face.
 
 “Another treasure!”
 
@@ -5295,13 +5295,15 @@ During their afternoon rest, Pip emptied her backpack.
 
 She carefully arranged her treasures upon a blanket.
 
-The wooden acorn from Mosswick.
+The wooden acorn from Mosswick, polished smooth by handling.
 
-The bronze leaf from the Elderwood.
+The bronze leaf from the Elderwood, green with age.
 
-The little boat from Reedhaven.
+The traveller's token from the Sunken City, its face worn pale.
 
-The traveller's token from the Sunken City.
+The little boat from Reedhaven stayed wrapped in her pack, too fragile to risk beside the fire.
+
+Her writing quill lay beside them.
 
 Each held a memory.
 
@@ -5311,7 +5313,7 @@ Each reminded her of someone they had met or something they had overcome.
 
 “I think I'll put them on a shelf in my bedroom.”
 
-She picked up the little wooden boat.
+She unwrapped the little wooden boat.
 
 “Although this one might need somewhere particularly special.”
 

@@ -39,8 +39,8 @@
     },
     {
       "path": "01_STORY/chapters/ch06.md",
-      "sha256": "5c18761147b748c78bfc20ae188f4efcac44940822672bce8979818769695741",
-      "bytes": 4655
+      "sha256": "033fd13c9e7c069cd800e43f82d44dc280a4617e7c8aa3996951a5982c0fca34",
+      "bytes": 4702
     },
     {
       "path": "01_STORY/chapters/ch07.md",
@@ -109,8 +109,8 @@
     },
     {
       "path": "01_STORY/chapters/ch20.md",
-      "sha256": "6c71f2b916164a414fedfe534e17899bac1c5c10df7f2785c22dda706fafb9d1",
-      "bytes": 6451
+      "sha256": "7cc5a3425434992ab73be02838c74841c57a2146987e31eb7e998451c07d535f",
+      "bytes": 6616
     },
     {
       "path": "01_STORY/chapters/ch21.md",
@@ -129,8 +129,8 @@
     },
     {
       "path": "01_STORY/Everwold_Master_Manuscript_v0.4.md",
-      "sha256": "ca126dc23641442af90f1408e02b52faf6f83cd7596150e292d858ab6f731474",
-      "bytes": 139537
+      "sha256": "a6db80d6edcbb0d4cc7c667fcfeb0fa2ed59bf5e24106743f577f0c80b9f3768",
+      "bytes": 139749
     },
     {
       "path": "02_WORLD_AND_CANON/Everwold_Canon_Lock_v1.0.md",
