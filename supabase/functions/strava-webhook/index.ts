@@ -164,11 +164,23 @@ async function handleActivity(event: Record<string, any>): Promise<void> {
 
 async function handleDeauthorize(event: Record<string, any>): Promise<void> {
   const links = await fetch(
-    `${SUPABASE_URL}/rest/v1/strava_links?athlete_id=eq.${event.object_id}&select=user_id`,
+    `${SUPABASE_URL}/rest/v1/strava_links?athlete_id=eq.${event.object_id}&select=user_id,connected_at`,
     { headers: svc },
   ).then((r) => r.json());
 
+  const eventTime = Number(event.event_time ?? 0);
+
   for (const link of Array.isArray(links) ? links : []) {
+    const connectedAt = link.connected_at
+      ? Date.parse(link.connected_at) / 1000
+      : 0;
+
+    // A deauthorisation event can arrive after the athlete has already
+    // reconnected. Ignore events older than the current connection.
+    if (eventTime && connectedAt && eventTime < connectedAt) {
+      continue;
+    }
+
     await fetch(`${SUPABASE_URL}/rest/v1/strava_links?user_id=eq.${link.user_id}`, {
       method: "PATCH",
       headers: svc,
