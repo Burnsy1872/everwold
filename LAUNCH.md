@@ -41,7 +41,7 @@ Decisions recorded 11 December 2026:
 - [x] Add the in-app **Forgot password?** flow and `/reset` page.
 - [x] Test password reset end to end.
 - [x] Test signup confirmation end to end.
-- [ ] Upgrade the Strava API app from single-player to 10 athletes.
+- [x] Upgrade the Strava API app from single-player to 10 athletes.
 - [ ] Invite 5–10 alpha athletes and watch sync, pacing and support.
 - [ ] Remove the test accounts before inviting the alpha.
 
@@ -71,7 +71,7 @@ Decisions recorded 11 December 2026:
 - [x] `everwold.app` resolves with HTTPS; custom domain attached.
 - [x] `www.everwold.app` set up and redirected to the apex.
 - [x] `_headers` cache/security rules verified in production.
-- [ ] Cloudflare Builds disabled; GitHub Actions is the only deploy path.
+- [x] Cloudflare Builds disabled; GitHub Actions is the only deploy path.
 - [x] OG image and social preview added.
 - [x] PWA install and offline shell verified on Android (Chrome).
 - [x] PWA install and offline shell verified on iPhone (Safari).
