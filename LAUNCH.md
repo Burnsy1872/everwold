@@ -63,7 +63,7 @@ Decisions recorded 11 December 2026:
 - [x] RLS reviewed; progress tables are read-only to the browser.
 - [x] `strava_tokens` has no browser policies and no grants.
 - [x] Account deletion cascades profiles, journeys, activities and progress.
-- [ ] Enable database backups and run a restore test.
+- [x] Enable database backups and run a restore test.
 - [ ] Rotate the Cloudflare API token and Supabase service-role key on a schedule.
 
 ## Production
@@ -85,6 +85,7 @@ Decisions recorded 11 December 2026:
 - [x] Account deletion tested.
 - [x] Revoked Strava from Strava’s side; tokens cleared and the app showed disconnected.
 - [x] Reconnected Strava; journey and sync survived.
+- [x] Pro backups enabled; restore-to-new-project matched production row counts.
 - [x] Lighthouse accessibility, best practices and SEO on the main screens.
 - [ ] Remove the remaining test account and test activity from production.
 
