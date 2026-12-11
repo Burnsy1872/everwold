@@ -595,6 +595,98 @@ p {
   margin: 0 auto;
 }
 
+/* ---------- completion ---------- */
+
+.completion-screen {
+  max-width: 900px;
+  margin: 2rem auto 3rem;
+  padding: clamp(2rem, 6vw, 4rem);
+  text-align: center;
+  color: var(--cream);
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgb(199 154 75 / 18%), transparent 60%),
+    linear-gradient(180deg, #162015, #0b100a);
+  border: 1px solid rgb(227 189 118 / 30%);
+  border-radius: var(--radius);
+  box-shadow:
+    0 30px 90px rgb(0 0 0 / 45%),
+    inset 0 0 100px rgb(199 154 75 / 6%);
+}
+
+.completion-medal img {
+  width: min(220px, 50vw);
+  margin: 0 auto 1.2rem;
+  filter: drop-shadow(0 18px 40px rgb(0 0 0 / 45%));
+}
+
+.completion-screen .eyebrow {
+  color: var(--gold-2);
+}
+
+.completion-screen h1 {
+  font-family: var(--decorative);
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+}
+
+.completion-tagline {
+  color: var(--gold-2);
+  font-size: 1.15rem;
+  font-style: italic;
+}
+
+.completion-stats {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1rem, 5vw, 3rem);
+  margin: 2rem 0;
+}
+
+.completion-stats strong {
+  display: block;
+  color: var(--gold-2);
+  font-family: var(--display);
+  font-size: 2.2rem;
+}
+
+.completion-stats span {
+  color: #cbbd9f;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.completion-achievement {
+  margin-top: 1.5rem;
+  color: var(--gold-2);
+  font-family: var(--display);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.completion-screen h2 {
+  margin-top: 0.3rem;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+}
+
+.completion-description {
+  max-width: 36rem;
+  margin: 0.8rem auto;
+  color: #dfd3ba;
+}
+
+.completion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 1.8rem 0 1rem;
+}
+
+.completion-screen .fine {
+  color: #9d927f;
+}
+
 /* ---------- reader ---------- */
 
 .reader-wrap {
@@ -1079,6 +1171,14 @@ p {
 
   .hero-lede {
     font-size: 1rem;
+  }
+
+  .completion-screen {
+    padding: 1.5rem 1rem;
+  }
+
+  .completion-stats {
+    gap: 1rem;
   }
 
   .chapter-list button {

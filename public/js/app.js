@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=10";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=12";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=10";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=10";
-import { supabase } from "./auth.js?v=10";
+} from "./strava.js?v=12";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=12";
+import { supabase } from "./auth.js?v=12";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -225,6 +225,37 @@ function renderScene(scene) {
   </div>`;
 }
 
+function renderCompletion() {
+  const completion = content.completion;
+  const completed = completedSet();
+  const epilogueRead = completed.has("EW_B01_EPILOGUE");
+
+  return `<section class="completion-screen">
+    <div class="completion-medal">
+      <img src="${escapeHtml(completion.medalArt)}?v=2" alt="" />
+    </div>
+    <p class="eyebrow">${escapeHtml(completion.eyebrow)}</p>
+    <h1>${escapeHtml(completion.title)}</h1>
+    <p class="completion-tagline">${escapeHtml(completion.tagline)}</p>
+    <div class="completion-stats">
+      <div><strong>${completion.distanceKm}</strong><span>Kilometres</span></div>
+      <div><strong>${completion.chapters}</strong><span>Chapters</span></div>
+      <div><strong>${completion.acts}</strong><span>Acts</span></div>
+    </div>
+    <p class="completion-achievement">Legendary achievement</p>
+    <h2>${escapeHtml(completion.achievementName)}</h2>
+    <p class="completion-description">${escapeHtml(completion.description)}</p>
+    <div class="completion-actions">
+      <button class="button primary" type="button" data-scene="EW_B01_EPILOGUE">${
+        epilogueRead ? "Read the epilogue again" : "Read the epilogue"
+      }</button>
+      <button class="button subtle" type="button" data-journal>Download Pip’s journal</button>
+      <button class="button ghost" type="button" data-home>Back to the journey</button>
+    </div>
+    <p class="fine">${escapeHtml(completion.thanks)}</p>
+  </section>`;
+}
+
 function renderHome() {
   const prologue = sceneById.get("EW_B01_PROLOGUE");
   const km = kmNow();
@@ -379,6 +410,11 @@ function renderHome() {
                 ${linked || !STRAVA_READY ? "Account" : "Connect Strava"}
               </button>`
         }
+        ${
+          completed.has("EW_B01_CH21")
+            ? `<button class="button subtle" type="button" data-journal>Download journal</button>`
+            : ""
+        }
       </div>
     </div>
 
@@ -414,6 +450,14 @@ function renderHome() {
 function render() {
   if (!content) {
     app.innerHTML = `<p class="loading">Loading the story…</p>`;
+    return;
+  }
+
+  if (view === "completion") {
+    document.title = "Book I — Adventure Complete — Everwold";
+    readingProgress.hidden = true;
+    app.innerHTML = renderCompletion();
+    window.scrollTo({ top: 0, behavior: "instant" });
     return;
   }
 
@@ -467,6 +511,19 @@ async function handleComplete(sceneId) {
     showGrantToasts(result.granted);
     await refreshJourney();
 
+    if (sceneId === "EW_B01_CH21") {
+      view = "completion";
+      sceneId = null;
+      render();
+      return;
+    }
+
+    if (sceneId === "EW_B01_EPILOGUE") {
+      goHome();
+      toast("Book I complete.");
+      return;
+    }
+
     const next = nextScene();
     if (next) {
       openReader(next.id);
@@ -512,6 +569,171 @@ async function handleChoice(choiceId, optionId) {
   } catch (error) {
     toast(error.message ?? "Could not save that reflection.");
   }
+}
+
+function buildJournalHtml() {
+  const completion = content.completion;
+  const saved = journey?.progress?.choices ?? {};
+  const granted = journey?.progress?.collectables ?? {};
+  const earned = new Set(journey?.progress?.achievements ?? []);
+  const base = location.origin;
+
+  const entries = content.journal
+    .map(
+      (entry) => `<article class="entry">
+        <p class="meta">${
+          entry.distanceKm != null ? `${entry.distanceKm} km · ` : ""
+        }${escapeHtml(entry.sceneTitle)}</p>
+        <h2>${escapeHtml(entry.title)}</h2>
+        ${renderBlocks(entry.body)}
+      </article>`,
+    )
+    .join("");
+
+  const reflections = content.choices
+    .filter((choice) => saved[choice.id])
+    .map((choice) => {
+      const option = choice.options.find((item) => item.id === saved[choice.id]);
+      if (!option) return "";
+      return `<li>
+        <p class="prompt">${escapeHtml(choice.prompt)}</p>
+        <p class="chosen">${escapeHtml(option.label)}</p>
+        <p class="note">${escapeHtml(option.journalNote)}</p>
+      </li>`;
+    })
+    .join("");
+
+  const keepsakes = content.collectables
+    .filter((item) => granted[item.id])
+    .map(
+      (item) => `<figure>
+        <img src="${escapeHtml(`${base}/${item.art}`)}" alt="" />
+        <figcaption>${escapeHtml(item.name)}</figcaption>
+      </figure>`,
+    )
+    .join("");
+
+  const achievements = content.achievements
+    .filter((item) => earned.has(item.id))
+    .map(
+      (item) => `<figure>
+        <img src="${escapeHtml(`${base}/${item.art}`)}" alt="" />
+        <figcaption>${escapeHtml(item.name)}</figcaption>
+      </figure>`,
+    )
+    .join("");
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Everwold — Pip’s Travellers’ Journal</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2.5rem 1rem;
+    background: #efe0c4;
+    color: #1e1710;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.7;
+  }
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    background: #fff8e8;
+    border: 1px solid #c7a25a;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 18%);
+  }
+  .cover { text-align: center; border-bottom: 2px solid #c7a25a; padding-bottom: 2rem; }
+  .medal { width: 180px; max-width: 55vw; margin: 0 auto 1rem; display: block; }
+  .eyebrow { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: #6f6553; }
+  h1 { font-size: clamp(2rem, 7vw, 3.2rem); margin: .3rem 0; letter-spacing: .02em; }
+  .tagline { color: #6f6553; font-style: italic; }
+  .stats { display: flex; justify-content: center; gap: 2rem; margin: 1.5rem 0 0; }
+  .stats strong { display: block; font-size: 2rem; line-height: 1; }
+  .stats span { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #6f6553; }
+  .achievement { margin-top: 1.5rem; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: #6f6553; }
+  .achievement-name { font-size: 1.4rem; margin-top: .3rem; }
+  h2 { margin: 2rem 0 .6rem; font-size: 1.35rem; }
+  .meta { margin: 0; color: #6f6553; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+  .entry { border-top: 1px solid #d8c49e; padding-top: 1.2rem; margin-top: 1.6rem; }
+  .entry:first-of-type { border-top: 0; }
+  .entry p { margin: 0 0 .7rem; }
+  .entry em { color: #2a241a; }
+  .reflections, .collection { border-top: 2px solid #c7a25a; margin-top: 2.5rem; padding-top: 1.2rem; }
+  .reflections ul { padding-left: 1.2rem; }
+  .reflections li { margin-bottom: 1rem; }
+  .prompt { font-weight: bold; margin: 0; }
+  .chosen { margin: .2rem 0; }
+  .note { margin: 0; color: #6f6553; font-style: italic; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: .8rem; }
+  figure { margin: 0; text-align: center; }
+  figure img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid #d8c49e; }
+  figcaption { font-size: .8rem; margin-top: .3rem; }
+  .end { margin-top: 3rem; text-align: center; font-style: italic; color: #6f6553; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { border: 0; box-shadow: none; max-width: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="cover">
+      <img class="medal" src="${escapeHtml(`${base}/${completion.medalArt}?v=2`)}" alt="" />
+      <p class="eyebrow">${escapeHtml(completion.eyebrow)}</p>
+      <h1>${escapeHtml(completion.title)}</h1>
+      <p class="tagline">${escapeHtml(completion.tagline)}</p>
+      <div class="stats">
+        <div><strong>${completion.distanceKm}</strong><span>Kilometres</span></div>
+        <div><strong>${completion.chapters}</strong><span>Chapters</span></div>
+        <div><strong>${completion.acts}</strong><span>Acts</span></div>
+      </div>
+      <p class="achievement">Legendary achievement</p>
+      <p class="achievement-name">${escapeHtml(completion.achievementName)}</p>
+    </header>
+
+    ${entries}
+
+    ${
+      reflections
+        ? `<section class="reflections"><h2>Your reflections</h2><ul>${reflections}</ul></section>`
+        : ""
+    }
+
+    ${
+      keepsakes
+        ? `<section class="collection"><h2>Keepsakes</h2><div class="grid">${keepsakes}</div></section>`
+        : ""
+    }
+
+    ${
+      achievements
+        ? `<section class="collection"><h2>Achievements</h2><div class="grid">${achievements}</div></section>`
+        : ""
+    }
+
+    <p class="end">End of Book I · Every ending holds the promise of another beginning.</p>
+  </main>
+</body>
+</html>`;
+}
+
+function downloadJournal() {
+  const blob = new Blob([buildJournalHtml()], {
+    type: "text/html;charset=utf-8",
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "everwold-journal.html";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function updateReadingProgress() {
@@ -609,6 +831,11 @@ app.addEventListener("click", (event) => {
     return;
   }
 
+  if (target.closest("[data-journal]")) {
+    downloadJournal();
+    return;
+  }
+
   if (target.closest("[data-home]")) {
     goHome();
   }
@@ -673,6 +900,10 @@ async function main() {
   if (preview && local && sceneById.has(preview)) {
     view = "reader";
     sceneId = preview;
+  }
+
+  if (local && params.get("completion") === "1") {
+    view = "completion";
   }
 
   render();

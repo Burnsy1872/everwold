@@ -225,6 +225,27 @@ def word_count(body: str) -> int:
     return len(re.findall(r"\b[\w’'-]+\b", body))
 
 
+def extract_embedded_journal(body: str) -> str | None:
+    """Pull an unheaded '*Dear Journal,*' block out of a chapter body."""
+    lines = body.splitlines()
+    start = None
+    for index, line in enumerate(lines):
+        if line.strip() == "*Dear Journal,*":
+            start = index
+            break
+    if start is None:
+        return None
+
+    block: list[str] = []
+    for line in lines[start:]:
+        stripped = line.strip()
+        if stripped and not stripped.startswith("*"):
+            break
+        block.append(line)
+
+    return trim_block("\n".join(block)) or None
+
+
 def classify_section(title: str) -> str:
     lowered = title.lower()
     if "meanwhile" in lowered:
@@ -674,6 +695,7 @@ def build_model(source_root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
     journal: list[dict[str, Any]] = []
     meanwhile: list[dict[str, Any]] = []
     for scene in scenes:
+        has_journal = False
         for section in scene["sections"]:
             entry = {
                 "sceneId": scene["id"],
@@ -684,9 +706,27 @@ def build_model(source_root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
                 "body": section["body"],
             }
             if section["kind"] == "journal":
+                has_journal = True
                 journal.append(entry)
             elif section["kind"] == "meanwhile":
                 meanwhile.append(entry)
+
+        # Early journals (CH02, CH03, CH05) are embedded in prose rather than
+        # headed sections. Extract the existing italic block for the export.
+        if not has_journal and scene["type"] == "chapter":
+            embedded = extract_embedded_journal(scene["body"])
+            if embedded:
+                journal.append(
+                    {
+                        "sceneId": scene["id"],
+                        "sceneTitle": scene["title"],
+                        "distanceKm": scene["distanceKm"],
+                        "act": scene["act"],
+                        "title": "Pip's Travellers' Journal",
+                        "body": embedded,
+                        "embedded": True,
+                    }
+                )
 
     # Completion medal art.
     medal_entry = manifest_by_id.get("EW_B01_COMPLETION_MEDAL")
@@ -753,7 +793,6 @@ def build_model(source_root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "transforms": transforms,
             "pending": [
                 "Illustrated-map waypoint pins (x/y) are not authored yet.",
-                "Early journal entries embedded in prose (e.g. CH03) are not in the journal extract.",
                 "Art provenance and licensing are not verified.",
             ],
         },
@@ -1084,9 +1123,6 @@ def validate_model(
             errors.append(f"{scene_id} evening continuity label was not applied")
 
     # Warnings.
-    warnings.append(
-        "Early journal entries embedded in prose (e.g. CH03) are not in the journal extract."
-    )
     warnings.append("Art provenance and licensing are not verified.")
     if any(point.get("x") is None for point in model["route"]["points"]):
         warnings.append("Illustrated-map waypoint pins are still pending.")

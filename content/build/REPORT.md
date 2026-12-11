@@ -16,7 +16,7 @@ Schema: `1.0.0` · content `1.6` · canon `1.0`
 | choices | 20 |
 | collectables | 10 |
 | achievements | 16 |
-| journalEntries | 16 |
+| journalEntries | 19 |
 | meanwhileEntries | 12 |
 | routePoints | 11 |
 
@@ -26,9 +26,8 @@ Schema: `1.0.0` · content `1.6` · canon `1.0`
 
 - None.
 
-**Warnings:** 3
+**Warnings:** 2
 
-- Early journal entries embedded in prose (e.g. CH03) are not in the journal extract.
 - Art provenance and licensing are not verified.
 - Illustrated-map waypoint pins are still pending.
 
@@ -127,5 +126,4 @@ retained as `endMatter` on the epilogue scene, not as story body.
 ## Pending
 
 - Illustrated-map waypoint pins (x/y) are not authored yet.
-- Early journal entries embedded in prose (e.g. CH03) are not in the journal extract.
 - Art provenance and licensing are not verified.

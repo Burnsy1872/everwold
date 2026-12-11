@@ -179,8 +179,4 @@ from this data; the source’s embedded act-complete blocks are not player text.
 ## Known gaps
 
 1. Illustrated-map `x/y` pins are pending.
-2. Early journal entries embedded in prose (for example CH03) are not in the
-   `journal` extract. Curate a journal source before the export ships.
-3. Art provenance and licensing are not verified.
-4. EN465 replacement wording is approved in principle, pending Scott’s final
-   text sign-off.
+2. Art provenance and licensing are not verified.

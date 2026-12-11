@@ -7,6 +7,8 @@ import argparse
 import shutil
 from pathlib import Path
 
+from PIL import Image
+
 ART_DIRS = [
     "chapters",
     "collectables",
@@ -55,6 +57,26 @@ def copy_selected(source: Path, destination: Path, names: set[str]) -> tuple[int
     return count, total
 
 
+def make_transparent_medal(path: Path) -> None:
+    """Remove the opaque black matte from the completion medal."""
+    image = Image.open(path).convert("RGBA")
+    mask = image.convert("RGB").convert("L").point(lambda v: 255 if v > 10 else 0)
+    bbox = mask.getbbox()
+    if bbox:
+        pad = 6
+        bbox = (
+            max(0, bbox[0] - pad),
+            max(0, bbox[1] - pad),
+            min(image.width, bbox[2] + pad),
+            min(image.height, bbox[3] + pad),
+        )
+        image = image.crop(bbox)
+
+    alpha = image.convert("L").point(lambda v: 0 if v <= 10 else 255)
+    image.putalpha(alpha)
+    image.save(path, "WEBP", quality=90, method=6)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", default="content/source")
@@ -86,6 +108,11 @@ def main() -> int:
         else:
             count, total = copy_tree(artwork / name, public / "assets" / name)
         print(f"{name}: {count} files, {total / 1024 / 1024:.1f} MB")
+
+    medal = public / "assets" / "completion_medal" / "completion_medal.webp"
+    if medal.is_file():
+        make_transparent_medal(medal)
+        print("completion medal: transparent background applied")
 
     print("done")
     return 0

@@ -8,13 +8,15 @@ woodland fantasy. One story per account. No leaderboards.
 
 ## Status
 
-**Phase 4 complete — the progress loop is live.** The reader now enforces order,
-records completed scenes, saves optional choices, grants collectables and
-achievements, and shows the next scene or the next distance unlock.
+**Phase 5 — the full path, completion and journal export are live.** The entire
+500 km, 102-scene path has been validated end to end: all 20 choices, 10
+collectables, 16 achievements, the completion medal and the epilogue. Pip’s
+journal downloads as an illustrated HTML file.
 
 The site is live at <https://everwold.app>. Wayfarer is untouched.
 
-Next: **Phase 5** — full content pass and collection/polish, then hardening.
+Next: **Phase 6 — hardening and launch polish** (illustrated-map pins, art
+provenance, edge cases and the public-launch checklist).
 
 - [Phase 0 decisions](DECISIONS.md)
 - [Setup guide](SETUP.md)
@@ -63,6 +65,12 @@ To preview the signed-in journey dashboard at a given distance (local only):
 
 ```text
 http://localhost:8123/?demo=42
+```
+
+To preview the completion screen for the signed-in account (local only):
+
+```text
+http://localhost:8123/?completion=1
 ```
 
 ## Next

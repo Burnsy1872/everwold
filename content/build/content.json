@@ -24,7 +24,7 @@
     "choices": 20,
     "collectables": 10,
     "achievements": 16,
-    "journalEntries": 16,
+    "journalEntries": 19,
     "meanwhileEntries": 12,
     "routePoints": 11
   },
@@ -3233,6 +3233,33 @@
   ],
   "journal": [
     {
+      "sceneId": "EW_B01_CH02",
+      "sceneTitle": "Chapter II — Three Strangers",
+      "distanceKm": 25,
+      "act": 1,
+      "title": "Pip's Travellers' Journal",
+      "body": "*Dear Journal,*\n\n*This isn't quite the adventure I had planned. Rowan is very strong, although not particularly good at crossing streams. Bramble knows almost everything, except where we are.*\n\n*I miss Mother terribly.*\n\n*But I'm glad I'm not alone.*",
+      "embedded": true
+    },
+    {
+      "sceneId": "EW_B01_CH03",
+      "sceneTitle": "Chapter III — The Kindness of Mosswick",
+      "distanceKm": 50,
+      "act": 1,
+      "title": "Pip's Travellers' Journal",
+      "body": "*Dear Journal,*\n\n*Today I learned that home isn't the only place where you can feel safe.*\n\n*Sometimes strangers give you warm blankets, lovely bread and little wooden acorns.*\n\n*When I get home, I'm going to be kinder to travellers who visit Fernhollow.*\n\n*You never know how far they've come.*",
+      "embedded": true
+    },
+    {
+      "sceneId": "EW_B01_CH05",
+      "sceneTitle": "Chapter V — Into the Elderwood",
+      "distanceKm": 100,
+      "act": 1,
+      "title": "Pip's Travellers' Journal",
+      "body": "*Dear Journal,*\n\n*We've travelled further than I ever thought possible.*\n\n*I've seen trees that touch the clouds, ruins older than Bramble and a stone that glows in the darkness.*\n\n*I still miss home every day.*\n\n*But I think I'm beginning to understand why Bramble and Hazel loved exploring.*\n\n*The world is full of things waiting to be remembered.*",
+      "embedded": true
+    },
+    {
       "sceneId": "EW_B01_CH06",
       "sceneTitle": "Chapter VI — Echoes of the Forgotten",
       "distanceKm": 125,
@@ -3636,7 +3663,6 @@
     ],
     "pending": [
       "Illustrated-map waypoint pins (x/y) are not authored yet.",
-      "Early journal entries embedded in prose (e.g. CH03) are not in the journal extract.",
       "Art provenance and licensing are not verified."
     ]
   }
