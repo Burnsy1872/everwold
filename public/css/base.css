@@ -319,6 +319,15 @@ p {
   border-color: rgb(120 90 45 / 30%);
 }
 
+.scene .button.ghost {
+  color: var(--moss);
+  border-color: rgb(120 90 45 / 32%);
+}
+
+.scene .button.ghost:hover:not(:disabled) {
+  background: rgb(67 86 58 / 8%);
+}
+
 /* ---------- landing hero ---------- */
 
 .landing {
