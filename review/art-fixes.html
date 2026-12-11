@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Everwold — art fixes</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 2rem 1rem 4rem;
+        background: #0d130c;
+        color: #f6ecd8;
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 1100px; margin: 0 auto; }
+      h1, h2, h3 { font-family: Georgia, serif; line-height: 1.15; }
+      h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 0.5rem; }
+      h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 0.35rem; }
+      h3 { font-size: 1rem; margin: 1.2rem 0 0.4rem; color: #e3bd76; }
+      p { margin: 0.5rem 0; color: #dfd3ba; }
+      a { color: #e3bd76; }
+      .eyebrow { color: #e3bd76; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; }
+      .section {
+        margin: 2.5rem 0;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgb(227 189 118 / 25%);
+      }
+      .meta { color: #a99b83; font-size: 0.88rem; }
+      .image {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 1rem 0;
+        border: 1px solid rgb(227 189 118 / 25%);
+        border-radius: 6px;
+        background: #f6ecd8;
+      }
+      .refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.8rem; margin-top: 0.8rem; }
+      .refs figure { margin: 0; background: #121a11; border: 1px solid rgb(227 189 118 / 20%); border-radius: 6px; overflow: hidden; }
+      .refs img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #f6ecd8; }
+      .refs figcaption { padding: 0.4rem 0.5rem; font-size: 0.78rem; color: #cfc2a8; text-align: center; }
+      .note { padding: 0.9rem 1rem; border-left: 3px solid #c79a4b; background: rgb(255 248 232 / 5%); }
+      .pill { display: inline-block; padding: 0.15rem 0.5rem; border: 1px solid rgb(227 189 118 / 35%); border-radius: 999px; color: #e3bd76; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p class="eyebrow">Art fixes to revisit</p>
+      <h1>Two chapter images need regenerating</h1>
+      <p class="note">
+        The image generator is currently returning <strong>Invalid credential</strong>, so
+        these are the reference images and exact changes needed. Both should keep the
+        existing painterly storybook style, characters and 16:9 composition.
+      </p>
+
+      <section class="section">
+        <span class="pill">Fix 1</span>
+        <h2>Chapter VI — Echoes of the Forgotten</h2>
+        <p class="meta">File: public/assets/chapters/ch06.webp</p>
+        <img class="image" src="http://localhost:8123/assets/chapters/ch06.webp" alt="Current Chapter VI art" />
+        <h3>What is wrong</h3>
+        <p>
+          The story says Pip finds a <strong>small bronze pendant shaped like a leaf</strong>
+          inside a small stone building. The current image shows her holding a
+          <strong>round medallion with the seven-leaf token design</strong> — the object
+          that belongs to Chapter XI — and the find appears to happen outdoors at the ruins.
+        </p>
+        <h3>What it should show</h3>
+        <p>
+          The same three characters in the ruined stone building: Pip, Rowan and Bramble.
+          Pip holds up a <strong>leaf-shaped bronze pendant on a fine chain</strong>, clearly
+          a single leaf silhouette, not a round disc. Broken stone shelves, an overturned
+          stone bench, fallen autumn leaves and warm shafts of light. No text.
+        </p>
+        <h3>Reference for the pendant</h3>
+        <div class="refs">
+          <figure>
+            <img src="http://localhost:8123/assets/collectables/bronze_leaf.webp" alt="Bronze leaf pendant reference" />
+            <figcaption>Bronze leaf pendant — the correct object shape</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <span class="pill">Fix 2</span>
+        <h2>Chapter XX — The Last Miles</h2>
+        <p class="meta">File: public/assets/chapters/ch20.webp</p>
+        <img class="image" src="http://localhost:8123/assets/chapters/ch20.webp" alt="Current Chapter XX art" />
+        <h3>What is wrong</h3>
+        <p>
+          The current image shows Pip holding a feather, a plain leaf, a stone and an acorn.
+          The four permanent treasures are the <strong>wooden acorn, bronze leaf, little
+          boat and traveller’s token</strong>. The loose feather and plain stone are not part
+          of that set.
+        </p>
+        <h3>What it should show</h3>
+        <p>
+          Keep the night campfire, Bramble reading Hazel’s journal, Rowan, the teapot and the
+          distant Fernhollow lights. Pip should proudly hold or cradle the four permanent
+          treasures together: the carved wooden acorn, the leaf-shaped bronze pendant, the
+          little wooden boat, and the round bronze traveller’s token with the seven-leaf
+          symbol.
+        </p>
+        <h3>References for the keepsakes</h3>
+        <div class="refs">
+          <figure>
+            <img src="http://localhost:8123/assets/collectables/wooden_acorn.webp" alt="Wooden acorn" />
+            <figcaption>Wooden acorn</figcaption>
+          </figure>
+          <figure>
+            <img src="http://localhost:8123/assets/collectables/bronze_leaf.webp" alt="Bronze leaf pendant" />
+            <figcaption>Bronze leaf</figcaption>
+          </figure>
+          <figure>
+            <img src="http://localhost:8123/assets/collectables/boat.webp" alt="Little wooden boat" />
+            <figcaption>Little boat</figcaption>
+          </figure>
+          <figure>
+            <img src="http://localhost:8123/assets/collectables/token.webp" alt="Traveller's token" />
+            <figcaption>Traveller’s token</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section">
+        <span class="pill">Optional check</span>
+        <h2>Rowan’s wraps</h2>
+        <p>
+          Chapter VI says the last bandage is removed. Rowan’s forearm wraps still appear in
+          <a href="http://localhost:8123/assets/chapters/ch08.webp">Chapter VIII</a> and
+          <a href="http://localhost:8123/assets/chapters/ch12.webp">Chapter XII</a>. If those are
+          bandages, they should be removed; if they are bracers, no change is needed.
+        </p>
+      </section>
+    </div>
+  </body>
+</html>
