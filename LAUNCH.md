@@ -11,6 +11,9 @@ Decisions recorded 11 December 2026:
 - Account email will use `everwold.app` + Resend.
 - Privacy and terms pages are drafted in `public/privacy.html` and
   `public/terms.html`.
+- Stay **private/invite-only** until the Everwold name is cleared. Preliminary
+  review found an existing MMORPG using the name (`LEGAL_REVIEW.md`); no public
+  app-store or social marketing until a solicitor advises.
 
 ## Content and legal
 
