@@ -21,8 +21,11 @@ Decisions recorded 11 December 2026:
 - [x] Add a privacy policy and terms of use.
 - [x] Name the data controller and a privacy contact on the pages.
 - [x] State what Strava data is stored, why, and how account deletion works.
-- [ ] Review privacy and terms with a legal professional before public launch.
-- [ ] Confirm “Everwold” trademark/domain availability (not legal advice).
+- [ ] Review privacy and terms with a legal professional before public launch
+      (`LEGAL_REVIEW.md`).
+- [ ] Clear the **Everwold** name before public launch. Preliminary review found
+      an active MMORPG using the same name; solicitor clearance or rebrand
+      decision needed (`LEGAL_REVIEW.md`).
 
 ## Alpha email and invitations
 

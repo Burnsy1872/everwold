@@ -21,6 +21,7 @@ Remaining: art provenance, public-launch legal/Strava gates and the final QA pas
 - [Setup guide](SETUP.md)
 - [Launch checklist](LAUNCH.md)
 - [Provenance](PROVENANCE.md)
+- [Preliminary legal review](LEGAL_REVIEW.md)
 - [Content review for Scott](content/REVIEW.md)
 - [Content model schema](content/SCHEMA.md)
 - [Build report](content/build/REPORT.md)
