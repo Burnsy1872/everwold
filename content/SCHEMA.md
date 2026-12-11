@@ -150,9 +150,7 @@ must not expose name, art or description before they are earned.
 `schematicY`.
 
 - `schematicX/Y` are percentages from the supplied schematic SVG.
-- `x/y` are the player-facing illustrated-map percentages. They are currently
-  `null`; author them against `assets/world_map/Everwold_Illustrated_Map_Polished.webp`
-  before the map UI ships.
+- `x/y` are the player-facing illustrated-map percentages, used by the map card.
 - The illustrated map is not to scale. Never derive route logic from pixels;
   use `km`.
 
@@ -178,5 +176,4 @@ from this data; the source’s embedded act-complete blocks are not player text.
 
 ## Known gaps
 
-1. Illustrated-map `x/y` pins are pending.
-2. Art provenance and licensing are not verified.
+1. Art provenance and licensing are not verified.

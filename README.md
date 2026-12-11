@@ -8,10 +8,11 @@ woodland fantasy. One story per account. No leaderboards.
 
 ## Status
 
-**Phase 5 — the full path, completion and journal export are live.** The entire
-500 km, 102-scene path has been validated end to end: all 20 choices, 10
+**Phase 5 — the full path, completion, journal and route map are live.** The
+entire 500 km, 102-scene path has been validated end to end: all 20 choices, 10
 collectables, 16 achievements, the completion medal and the epilogue. Pip’s
-journal downloads as an illustrated HTML file.
+journal downloads as an illustrated HTML file, and the dashboard now shows the
+illustrated route with all 11 waypoints.
 
 The site is live at <https://everwold.app>. Wayfarer is untouched.
 

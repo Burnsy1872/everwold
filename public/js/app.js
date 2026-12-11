@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=12";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=13";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=12";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=12";
-import { supabase } from "./auth.js?v=12";
+} from "./strava.js?v=13";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=13";
+import { supabase } from "./auth.js?v=13";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -342,6 +342,35 @@ function renderHome() {
     earned.has(item.id),
   );
 
+  const routePoints = content.route?.points ?? [];
+  const reachedCount = routePoints.filter((point) => point.km <= km).length;
+  const currentPoint =
+    routePoints[Math.max(0, Math.min(routePoints.length - 1, reachedCount - 1))] ??
+    routePoints[0];
+  const mapPins = routePoints
+    .map((point, index) => {
+      const state =
+        index < reachedCount - 1
+          ? "passed"
+          : index === reachedCount - 1
+            ? "current"
+            : "locked";
+      const label = `${point.name} — ${point.km} km`;
+      return `<span class="map-pin ${state}" style="left:${point.x}%;top:${point.y}%" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}"></span>`;
+    })
+    .join("");
+
+  const mapCard = `<section class="map-card">
+    <div class="list-head">
+      <h2>The road</h2>
+      <span>${km.toFixed(1)} km · ${escapeHtml(currentPoint?.name ?? "Driftwood Reach")}</span>
+    </div>
+    <div class="map-frame">
+      <img src="${escapeHtml(content.route.image)}" alt="Illustrated map of the Everwold route" loading="lazy" decoding="async" />
+      ${mapPins}
+    </div>
+  </section>`;
+
   const collection = `<section class="collection-card">
     <div class="list-head">
       <h2>Keepsakes & achievements</h2>
@@ -429,6 +458,8 @@ function renderHome() {
             : "Every scene has been read."
       }</p>
     </div>
+
+    ${mapCard}
 
     <section class="chapter-list">
       <div class="list-head">

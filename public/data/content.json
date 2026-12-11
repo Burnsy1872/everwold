@@ -3489,7 +3489,7 @@
   "route": {
     "image": "assets/world_map/Everwold_Illustrated_Map_Polished.webp",
     "schematicImage": "assets/world_map/Everwold_World_Map.png",
-    "coordinateSpace": "schematic-percent",
+    "coordinateSpace": "illustrated-percent",
     "schematicView": {
       "w": 1800,
       "h": 1100
@@ -3498,88 +3498,88 @@
       {
         "km": 0,
         "name": "Driftwood Reach",
-        "x": null,
-        "y": null,
+        "x": 16.2,
+        "y": 53.7,
         "schematicX": 13.06,
         "schematicY": 71.82
       },
       {
         "km": 50,
         "name": "Mosswick",
-        "x": null,
-        "y": null,
+        "x": 21.5,
+        "y": 37.7,
         "schematicX": 18.89,
         "schematicY": 57.27
       },
       {
         "km": 100,
         "name": "Elderwood",
-        "x": null,
-        "y": null,
+        "x": 25.0,
+        "y": 25.5,
         "schematicX": 23.89,
         "schematicY": 38.18
       },
       {
         "km": 150,
         "name": "Whispering Stones",
-        "x": null,
-        "y": null,
+        "x": 37.0,
+        "y": 32.0,
         "schematicX": 33.89,
         "schematicY": 30.0
       },
       {
         "km": 200,
         "name": "Reedhaven",
-        "x": null,
-        "y": null,
+        "x": 41.0,
+        "y": 58.7,
         "schematicX": 41.67,
         "schematicY": 59.09
       },
       {
         "km": 250,
         "name": "Sunken City",
-        "x": null,
-        "y": null,
+        "x": 50.5,
+        "y": 67.7,
         "schematicX": 50.0,
         "schematicY": 69.09
       },
       {
         "km": 300,
         "name": "Stonewatch",
-        "x": null,
-        "y": null,
+        "x": 57.5,
+        "y": 48.4,
         "schematicX": 56.67,
         "schematicY": 55.45
       },
       {
         "km": 350,
         "name": "Frostgate Pass",
-        "x": null,
-        "y": null,
+        "x": 67.5,
+        "y": 31.1,
         "schematicX": 62.78,
         "schematicY": 31.36
       },
       {
         "km": 400,
         "name": "Greenvale",
-        "x": null,
-        "y": null,
+        "x": 75.0,
+        "y": 38.5,
         "schematicX": 72.22,
         "schematicY": 27.27
       },
       {
         "km": 450,
         "name": "Lantern Hill",
-        "x": null,
-        "y": null,
+        "x": 87.5,
+        "y": 24.2,
         "schematicX": 80.56,
         "schematicY": 31.82
       },
       {
         "km": 500,
         "name": "Fernhollow",
-        "x": null,
-        "y": null,
+        "x": 91.5,
+        "y": 53.3,
         "schematicX": 91.11,
         "schematicY": 48.18
       }
@@ -3662,7 +3662,6 @@
       }
     ],
     "pending": [
-      "Illustrated-map waypoint pins (x/y) are not authored yet.",
       "Art provenance and licensing are not verified."
     ]
   }

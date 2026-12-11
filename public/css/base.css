@@ -377,6 +377,7 @@ p {
 .current-card,
 .chapter-list,
 .collection-card,
+.map-card,
 .scene,
 .error-card {
   background-color: var(--paper);
@@ -945,6 +946,63 @@ p {
   padding: clamp(1rem, 3vw, 1.8rem);
 }
 
+.map-card {
+  padding: clamp(1rem, 3vw, 1.8rem);
+}
+
+.map-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(120 90 45 / 25%);
+  border-radius: 4px;
+  background: #d8c49e;
+}
+
+.map-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-pin {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid var(--cream);
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 25%), 0 4px 8px rgb(0 0 0 / 25%);
+}
+
+.map-pin.locked {
+  border-color: rgb(255 248 232 / 65%);
+  background: rgb(30 23 16 / 30%);
+}
+
+.map-pin.passed {
+  background: var(--gold);
+  border-color: #fff3cc;
+}
+
+.map-pin.current {
+  background: var(--ember);
+  border-color: #fff8e8;
+  animation: mapPulse 2s ease-out infinite;
+}
+
+@keyframes mapPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(184 100 59 / 35%);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgb(184 100 59 / 0%);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(184 100 59 / 0%);
+  }
+}
+
 .keepsake-grid,
 .achievement-grid {
   display: grid;
@@ -1214,6 +1272,12 @@ p {
     grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   }
 
+  .map-pin {
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+  }
+
   .reader-nav {
     padding: 0 0.2rem;
   }
@@ -1225,5 +1289,9 @@ p {
   *::after {
     scroll-behavior: auto !important;
     transition: none !important;
+  }
+
+  .map-pin.current {
+    animation: none;
   }
 }

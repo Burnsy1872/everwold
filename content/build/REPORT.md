@@ -26,10 +26,9 @@ Schema: `1.0.0` · content `1.6` · canon `1.0`
 
 - None.
 
-**Warnings:** 2
+**Warnings:** 1
 
 - Art provenance and licensing are not verified.
-- Illustrated-map waypoint pins are still pending.
 
 ## Presentation transforms
 
@@ -125,5 +124,4 @@ retained as `endMatter` on the epilogue scene, not as story body.
 
 ## Pending
 
-- Illustrated-map waypoint pins (x/y) are not authored yet.
 - Art provenance and licensing are not verified.

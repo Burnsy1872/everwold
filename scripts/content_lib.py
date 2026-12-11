@@ -103,6 +103,21 @@ SCHEMATIC_CIRCLES = [
 ]
 SCHEMATIC_VIEW = {"w": 1800, "h": 1100}
 
+# Percentages on the player-facing illustrated map (2361 x 1440).
+ILLUSTRATED_COORDS = [
+    (16.2, 53.7),   # Driftwood Reach
+    (21.5, 37.7),   # Mosswick
+    (25.0, 25.5),   # Elderwood
+    (37.0, 32.0),   # Whispering Stones
+    (41.0, 58.7),   # Reedhaven
+    (50.5, 67.7),   # Sunken City
+    (57.5, 48.4),   # Stonewatch
+    (67.5, 31.1),   # Frostgate Pass
+    (75.0, 38.5),   # Greenvale
+    (87.5, 24.2),   # Lantern Hill
+    (91.5, 53.3),   # Fernhollow
+]
+
 # Presentation markers. The earliest marker in a chapter is the start of
 # non-story material.
 MARKERS = [
@@ -525,12 +540,13 @@ def build_model(source_root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
         if index >= len(SCHEMATIC_CIRCLES):
             raise ValueError(f"No schematic coordinate for route point {point['name']}")
         cx, cy = SCHEMATIC_CIRCLES[index]
+        ix, iy = ILLUSTRATED_COORDS[index]
         route_points.append(
             {
                 "km": point["distance_km"],
                 "name": point["name"],
-                "x": None,
-                "y": None,
+                "x": ix,
+                "y": iy,
                 "schematicX": round(cx / SCHEMATIC_VIEW["w"] * 100, 2),
                 "schematicY": round(cy / SCHEMATIC_VIEW["h"] * 100, 2),
             }
@@ -783,7 +799,7 @@ def build_model(source_root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
         "route": {
             "image": map_art,
             "schematicImage": "assets/world_map/Everwold_World_Map.png",
-            "coordinateSpace": "schematic-percent",
+            "coordinateSpace": "illustrated-percent",
             "schematicView": SCHEMATIC_VIEW,
             "points": route_points,
         },
@@ -792,7 +808,6 @@ def build_model(source_root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "transformVersion": "1",
             "transforms": transforms,
             "pending": [
-                "Illustrated-map waypoint pins (x/y) are not authored yet.",
                 "Art provenance and licensing are not verified.",
             ],
         },
@@ -1079,7 +1094,7 @@ def validate_model(
     for point in model["route"]["points"]:
         if not point["name"] or not isinstance(point["km"], int):
             errors.append("route point is incomplete")
-        for axis in ("schematicX", "schematicY"):
+        for axis in ("x", "y", "schematicX", "schematicY"):
             value = point.get(axis)
             if value is not None and not (0 <= value <= 100):
                 errors.append(f"route point {point['name']} {axis} out of range")
