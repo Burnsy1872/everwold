@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAuth, toast } from "./account.js?v=39";
+import { mountAccount, openAuth, toast } from "./account.js?v=41";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=39";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=39";
-import { supabase } from "./auth.js?v=39";
+} from "./strava.js?v=41";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=41";
+import { supabase } from "./auth.js?v=41";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -283,6 +283,20 @@ function renderCompletion() {
   </section>`;
 }
 
+function centerMapOnCurrent() {
+  const scroll = document.querySelector(".map-scroll");
+  if (!scroll || scroll.scrollWidth <= scroll.clientWidth + 2) return;
+  const frame = scroll.querySelector(".map-frame");
+  const current = scroll.querySelector(".map-pin.current");
+  if (!frame || !current) return;
+  const x = (parseFloat(current.style.left) / 100) * frame.clientWidth;
+  const target = x - scroll.clientWidth / 2;
+  scroll.scrollLeft = Math.max(
+    0,
+    Math.min(scroll.scrollWidth - scroll.clientWidth, target),
+  );
+}
+
 function renderHome() {
   const prologue = sceneById.get("EW_B01_PROLOGUE");
   const km = kmNow();
@@ -505,9 +519,12 @@ function renderHome() {
       <h2>The road</h2>
       <span>${km.toFixed(1)} km · ${escapeHtml(currentPoint?.name ?? "Driftwood Reach")}</span>
     </div>
-    <div class="map-frame" role="img" aria-label="Illustrated map of the Everwold route with 11 waypoints" style="background-image:url('${escapeHtml(content.route.image)}')">
-      ${mapPins}
+    <div class="map-scroll" tabindex="0" aria-label="Illustrated map of the Everwold route; scroll horizontally to explore">
+      <div class="map-frame" role="img" aria-label="Illustrated map of the Everwold route with 11 waypoints" style="background-image:url('${escapeHtml(content.route.image)}')">
+        ${mapPins}
+      </div>
     </div>
+    <p class="map-hint">Swipe or scroll to explore the map</p>
   </section>`;
 
   const unlockPercent = lockedNext
@@ -701,6 +718,7 @@ function render() {
   document.title = "Everwold — Book I: The Long Road Home";
   readingProgress.hidden = true;
   app.innerHTML = renderHome();
+  requestAnimationFrame(centerMapOnCurrent);
 }
 
 function openReader(id) {
@@ -1187,7 +1205,10 @@ app.addEventListener("click", (event) => {
 });
 
 window.addEventListener("scroll", updateReadingProgress, { passive: true });
-window.addEventListener("resize", updateReadingProgress);
+window.addEventListener("resize", () => {
+  updateReadingProgress();
+  centerMapOnCurrent();
+});
 
 async function main() {
   try {

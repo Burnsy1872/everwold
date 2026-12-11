@@ -481,6 +481,10 @@ p {
   gap: clamp(1.2rem, 3vw, 2rem);
 }
 
+.journey > * {
+  min-width: 0;
+}
+
 .journey-hero {
   position: relative;
   min-height: 260px;
@@ -1222,6 +1226,29 @@ p {
   padding: clamp(1rem, 3vw, 1.8rem);
 }
 
+.map-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.map-scroll:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.map-hint {
+  display: none;
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
 .map-frame {
   position: relative;
   overflow: hidden;
@@ -1701,6 +1728,19 @@ p {
   .keepsake-grid,
   .achievement-grid {
     grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+
+  .map-scroll {
+    margin: 0 -0.2rem;
+  }
+
+  .map-frame {
+    width: 620px;
+    max-width: none;
+  }
+
+  .map-hint {
+    display: block;
   }
 
   .reader-nav {

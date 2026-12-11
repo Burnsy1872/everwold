@@ -6,7 +6,7 @@
  * the password and signs the session out.
  */
 
-import { supabase } from "./auth.js?v=39";
+import { supabase } from "./auth.js?v=41";
 
 const intro = document.getElementById("reset-intro");
 const form = document.getElementById("reset-form");
