@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAuth, toast } from "./account.js?v=45";
+import { mountAccount, openAuth, toast } from "./account.js?v=46";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=45";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=45";
-import { supabase } from "./auth.js?v=45";
+} from "./strava.js?v=46";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=46";
+import { supabase } from "./auth.js?v=46";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -376,6 +376,25 @@ function centerMapOnCurrent() {
   );
 }
 
+function updateSectionNav() {
+  const nav = document.querySelector(".section-nav");
+  if (!nav) return;
+  const links = [...nav.querySelectorAll("a")];
+  let activeId = "journey-top";
+  for (const link of links) {
+    const target = document.querySelector(link.getAttribute("href"));
+    if (target && target.getBoundingClientRect().top <= 150) {
+      activeId = target.id;
+    }
+  }
+  for (const link of links) {
+    const active = link.getAttribute("href") === `#${activeId}`;
+    link.classList.toggle("is-active", active);
+    if (active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+
 function renderHome() {
   const prologue = sceneById.get("EW_B01_PROLOGUE");
   const km = kmNow();
@@ -593,7 +612,7 @@ function renderHome() {
     })
     .join("");
 
-  const mapCard = `<section class="map-card">
+  const mapCard = `<section class="map-card" id="the-road">
     <div class="list-head">
       <h2>The road</h2>
       <span>${km.toFixed(1)} km · ${escapeHtml(currentPoint?.name ?? "Driftwood Reach")}</span>
@@ -610,7 +629,7 @@ function renderHome() {
     ? Math.min(100, Math.max(0, (km / lockedNext.distanceKm) * 100))
     : 0;
 
-  const collection = `<section class="collection-card">
+  const collection = `<section class="collection-card" id="keepsakes">
     <div class="list-head">
       <h2>Keepsakes & achievements</h2>
       <span>${keepsakes.length} keepsakes · ${earnedAchievements.length} achievements</span>
@@ -662,7 +681,7 @@ function renderHome() {
     }
   </section>`;
 
-  return `<section class="journey">
+  return `<section class="journey" id="journey-top">
     <header class="journey-hero">
       ${
         heroArt
@@ -680,6 +699,14 @@ function renderHome() {
         }</p>
       </div>
     </header>
+
+    <nav class="section-nav" aria-label="Journey sections">
+      <a href="#journey-top">Journey</a>
+      <a href="#next-scene">Next</a>
+      <a href="#the-road">Road</a>
+      <a href="#chronicle">Chronicle</a>
+      <a href="#keepsakes">Keepsakes</a>
+    </nav>
 
     ${trailStats}
 
@@ -716,7 +743,7 @@ function renderHome() {
       </div>
     </div>
 
-    <div class="current-card">
+    <div class="current-card" id="next-scene">
       <div class="current-copy">
         <p class="eyebrow">${
           next ? "Next scene" : currentLocked ? "Next unlock" : "Journey complete"
@@ -741,7 +768,7 @@ function renderHome() {
 
     ${mapCard}
 
-    <section class="chapter-list">
+    <section class="chapter-list" id="chronicle">
       <div class="list-head">
         <h2>The chronicle</h2>
         <span>${chapters.filter((chapter) => completed.has(chapter.id)).length} of ${chapters.length} chapters read</span>
@@ -797,7 +824,10 @@ function render() {
   document.title = "Everwold — Book I: The Long Road Home";
   readingProgress.hidden = true;
   app.innerHTML = renderHome();
-  requestAnimationFrame(centerMapOnCurrent);
+  requestAnimationFrame(() => {
+    centerMapOnCurrent();
+    updateSectionNav();
+  });
 }
 
 function openReader(id) {
@@ -1293,10 +1323,14 @@ rewardDialog?.addEventListener("close", () => {
   if (rewardResolve) finishRewards();
 });
 
-window.addEventListener("scroll", updateReadingProgress, { passive: true });
+window.addEventListener("scroll", () => {
+  updateReadingProgress();
+  updateSectionNav();
+}, { passive: true });
 window.addEventListener("resize", () => {
   updateReadingProgress();
   centerMapOnCurrent();
+  updateSectionNav();
 });
 
 async function main() {

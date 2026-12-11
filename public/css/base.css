@@ -101,6 +101,62 @@ code {
   backdrop-filter: blur(14px);
 }
 
+.section-nav {
+  position: sticky;
+  top: 3.7rem;
+  z-index: 15;
+  display: flex;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.5rem 0.15rem;
+  overflow-x: auto;
+  background: rgb(13 19 12 / 94%);
+  border-bottom: 1px solid rgb(227 189 118 / 20%);
+  backdrop-filter: blur(12px);
+  scrollbar-width: none;
+}
+
+.section-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.section-nav a {
+  flex: none;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #cfc2a8;
+  font-family: var(--display);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.section-nav a:hover {
+  color: var(--gold-2);
+  border-color: rgb(227 189 118 / 30%);
+}
+
+.section-nav a.is-active {
+  color: var(--gold-2);
+  border-color: rgb(227 189 118 / 55%);
+  background: rgb(199 154 75 / 12%);
+}
+
+.section-nav a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+#journey-top,
+#next-scene,
+#the-road,
+#chronicle,
+#keepsakes {
+  scroll-margin-top: 7.2rem;
+}
+
 .reading-progress {
   position: fixed;
   top: 0;
@@ -1630,6 +1686,24 @@ p {
 
   .site-header {
     padding: 0.7rem 1rem;
+  }
+
+  .section-nav {
+    top: 3.15rem;
+    padding: 0.45rem 0.1rem;
+  }
+
+  .section-nav a {
+    padding: 0.28rem 0.55rem;
+    font-size: 0.58rem;
+  }
+
+  #journey-top,
+  #next-scene,
+  #the-road,
+  #chronicle,
+  #keepsakes {
+    scroll-margin-top: 6.4rem;
   }
 
   .header-connect {
