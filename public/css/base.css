@@ -1147,16 +1147,26 @@ p {
 }
 
 .read-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   padding: 0.55rem 0.9rem;
-  border: 1px solid rgb(67 86 58 / 30%);
+  border: 1px solid rgb(67 86 58 / 55%);
   border-radius: 999px;
-  background: rgb(67 86 58 / 6%);
-  color: var(--moss);
+  background: var(--moss);
+  color: var(--cream);
   font-family: var(--display);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  box-shadow: 0 4px 12px rgb(67 86 58 / 18%);
+}
+
+.read-badge::before {
+  content: "✓";
+  font-size: 0.95em;
+  line-height: 1;
 }
 
 .scene-choice {
