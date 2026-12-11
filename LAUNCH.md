@@ -1,7 +1,7 @@
 # Everwold — launch checklist
 
-Status: Phase 6 hardening. The app is live at <https://everwold.app>; this list
-is the gate between “working” and “open to everyone”.
+Status: private alpha ready. The app is live at <https://everwold.app>; this list
+tracks the alpha gate and the remaining public-launch gates.
 
 Decisions recorded 11 December 2026:
 
@@ -49,7 +49,7 @@ Decisions recorded 11 December 2026:
 - [x] Test signup confirmation end to end.
 - [x] Upgrade the Strava API app from single-player to 10 athletes.
 - [ ] Invite 5–10 alpha athletes and watch sync, pacing and support.
-- [ ] Remove the test accounts before inviting the alpha.
+- [x] Remove the test accounts before inviting the alpha.
 
 ## Strava
 
@@ -94,7 +94,7 @@ Decisions recorded 11 December 2026:
 - [x] Reconnected Strava; journey and sync survived.
 - [x] Pro backups enabled; restore-to-new-project matched production row counts.
 - [x] Lighthouse accessibility, best practices and SEO on the main screens.
-- [ ] Remove the remaining test account and test activity from production.
+- [x] Remove the remaining test account and test activity from production.
 
 ## Already verified
 
