@@ -7,7 +7,7 @@ import argparse
 import shutil
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 ART_DIRS = [
     "chapters",
@@ -77,6 +77,17 @@ def make_transparent_medal(path: Path) -> None:
     image.save(path, "WEBP", quality=90, method=6)
 
 
+def make_transparent_black_background(path: Path, threshold: int = 20) -> None:
+    """Key out a near-black matte while preserving existing transparency."""
+    image = Image.open(path).convert("RGBA")
+    red, green, blue = image.convert("RGB").split()
+    max_rgb = ImageChops.lighter(ImageChops.lighter(red, green), blue)
+    keyed = max_rgb.point(lambda value: 0 if value <= threshold else 255)
+    alpha = ImageChops.multiply(keyed, image.getchannel("A"))
+    image.putalpha(alpha)
+    image.save(path, "WEBP", quality=90, method=6)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", default="content/source")
@@ -113,6 +124,12 @@ def main() -> int:
     if medal.is_file():
         make_transparent_medal(medal)
         print("completion medal: transparent background applied")
+
+    achievements = public / "assets" / "achievements"
+    if achievements.is_dir():
+        for achievement in achievements.glob("*.webp"):
+            make_transparent_black_background(achievement)
+        print("achievements: black backgrounds keyed out")
 
     print("done")
     return 0

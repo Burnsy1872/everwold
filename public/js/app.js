@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAuth, toast } from "./account.js?v=34";
+import { mountAccount, openAuth, toast } from "./account.js?v=37";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=34";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=34";
-import { supabase } from "./auth.js?v=34";
+} from "./strava.js?v=37";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=37";
+import { supabase } from "./auth.js?v=37";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -505,8 +505,7 @@ function renderHome() {
       <h2>The road</h2>
       <span>${km.toFixed(1)} km · ${escapeHtml(currentPoint?.name ?? "Driftwood Reach")}</span>
     </div>
-    <div class="map-frame" role="img" aria-label="Illustrated map of the Everwold route with 11 waypoints">
-      <img src="${escapeHtml(content.route.image)}" alt="" loading="lazy" decoding="async" />
+    <div class="map-frame" role="img" aria-label="Illustrated map of the Everwold route with 11 waypoints" style="background-image:url('${escapeHtml(content.route.image)}')">
       ${mapPins}
     </div>
   </section>`;
