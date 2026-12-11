@@ -73,7 +73,8 @@ Decisions recorded 11 December 2026:
 - [x] `_headers` cache/security rules verified in production.
 - [ ] Cloudflare Builds disabled; GitHub Actions is the only deploy path.
 - [x] OG image and social preview added.
-- [ ] PWA install and offline shell verified on a real iPhone and Android.
+- [x] PWA install and offline shell verified on Android (Chrome).
+- [ ] PWA install and offline shell verified on iPhone (Safari).
 - [ ] Support inbox monitored for failed syncs and account requests.
 
 ## QA
