@@ -14,7 +14,7 @@ import {
   signIn,
   signOutUser,
   signUp,
-} from "./auth.js?v=31";
+} from "./auth.js?v=32";
 import {
   deleteAccount,
   disconnectStrava,
@@ -22,8 +22,8 @@ import {
   linkStatus,
   startStravaLink,
   syncStrava,
-} from "./strava.js?v=31";
-import { STRAVA_READY } from "./config.js?v=31";
+} from "./strava.js?v=32";
+import { STRAVA_READY } from "./config.js?v=32";
 
 const root = document.getElementById("account");
 const authDialog = document.getElementById("auth-dialog");
@@ -58,6 +58,7 @@ const toastEl = document.getElementById("toast");
 let session = null;
 let mode = "signin";
 let busy = false;
+let stravaLinked = null;
 
 export function toast(message) {
   toastEl.textContent = message;
@@ -115,6 +116,15 @@ function closeAuth() {
   authDialog.close();
 }
 
+async function startHeaderConnect() {
+  if (!session) return openAuth("signin");
+  try {
+    await startStravaLink(session);
+  } catch (error) {
+    toast(error?.message ?? "Could not start Strava linking.");
+  }
+}
+
 function renderHeader() {
   root.replaceChildren();
 
@@ -128,6 +138,17 @@ function renderHeader() {
     return;
   }
 
+  if (stravaLinked === false && STRAVA_READY) {
+    const connect = document.createElement("button");
+    connect.className = "header-connect";
+    connect.type = "button";
+    connect.title = "Connect Strava";
+    connect.innerHTML =
+      '<span class="connect-long">Connect Strava</span><span class="connect-short">Connect</span>';
+    connect.addEventListener("click", startHeaderConnect);
+    root.append(connect);
+  }
+
   const button = document.createElement("button");
   button.className = "account-button";
   button.type = "button";
@@ -135,6 +156,21 @@ function renderHeader() {
   button.textContent = displayName(session);
   button.addEventListener("click", () => openAccount());
   root.append(button);
+}
+
+async function refreshStravaLink() {
+  if (!session) {
+    stravaLinked = null;
+    renderHeader();
+    return;
+  }
+  try {
+    const link = await linkStatus(session);
+    stravaLinked = Boolean(link && !link.deauthorized_at);
+  } catch {
+    stravaLinked = null;
+  }
+  renderHeader();
 }
 
 function renderAccountDetails() {
@@ -149,6 +185,9 @@ function renderAccountDetails() {
 
   Promise.all([linkStatus(session), fetchJourney(session)])
     .then(([link, journey]) => {
+      stravaLinked = Boolean(link && !link.deauthorized_at);
+      renderHeader();
+
       if (!STRAVA_READY) {
         stravaStatus.textContent = "Strava is not configured yet.";
         stravaConnect.hidden = true;
@@ -352,6 +391,8 @@ export async function mountAccount(callback) {
     }
     try {
       await disconnectStrava(session);
+      stravaLinked = false;
+      renderHeader();
       toast("Strava disconnected.");
       renderAccountDetails();
       notify();
@@ -381,6 +422,7 @@ export async function mountAccount(callback) {
   session = await currentSession();
   renderHeader();
   notify();
+  refreshStravaLink();
 
   if (linkedNow && session) {
     toast("Strava connected. Syncing…");
@@ -406,8 +448,10 @@ export async function mountAccount(callback) {
 
   onAuth((next) => {
     session = next;
+    stravaLinked = null;
     renderHeader();
     notify();
+    refreshStravaLink();
   });
 
   document.addEventListener("click", (event) => {

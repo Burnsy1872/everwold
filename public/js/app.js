@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=31";
+import { mountAccount, openAuth, toast } from "./account.js?v=32";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=31";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=31";
-import { supabase } from "./auth.js?v=31";
+} from "./strava.js?v=32";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=32";
+import { supabase } from "./auth.js?v=32";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -611,9 +611,7 @@ function renderHome() {
         ${
           journey?.demo
             ? `<span class="fine">Local demo preview</span>`
-            : !linked && STRAVA_READY
-              ? `<button class="button subtle" type="button" data-open-account>Connect Strava</button>`
-              : ""
+            : ""
         }
         ${
           completed.has("EW_B01_CH21")
@@ -1160,11 +1158,6 @@ app.addEventListener("click", (event) => {
   const authButton = target.closest("[data-auth]");
   if (authButton) {
     openAuth(authButton.dataset.auth);
-    return;
-  }
-
-  if (target.closest("[data-open-account]")) {
-    openAccount();
     return;
   }
 

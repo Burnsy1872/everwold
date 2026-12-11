@@ -169,6 +169,27 @@ code {
   opacity: 0.7;
 }
 
+.header-connect {
+  appearance: none;
+  border: 1px solid rgb(227 189 118 / 45%);
+  background: rgb(199 154 75 / 16%);
+  color: var(--gold-2);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.header-connect:hover {
+  background: rgb(199 154 75 / 28%);
+}
+
+.header-connect .connect-short {
+  display: none;
+}
+
 /* ---------- layout ---------- */
 
 main {
@@ -1510,6 +1531,23 @@ p {
 
   .site-header {
     padding: 0.7rem 1rem;
+  }
+
+  .header-connect {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .header-connect .connect-long {
+    display: none;
+  }
+
+  .header-connect .connect-short {
+    display: inline;
+  }
+
+  .account-button {
+    max-width: 9rem;
   }
 
   .brand-name {
