@@ -502,6 +502,58 @@ p {
   margin-top: 0.4rem;
 }
 
+.trail-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  background: rgb(227 189 118 / 18%);
+  border: 1px solid rgb(227 189 118 / 20%);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 44px rgb(0 0 0 / 28%);
+}
+
+.trail-stat {
+  padding: 1rem 0.7rem;
+  text-align: center;
+  background: linear-gradient(180deg, #1a2417, #121a11);
+}
+
+.trail-stat strong {
+  display: block;
+  color: var(--gold-2);
+  font-family: var(--display);
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.trail-stat span {
+  display: block;
+  margin-top: 0.3rem;
+  color: #b8ab92;
+  font-family: var(--display);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.trail-latest {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  color: #cfc2a8;
+  font-size: 0.92rem;
+  text-align: center;
+  background: #0f160e;
+  border-top: 1px solid rgb(227 189 118 / 14%);
+}
+
+.trail-latest strong {
+  color: var(--cream);
+  font-weight: 600;
+}
+
 .progress-card {
   padding: clamp(1.1rem, 2.5vw, 1.6rem);
 }
@@ -633,7 +685,7 @@ p {
   border-bottom: 1px solid rgb(120 90 45 / 18%);
 }
 
-.chapter-list button {
+.chapter-list ol button {
   width: 100%;
   display: grid;
   grid-template-columns: 5.5rem 1fr auto;
@@ -684,6 +736,39 @@ p {
 
 .chapter-name {
   font-size: 1.05rem;
+}
+
+.chapter-list ol.is-collapsed li.is-outside {
+  display: none;
+}
+
+.chronicle-toggle {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.2rem 0.15rem;
+  border: 0;
+  background: transparent;
+  color: var(--moss);
+  font-family: var(--display);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.chronicle-toggle:hover,
+.chronicle-toggle:focus-visible {
+  color: var(--gold);
+}
+
+.chronicle-toggle::after {
+  content: " ▾";
+}
+
+.chronicle-toggle[aria-expanded="true"]::after {
+  content: " ▴";
 }
 
 .footer-note {
@@ -1353,6 +1438,15 @@ p {
     font-size: clamp(1.6rem, 8vw, 2.4rem);
   }
 
+  .trail-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .trail-stat:nth-child(4),
+  .trail-stat:nth-child(5) {
+    background: linear-gradient(180deg, #172115, #10170e);
+  }
+
   .current-card::before {
     width: 170px;
     height: 170px;
@@ -1368,7 +1462,7 @@ p {
     gap: 1rem;
   }
 
-  .chapter-list button {
+  .chapter-list ol button {
     grid-template-columns: 4.5rem 1fr;
   }
 

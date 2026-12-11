@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=22";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=24";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=22";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=22";
-import { supabase } from "./auth.js?v=22";
+} from "./strava.js?v=24";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=24";
+import { supabase } from "./auth.js?v=24";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -27,6 +27,7 @@ let sceneId = null;
 let activityChannel = null;
 let realtimeTimer = null;
 let preparedJournal = null;
+let showAllChapters = false;
 const JOURNEY_CACHE = "everwold:journey-cache";
 
 const sceneById = new Map();
@@ -310,12 +311,30 @@ function renderHome() {
     </section>`;
   }
 
+  const focusId =
+    next?.type === "chapter"
+      ? next.id
+      : lockedNext?.type === "chapter"
+        ? lockedNext.id
+        : null;
+  let focusIndex = chapters.findIndex((chapter) => chapter.id === focusId);
+  if (focusIndex < 0) {
+    focusIndex = chapters.reduce(
+      (last, chapter, index) => (chapter.distanceKm <= km ? index : last),
+      0,
+    );
+  }
+  const windowStart = Math.max(0, focusIndex - 1);
+  const windowEnd = Math.min(chapters.length - 1, focusIndex + 2);
+  const hasHiddenChapters = windowEnd - windowStart + 1 < chapters.length;
+
   const chapterList = chapters
-    .map((chapter) => {
+    .map((chapter, index) => {
       const isCompleted = completed.has(chapter.id);
       const isNext = next?.id === chapter.id;
       const unlocked = chapter.distanceKm <= km;
       const clickable = isCompleted || isNext;
+      const outside = index < windowStart || index > windowEnd;
       const state = isCompleted
         ? "Read"
         : isNext
@@ -331,7 +350,7 @@ function renderHome() {
             ? "unlocked"
             : "locked";
 
-      return `<li class="${className}">
+      return `<li class="${className}${outside ? " is-outside" : ""}">
         <button type="button" ${clickable ? `data-scene="${chapter.id}"` : "disabled"}>
           <span class="chapter-km">${chapter.distanceKm} km</span>
           <span class="chapter-name">${inline(chapter.title)}</span>
@@ -347,6 +366,44 @@ function renderHome() {
   const earnedAchievements = content.achievements.filter((item) =>
     earned.has(item.id),
   );
+
+  const scenesRead = journey?.progress?.completedSceneIds?.length ?? 0;
+  const recentActivities = journey?.recentActivities ?? [];
+  const todayIso = journey?.today ?? new Date().toISOString().slice(0, 10);
+  const weekStart = new Date(`${todayIso}T00:00:00Z`);
+  weekStart.setUTCDate(weekStart.getUTCDate() - 6);
+  const weekKm = recentActivities
+    .filter((activity) => new Date(`${activity.date}T00:00:00Z`) >= weekStart)
+    .reduce((sum, activity) => sum + Number(activity.km ?? 0), 0);
+  const latestActivity = recentActivities[0] ?? null;
+
+  const trailStats = `<section class="trail-stats" aria-label="Journey at a glance">
+    <div class="trail-stat">
+      <strong>${km.toFixed(1)}</strong>
+      <span>km travelled</span>
+    </div>
+    <div class="trail-stat">
+      <strong>${scenesRead}</strong>
+      <span>${scenesRead === 1 ? "scene read" : "scenes read"}</span>
+    </div>
+    <div class="trail-stat">
+      <strong>${keepsakes.length}</strong>
+      <span>${keepsakes.length === 1 ? "keepsake" : "keepsakes"}</span>
+    </div>
+    <div class="trail-stat">
+      <strong>${earnedAchievements.length}</strong>
+      <span>${earnedAchievements.length === 1 ? "achievement" : "achievements"}</span>
+    </div>
+    <div class="trail-stat">
+      <strong>${weekKm.toFixed(1)}</strong>
+      <span>km this week</span>
+    </div>
+    ${
+      latestActivity
+        ? `<p class="trail-latest">Last step: <strong>${inline(latestActivity.name ?? "an outing")}</strong> · ${Number(latestActivity.km ?? 0).toFixed(1)} km</p>`
+        : ""
+    }
+  </section>`;
 
   const routePoints = content.route?.points ?? [];
   const reachedCount = routePoints.filter((point) => point.km <= km).length;
@@ -435,6 +492,8 @@ function renderHome() {
       </div>
     </header>
 
+    ${trailStats}
+
     <div class="progress-card">
       <div class="progress-line">
         <span>${km.toFixed(1)} km</span>
@@ -464,7 +523,6 @@ function renderHome() {
         }
       </div>
     </div>
-    </div>
 
     <div class="current-card">
       <div class="current-copy">
@@ -480,7 +538,7 @@ function renderHome() {
               : "Every scene has been read."
         }</p>
         ${
-          lockedNext
+          !next && lockedNext
             ? `<div class="unlock-meter" role="progressbar" aria-label="Progress to the next scene" aria-valuemin="0" aria-valuemax="${lockedNext.distanceKm}" aria-valuenow="${km}">
                 <span style="width:${unlockPercent}%"></span>
               </div>
@@ -497,7 +555,14 @@ function renderHome() {
         <h2>The chronicle</h2>
         <span>${chapters.filter((chapter) => completed.has(chapter.id)).length} of ${chapters.length} chapters read</span>
       </div>
-      <ol>${chapterList}</ol>
+      <ol class="${showAllChapters ? "is-expanded" : "is-collapsed"}">${chapterList}</ol>
+      ${
+        hasHiddenChapters
+          ? `<button class="chronicle-toggle" type="button" data-toggle-chapters aria-expanded="${showAllChapters}">
+              ${showAllChapters ? "Show fewer chapters" : `Show all ${chapters.length} chapters`}
+            </button>`
+          : ""
+      }
     </section>
 
     ${collection}
@@ -1007,6 +1072,22 @@ app.addEventListener("click", (event) => {
 
   if (target.closest("[data-journal]")) {
     downloadJournal();
+    return;
+  }
+
+  const chapterToggle = target.closest("[data-toggle-chapters]");
+  if (chapterToggle) {
+    showAllChapters = !showAllChapters;
+    const list = chapterToggle.previousElementSibling;
+    if (list instanceof HTMLElement) {
+      list.classList.toggle("is-expanded", showAllChapters);
+      list.classList.toggle("is-collapsed", !showAllChapters);
+    }
+    chapterToggle.setAttribute("aria-expanded", String(showAllChapters));
+    const chapters = content.scenes.filter((scene) => scene.type === "chapter");
+    chapterToggle.textContent = showAllChapters
+      ? "Show fewer chapters"
+      : `Show all ${chapters.length} chapters`;
     return;
   }
 
