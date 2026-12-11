@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=13";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=14";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=13";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=13";
-import { supabase } from "./auth.js?v=13";
+} from "./strava.js?v=14";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=14";
+import { supabase } from "./auth.js?v=14";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -539,7 +539,6 @@ async function handleComplete(sceneId) {
 
   try {
     const result = await completeScene(session, sceneId);
-    showGrantToasts(result.granted);
     await refreshJourney();
 
     if (sceneId === "EW_B01_CH21") {
@@ -548,6 +547,8 @@ async function handleComplete(sceneId) {
       render();
       return;
     }
+
+    showGrantToasts(result.granted);
 
     if (sceneId === "EW_B01_EPILOGUE") {
       goHome();
