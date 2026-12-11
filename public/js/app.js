@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAuth, toast } from "./account.js?v=33";
+import { mountAccount, openAuth, toast } from "./account.js?v=34";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=33";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=33";
-import { supabase } from "./auth.js?v=33";
+} from "./strava.js?v=34";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=34";
+import { supabase } from "./auth.js?v=34";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -308,7 +308,7 @@ function renderHome() {
     ? [
         typeLabel(current),
         current.type !== "chapter" && current.act ? `Act ${current.act}` : "",
-        `${current.distanceKm} km`,
+        current.distanceKm != null ? `${current.distanceKm} km` : "",
         `${readingMinutes(current)} min read`,
       ]
         .filter(Boolean)
@@ -1220,6 +1220,101 @@ async function main() {
 
   if (local && demo !== null) {
     const km = Math.max(0, Math.min(500, Number(demo) || 0));
+    const completedSceneIds = content.scenes
+      .filter((scene) => scene.distanceKm != null && scene.distanceKm <= km)
+      .map((scene) => scene.id);
+    if (sceneById.has("EW_B01_PROLOGUE")) {
+      completedSceneIds.push("EW_B01_PROLOGUE");
+    }
+
+    const choices = {};
+    for (const choice of content.choices ?? []) {
+      if (
+        choice.distanceKm != null &&
+        choice.distanceKm <= km &&
+        choice.options?.length
+      ) {
+        choices[choice.id] = choice.options[0].id;
+      }
+    }
+
+    const collectables = {};
+    for (const item of content.collectables ?? []) {
+      if (item.distanceKm == null || item.distanceKm > km) continue;
+      let status = "held";
+      if (item.transition?.sceneId) {
+        const transitionScene = sceneById.get(item.transition.sceneId);
+        if (
+          transitionScene?.distanceKm != null &&
+          km >= transitionScene.distanceKm
+        ) {
+          status = item.transition.status;
+        }
+      }
+      collectables[item.id] = {
+        status,
+        grantedAt: "2026-12-01T00:00:00Z",
+        transitionedAt: status === "held" ? null : "2026-12-01T00:00:00Z",
+      };
+    }
+
+    const achievements = (content.achievements ?? [])
+      .filter((item) => {
+        const rule = item.rule ?? {};
+        if (rule.all_completed_milestones) {
+          return rule.all_completed_milestones.every((id) =>
+            completedSceneIds.includes(id),
+          );
+        }
+        if (rule.all_discovered_collectables) {
+          return rule.all_discovered_collectables.every(
+            (id) => collectables[id],
+          );
+        }
+        if (rule.collectable_status) {
+          return (
+            collectables[rule.collectable_status.id]?.status ===
+            rule.collectable_status.status
+          );
+        }
+        if (rule.minimum_saved_choice_reflections) {
+          return (
+            Object.keys(choices).length >=
+            rule.minimum_saved_choice_reflections
+          );
+        }
+        return false;
+      })
+      .map((item) => item.id);
+
+    const today = new Date().toISOString().slice(0, 10);
+    const recentActivities = [];
+    if (km > 0) {
+      const weekTotal = Math.min(km, 24);
+      const shares = [0.4, 0.3, 0.2, 0.1];
+      const names = ["Morning run", "Evening walk", "River loop", "Woodland trail"];
+      let remaining = weekTotal;
+      shares.forEach((share, index) => {
+        const distance =
+          index === shares.length - 1
+            ? Math.round(remaining * 10) / 10
+            : Math.round(weekTotal * share * 10) / 10;
+        remaining = Math.round((remaining - distance) * 10) / 10;
+        if (distance > 0) {
+          recentActivities.push({
+            id: `demo-${index}`,
+            date: today,
+            sport: "foot",
+            type: index % 2 ? "Walk" : "Run",
+            name: names[index],
+            km: distance,
+            movingS: Math.round(distance * 360),
+            ascentM: Math.round(distance * 8),
+          });
+        }
+      });
+    }
+
     session = {
       user: {
         email: "demo@everwold.local",
@@ -1228,6 +1323,7 @@ async function main() {
     };
     journey = {
       demo: true,
+      today,
       athlete: { name: "Scott" },
       journey: {
         startDate: "2026-12-01",
@@ -1236,8 +1332,25 @@ async function main() {
         sports: "foot",
       },
       strava: { linked: true },
-      progress: {},
+      recentActivities,
+      progress: {
+        completedSceneIds,
+        unlockedSceneIds: completedSceneIds,
+        choices,
+        collectables,
+        achievements,
+      },
     };
+
+    const previewScene = params.get("preview");
+    if (previewScene && sceneById.has(previewScene)) {
+      view = "reader";
+      sceneId = previewScene;
+    }
+    if (params.get("completion") === "1") {
+      view = "completion";
+    }
+
     render();
     return;
   }
