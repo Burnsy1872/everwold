@@ -3,63 +3,84 @@
 Status: Phase 6 hardening. The app is live at <https://everwold.app>; this list
 is the gate between “working” and “open to everyone”.
 
+Decisions recorded 11 December 2026:
+
+- Private alpha first (5–10 athletes), then public.
+- Artwork is AI-generated; commercial use confirmed by Scott.
+- Data controller: Scott Burns.
+- Account email will use `everwold.app` + Resend.
+- Privacy and terms pages are drafted in `public/privacy.html` and
+  `public/terms.html`.
+
 ## Content and legal
 
-- [ ] Confirm provenance and commercial rights for every chapter illustration,
-      achievement badge, collectable card, map and the completion medal.
-- [ ] Confirm the story and world are original and owned by Scott.
-- [ ] Confirm the self-hosted fonts are covered by their OFL licences.
-- [ ] Add a privacy policy and terms of use.
-- [ ] Name the data controller and a support/privacy contact.
-- [ ] State what Strava data is stored, why, and how account deletion works.
+- [x] Confirm provenance and commercial rights for the artwork
+      (`PROVENANCE.md`).
+- [x] Confirm the story and world are original and owned by Scott.
+- [x] Confirm the self-hosted fonts are covered by their OFL licences.
+- [x] Add a privacy policy and terms of use.
+- [x] Name the data controller and a privacy contact on the pages.
+- [x] State what Strava data is stored, why, and how account deletion works.
+- [ ] Review privacy and terms with a legal professional before public launch.
+- [ ] Confirm “Everwold” trademark/domain availability (not legal advice).
+
+## Alpha email and invitations
+
+- [ ] Enable **Cloudflare Email Routing** for `everwold.app`.
+- [ ] Add Scott’s destination inbox and create `hello@everwold.app` and
+      `privacy@everwold.app`.
+- [ ] Create a **Resend** account and add `everwold.app` as a sending domain.
+- [ ] Add Resend’s DNS records in Cloudflare and verify the domain.
+- [ ] Create a Resend API key.
+- [ ] In Supabase Auth → SMTP, set:
+      host `smtp.resend.com`, port `465`, username `resend`, password = API key,
+      sender `Everwold <hello@everwold.app>`.
+- [ ] Turn **Confirm email** back on.
+- [ ] Test signup confirmation and password reset end to end.
+- [ ] Upgrade the Strava API app from single-player to 10 athletes.
+- [ ] Invite 5–10 alpha athletes and watch sync, pacing and support.
+- [ ] Remove the test accounts before inviting the alpha.
 
 ## Strava
 
-- [ ] Decide the launch audience. The app is in single-player mode until the
-      API dashboard is upgraded to 10 athletes.
+- [x] Decide the launch audience: private alpha first.
+- [ ] Upgrade the app to 10 athletes in the API dashboard.
 - [ ] Submit the app for Strava review before public signup beyond 10 athletes.
-- [ ] Check current rate limits and the API Agreement against the expected
-      traffic.
-- [ ] Keep the webhook subscription healthy and document how to recreate it
-      (`strava-subscribe`).
-- [ ] Verify the consent screen name, icon and website are Everwold.
-- [ ] Verify deauthorisation removes tokens and stops syncing.
-- [ ] Confirm the private-activities scope is explained on the consent screen.
+- [ ] Check current rate limits and the API Agreement against expected traffic.
+- [x] Webhook subscription created and documented (`strava-subscribe`).
+- [x] Consent screen name, icon and website are Everwold.
+- [ ] Verify deauthorisation from Strava’s side removes tokens and stops syncing.
+- [x] Confirm the private-activities scope is requested and explained.
 
 ## Supabase and auth
 
-- [ ] Turn **Confirm email** back on for public signup.
-- [ ] Configure production SMTP and test signup, confirmation and password reset.
-- [ ] Set the Auth Site URL to `https://everwold.app` and redirects to
-      `https://everwold.app/**`.
-- [ ] Review RLS on every table; progress tables should stay read-only to the
-      browser.
-- [ ] Confirm `strava_tokens` has no browser policies and no grants.
-- [ ] Confirm account deletion cascades profiles, journeys, activities and
-      progress, and deauthorises Strava.
-- [ ] Enable database backups and a restore test.
+- [ ] Turn **Confirm email** on and configure production SMTP.
+- [x] Auth Site URL and redirects set to `https://everwold.app` plus localhost.
+- [x] RLS reviewed; progress tables are read-only to the browser.
+- [x] `strava_tokens` has no browser policies and no grants.
+- [x] Account deletion cascades profiles, journeys, activities and progress.
+- [ ] Enable database backups and run a restore test.
 - [ ] Rotate the Cloudflare API token and Supabase service-role key on a schedule.
 
 ## Production
 
-- [ ] `everwold.app` and `www.everwold.app` resolve, with HTTPS and a redirect
-      from `www` if desired.
-- [ ] `_headers` cache rules verified in production.
-- [ ] GitHub Actions deploy is the only deploy path; Cloudflare Builds disabled.
-- [ ] OG image and social preview verified.
-- [ ] PWA install and offline shell verified on iPhone and Android.
-- [ ] Error monitoring or at least a support inbox for failed syncs.
+- [x] `everwold.app` resolves with HTTPS; custom domain attached.
+- [ ] `www.everwold.app` set up and redirected to the apex.
+- [x] `_headers` cache/security rules verified in production.
+- [ ] Cloudflare Builds disabled; GitHub Actions is the only deploy path.
+- [x] OG image and social preview added.
+- [ ] PWA install and offline shell verified on a real iPhone and Android.
+- [ ] Support inbox monitored for failed syncs and account requests.
 
 ## QA
 
-- [ ] Full 500 km path re-run after the final content freeze.
-- [ ] Mobile reader, map, choices, collection and completion screen.
-- [ ] Multiple thresholds unlocked by one long activity, read in order.
-- [ ] Reload, replay, skipped choices and duplicate sync.
-- [ ] Account deletion and Strava deauthorisation from Strava’s side.
-- [ ] Lighthouse accessibility, best practices and SEO on the landing, reader,
-      dashboard and completion screens.
-- [ ] Remove test accounts and test activities from the production database.
+- [x] Full 500 km path re-run after the final content freeze.
+- [x] Mobile reader, map, choices, collection and completion screen.
+- [x] Multiple thresholds unlocked by one long activity, read in order.
+- [x] Reload, replay, skipped choices and duplicate sync.
+- [x] Account deletion tested; Strava-side deauthorisation still to check.
+- [x] Lighthouse accessibility, best practices and SEO on the main screens.
+- [ ] Remove the remaining test account and test activity from production.
 
 ## Already verified
 
@@ -67,5 +88,4 @@ is the gate between “working” and “open to everyone”.
   test journey.
 - Feather gifted, keepsakes home, epilogue completed.
 - Webhook, Realtime, sync-on-open and daily backstop.
-- Completion medal, illustrated journal export and route map.
-- Account deletion, idempotent grants and distance/order locks.
+- Completion medal, self-contained journal export, route map and offline cache.

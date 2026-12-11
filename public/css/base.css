@@ -451,22 +451,79 @@ p {
   gap: clamp(1.2rem, 3vw, 2rem);
 }
 
-.journey-header {
-  max-width: 760px;
+.journey-hero {
+  position: relative;
+  min-height: 260px;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgb(227 189 118 / 22%);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
-.journey-header h1 {
+.journey-hero-art {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.journey-hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.journey-hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(8 12 8 / 12%) 0%, rgb(8 12 8 / 82%) 72%),
+    linear-gradient(90deg, rgb(8 12 8 / 78%) 0%, transparent 72%);
+}
+
+.journey-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  padding: clamp(1.3rem, 4vw, 2.6rem);
+}
+
+.journey-hero-copy h1 {
   color: var(--cream);
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
 }
 
 .journey-sub {
   color: #dfd3ba;
-  font-size: 1.1rem;
-  margin-top: 0.6rem;
+  font-size: 1.08rem;
+  margin-top: 0.4rem;
 }
 
 .progress-card {
-  padding: clamp(1.2rem, 3vw, 2rem);
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
+}
+
+.next-unlock {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.next-unlock span {
+  color: var(--moss);
+  font-family: var(--display);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-right: 0.4rem;
+}
+
+.next-unlock strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .progress-line {
@@ -495,19 +552,52 @@ p {
 }
 
 .progress-card .fine {
-  margin-bottom: 1rem;
+  margin-bottom: 0.8rem;
 }
 
 .current-card {
-  padding: clamp(1.2rem, 3vw, 2rem);
+  position: relative;
+  overflow: hidden;
   background:
     linear-gradient(120deg, rgb(67 86 58 / 14%), transparent 60%),
     var(--paper);
 }
 
+.current-card::before {
+  content: "";
+  position: absolute;
+  right: -44px;
+  bottom: -44px;
+  width: 230px;
+  height: 230px;
+  background: var(--paper-emblem) no-repeat center / contain;
+  pointer-events: none;
+}
+
+.current-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.1rem, 3vw, 1.8rem);
+}
+
 .current-card h2 {
   color: var(--ink);
   margin-bottom: 0.35rem;
+}
+
+.unlock-meter {
+  height: 6px;
+  margin: 0.9rem 0 0.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(67 86 58 / 15%);
+}
+
+.unlock-meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--moss), var(--gold));
 }
 
 .chapter-list {
@@ -1177,6 +1267,19 @@ p {
   text-transform: none;
 }
 
+.site-footer .legal-links {
+  margin-top: 0.75rem;
+}
+
+.site-footer .legal-links a {
+  color: var(--gold-2);
+  text-decoration: none;
+}
+
+.site-footer .legal-links a:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 640px) {
   body {
     font-size: 17px;
@@ -1236,6 +1339,25 @@ p {
 
   .hero-lede {
     font-size: 1rem;
+  }
+
+  .journey-hero {
+    min-height: 190px;
+  }
+
+  .journey-hero-copy {
+    padding: 1.2rem;
+  }
+
+  .journey-hero-copy h1 {
+    font-size: clamp(1.6rem, 8vw, 2.4rem);
+  }
+
+  .current-card::before {
+    width: 170px;
+    height: 170px;
+    right: -34px;
+    bottom: -34px;
   }
 
   .completion-screen {

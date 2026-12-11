@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=20";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=22";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=20";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=20";
-import { supabase } from "./auth.js?v=20";
+} from "./strava.js?v=22";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=22";
+import { supabase } from "./auth.js?v=22";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -271,6 +271,10 @@ function renderHome() {
   const current = next ?? lockedNext;
   const linked = Boolean(journey?.strava?.linked);
   const chapters = content.scenes.filter((scene) => scene.type === "chapter");
+  const heroChapter =
+    [...chapters].reverse().find((chapter) => chapter.distanceKm <= km) ??
+    chapters[0];
+  const heroArt = heroChapter?.art ?? prologue?.art ?? "";
 
   if (!session) {
     return `<section class="landing">
@@ -373,6 +377,10 @@ function renderHome() {
     </div>
   </section>`;
 
+  const unlockPercent = lockedNext
+    ? Math.min(100, Math.max(0, (km / lockedNext.distanceKm) * 100))
+    : 0;
+
   const collection = `<section class="collection-card">
     <div class="list-head">
       <h2>Keepsakes & achievements</h2>
@@ -409,14 +417,22 @@ function renderHome() {
   </section>`;
 
   return `<section class="journey">
-    <header class="journey-header">
-      <p class="eyebrow">Your journey</p>
-      <h1>Welcome, ${inline(journey?.athlete?.name ?? "traveller")}.</h1>
-      <p class="journey-sub">${
-        linked
-          ? "Your Strava activities are the road beneath their feet."
-          : "Connect Strava to turn your runs and walks into miles."
-      }</p>
+    <header class="journey-hero">
+      ${
+        heroArt
+          ? `<figure class="journey-hero-art"><img src="${escapeHtml(heroArt)}" alt="" decoding="async" /></figure>`
+          : ""
+      }
+      <div class="journey-hero-shade"></div>
+      <div class="journey-hero-copy">
+        <p class="eyebrow">Your journey</p>
+        <h1>Welcome, ${inline(journey?.athlete?.name ?? "traveller")}.</h1>
+        <p class="journey-sub">${
+          linked
+            ? "Your Strava activities are the road beneath their feet."
+            : "Connect Strava to turn your runs and walks into miles."
+        }</p>
+      </div>
     </header>
 
     <div class="progress-card">
@@ -432,7 +448,7 @@ function renderHome() {
         ${
           next
             ? `<button class="button primary" type="button" data-scene="${next.id}">Continue reading</button>`
-            : `<button class="button primary" type="button" disabled>All caught up</button>`
+            : ""
         }
         ${
           journey?.demo
@@ -448,17 +464,30 @@ function renderHome() {
         }
       </div>
     </div>
+    </div>
 
     <div class="current-card">
-      <p class="eyebrow">${next ? "Next scene" : "You are here"}</p>
-      <h2>${current ? inline(current.title) : "Book I complete"}</h2>
-      <p>${
-        next
-          ? `${typeLabel(next)} · ${next.distanceKm} km`
-          : lockedNext
-            ? `Unlocks at ${lockedNext.distanceKm} km`
-            : "Every scene has been read."
-      }</p>
+      <div class="current-copy">
+        <p class="eyebrow">${
+          next ? "Next scene" : lockedNext ? "Next unlock" : "Journey complete"
+        }</p>
+        <h2>${current ? inline(current.title) : "Book I complete"}</h2>
+        <p>${
+          next
+            ? `${typeLabel(next)} · ${next.distanceKm} km`
+            : lockedNext
+              ? `Unlocks at ${lockedNext.distanceKm} km`
+              : "Every scene has been read."
+        }</p>
+        ${
+          lockedNext
+            ? `<div class="unlock-meter" role="progressbar" aria-label="Progress to the next scene" aria-valuemin="0" aria-valuemax="${lockedNext.distanceKm}" aria-valuenow="${km}">
+                <span style="width:${unlockPercent}%"></span>
+              </div>
+              <p class="fine">${(lockedNext.distanceKm - km).toFixed(1)} km to unlock</p>`
+            : ""
+        }
+      </div>
     </div>
 
     ${mapCard}
