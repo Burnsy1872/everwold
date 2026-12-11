@@ -9,7 +9,8 @@ New accounts, new deployment, no shared secrets with Wayfarer.
 - Project URL: `https://xmmprtmtjikfdmabdumo.supabase.co`
 - Production: `https://everwold.app`
 - Worker: `everwold` · `https://everwold.scott-505.workers.dev`
-- Functions: all eight deployed
+- Functions: all nine deployed
+- Progress engine: scene completion, choices, collectables and achievements
 - Strava app: `305904`, linked and synced
 - Webhook subscription: `396976`
 - Realtime: enabled on `activities`

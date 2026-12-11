@@ -6,10 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=9";
-import { fetchJourney } from "./strava.js?v=9";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=9";
-import { supabase } from "./auth.js?v=9";
+import { mountAccount, openAccount, openAuth, toast } from "./account.js?v=10";
+import {
+  completeScene,
+  fetchJourney,
+  saveChoice,
+} from "./strava.js?v=10";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=10";
+import { supabase } from "./auth.js?v=10";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -25,6 +29,8 @@ let realtimeTimer = null;
 
 const sceneById = new Map();
 const distanceScenes = [];
+const collectableById = new Map();
+const achievementById = new Map();
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (char) => {
@@ -79,6 +85,51 @@ function goalKm() {
   return Number(journey?.journey?.goalKm ?? content?.book?.goalKm ?? FALLBACK_GOAL_KM);
 }
 
+function completedSet() {
+  return new Set(journey?.progress?.completedSceneIds ?? []);
+}
+
+function nextScene() {
+  const completed = completedSet();
+  const km = kmNow();
+
+  if (completed.has("EW_B01_CH21") && !completed.has("EW_B01_EPILOGUE")) {
+    return sceneById.get("EW_B01_EPILOGUE") ?? null;
+  }
+
+  return (
+    distanceScenes.find(
+      (scene) => scene.distanceKm <= km && !completed.has(scene.id),
+    ) ?? null
+  );
+}
+
+function nextLockedScene() {
+  const completed = completedSet();
+  const km = kmNow();
+  return (
+    distanceScenes.find(
+      (scene) => scene.distanceKm > km && !completed.has(scene.id),
+    ) ?? null
+  );
+}
+
+function showGrantToasts(granted) {
+  if (!granted) return;
+  const parts = [];
+
+  for (const id of granted.collectables ?? []) {
+    const item = collectableById.get(id);
+    if (item) parts.push(`Keepsake: ${item.name}`);
+  }
+  for (const id of granted.achievements ?? []) {
+    const item = achievementById.get(id);
+    if (item) parts.push(`Achievement: ${item.name}`);
+  }
+
+  if (parts.length) toast(parts.join(" · "));
+}
+
 function typeLabel(scene) {
   if (scene.type === "prologue") return "Prologue";
   if (scene.type === "epilogue") return "Epilogue";
@@ -103,11 +154,52 @@ function sectionBlock(section) {
   </section>`;
 }
 
+function renderChoice(choice, savedOptionId) {
+  const saved = choice.options.find((option) => option.id === savedOptionId);
+  return `<section class="scene-choice">
+    <p class="eyebrow">A moment to reflect</p>
+    <h2>${inline(choice.prompt)}</h2>
+    <div class="choice-options">
+      ${choice.options
+        .map(
+          (option) => `<button
+            type="button"
+            class="choice-option ${savedOptionId === option.id ? "selected" : ""}"
+            data-choice-id="${choice.id}"
+            data-option-id="${option.id}"
+          >${inline(option.label)}</button>`,
+        )
+        .join("")}
+    </div>
+    <p class="choice-response" ${saved ? "" : "hidden"}>${saved ? inline(saved.response) : ""}</p>
+    <p class="choice-reflection" ${saved ? "" : "hidden"}>
+      <span>Journal:</span> ${saved ? inline(saved.journalNote) : ""}
+    </p>
+  </section>`;
+}
+
 function renderScene(scene) {
   const sections = (scene.sections ?? []).map(sectionBlock).join("");
   const endMatter = scene.endMatter
     ? `<section class="end-matter">${renderBlocks(scene.endMatter)}</section>`
     : "";
+  const choice = content.choices.find((item) => item.sceneId === scene.id);
+  const savedChoiceId = choice ? journey?.progress?.choices?.[choice.id] : null;
+  const completed = completedSet().has(scene.id);
+
+  const actions = `<section class="scene-actions">
+    ${choice ? renderChoice(choice, savedChoiceId) : ""}
+    <div class="scene-actions-row">
+      ${
+        session
+          ? completed
+            ? `<span class="read-badge">Read</span>`
+            : `<button class="button primary" type="button" data-complete="${scene.id}">Mark as read and continue</button>`
+          : `<p class="fine">Sign in to save your progress.</p>`
+      }
+      <button class="button ghost" type="button" data-home>Back to the journey</button>
+    </div>
+  </section>`;
 
   return `<div class="reader-wrap">
     <nav class="reader-nav">
@@ -125,6 +217,7 @@ function renderScene(scene) {
       <div class="scene-body">${renderBlocks(scene.body)}</div>
       ${sections}
       ${endMatter}
+      ${actions}
     </article>
     <nav class="reader-nav bottom">
       <button class="button ghost" type="button" data-home>← Back to the journey</button>
@@ -139,7 +232,10 @@ function renderHome() {
   const percent = Math.min(100, Math.round((km / goal) * 100));
   const barPercent = km > 0 ? Math.max(1, percent) : 0;
   const percentLabel = km > 0 && percent === 0 ? "<1" : String(percent);
-  const current = sceneAtKm(km);
+  const completed = completedSet();
+  const next = nextScene();
+  const lockedNext = nextLockedScene();
+  const current = next ?? lockedNext;
   const linked = Boolean(journey?.strava?.linked);
   const chapters = content.scenes.filter((scene) => scene.type === "chapter");
 
@@ -179,16 +275,76 @@ function renderHome() {
 
   const chapterList = chapters
     .map((chapter) => {
+      const isCompleted = completed.has(chapter.id);
+      const isNext = next?.id === chapter.id;
       const unlocked = chapter.distanceKm <= km;
-      return `<li class="${unlocked ? "unlocked" : "locked"}">
-        <button type="button" ${unlocked ? `data-scene="${chapter.id}"` : "disabled"}>
+      const clickable = isCompleted || isNext;
+      const state = isCompleted
+        ? "Read"
+        : isNext
+          ? "Next"
+          : unlocked
+            ? "Open"
+            : "Locked";
+      const className = isCompleted
+        ? "read"
+        : isNext
+          ? "next"
+          : unlocked
+            ? "unlocked"
+            : "locked";
+
+      return `<li class="${className}">
+        <button type="button" ${clickable ? `data-scene="${chapter.id}"` : "disabled"}>
           <span class="chapter-km">${chapter.distanceKm} km</span>
           <span class="chapter-name">${inline(chapter.title)}</span>
-          <span class="chapter-state">${unlocked ? "Open" : "Locked"}</span>
+          <span class="chapter-state">${state}</span>
         </button>
       </li>`;
     })
     .join("");
+
+  const granted = journey?.progress?.collectables ?? {};
+  const earned = new Set(journey?.progress?.achievements ?? []);
+  const keepsakes = content.collectables.filter((item) => granted[item.id]);
+  const earnedAchievements = content.achievements.filter((item) =>
+    earned.has(item.id),
+  );
+
+  const collection = `<section class="collection-card">
+    <div class="list-head">
+      <h2>Keepsakes & achievements</h2>
+      <span>${keepsakes.length} keepsakes · ${earnedAchievements.length} achievements</span>
+    </div>
+    ${
+      keepsakes.length
+        ? `<div class="keepsake-grid">
+            ${keepsakes
+              .map(
+                (item) => `<figure class="keepsake">
+                  <img src="${escapeHtml(item.art)}" alt="" loading="lazy" />
+                  <figcaption>${inline(item.name)}</figcaption>
+                </figure>`,
+              )
+              .join("")}
+          </div>`
+        : `<p class="fine">Keepsakes appear here as Pip finds them.</p>`
+    }
+    ${
+      earnedAchievements.length
+        ? `<div class="achievement-grid">
+            ${earnedAchievements
+              .map(
+                (item) => `<figure class="achievement">
+                  <img src="${escapeHtml(item.art)}" alt="" loading="lazy" />
+                  <figcaption>${inline(item.name)}</figcaption>
+                </figure>`,
+              )
+              .join("")}
+          </div>`
+        : ""
+    }
+  </section>`;
 
   return `<section class="journey">
     <header class="journey-header">
@@ -211,9 +367,11 @@ function renderHome() {
       </div>
       <p class="fine">${percentLabel}% of the road home</p>
       <div class="progress-actions">
-        <button class="button primary" type="button" ${
-          current ? `data-scene="${current.id}"` : "disabled"
-        }>Continue reading</button>
+        ${
+          next
+            ? `<button class="button primary" type="button" data-scene="${next.id}">Continue reading</button>`
+            : `<button class="button primary" type="button" disabled>All caught up</button>`
+        }
         ${
           journey?.demo
             ? `<span class="fine">Local demo preview</span>`
@@ -225,26 +383,30 @@ function renderHome() {
     </div>
 
     <div class="current-card">
-      <p class="eyebrow">You are here</p>
-      <h2>${current ? inline(current.title) : "The road awaits"}</h2>
+      <p class="eyebrow">${next ? "Next scene" : "You are here"}</p>
+      <h2>${current ? inline(current.title) : "Book I complete"}</h2>
       <p>${
-        current
-          ? `${typeLabel(current)} · ${current.distanceKm} km`
-          : "Connect Strava and take your first step."
+        next
+          ? `${typeLabel(next)} · ${next.distanceKm} km`
+          : lockedNext
+            ? `Unlocks at ${lockedNext.distanceKm} km`
+            : "Every scene has been read."
       }</p>
     </div>
 
     <section class="chapter-list">
       <div class="list-head">
         <h2>The chronicle</h2>
-        <span>${chapters.filter((chapter) => chapter.distanceKm <= km).length} of ${chapters.length} chapters unlocked</span>
+        <span>${chapters.filter((chapter) => completed.has(chapter.id)).length} of ${chapters.length} chapters read</span>
       </div>
       <ol>${chapterList}</ol>
     </section>
 
+    ${collection}
+
     <p class="fine footer-note">
       Free prologue · Book I is 500 km across 21 chapters. Reading progress,
-      choices and keepsakes arrive in the next build.
+      choices and keepsakes are saved as you go.
     </p>
   </section>`;
 }
@@ -286,6 +448,70 @@ function goHome() {
   sceneId = null;
   render();
   window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+async function handleComplete(sceneId) {
+  if (!session) {
+    openAuth("signin");
+    return;
+  }
+
+  const button = document.querySelector(`[data-complete="${sceneId}"]`);
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Saving…";
+  }
+
+  try {
+    const result = await completeScene(session, sceneId);
+    showGrantToasts(result.granted);
+    await refreshJourney();
+
+    const next = nextScene();
+    if (next) {
+      openReader(next.id);
+    } else {
+      goHome();
+      toast("All caught up for now.");
+    }
+  } catch (error) {
+    const code = error.data?.error;
+    if (code === "scene_locked" && error.data?.nextSceneId) {
+      openReader(error.data.nextSceneId);
+      toast("Read the road in order.");
+      return;
+    }
+    if (code === "distance_locked") {
+      goHome();
+      toast("The road has not reached that scene yet.");
+      return;
+    }
+    toast(error.message ?? "Could not save progress.");
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Mark as read and continue";
+    }
+  }
+}
+
+async function handleChoice(choiceId, optionId) {
+  if (!session) {
+    openAuth("signin");
+    return;
+  }
+
+  try {
+    const result = await saveChoice(session, choiceId, optionId);
+    if (journey?.progress?.choices) {
+      journey.progress.choices[choiceId] = optionId;
+    }
+    showGrantToasts(result.granted);
+    const scroll = window.scrollY;
+    render();
+    window.scrollTo({ top: scroll, behavior: "instant" });
+  } catch (error) {
+    toast(error.message ?? "Could not save that reflection.");
+  }
 }
 
 function updateReadingProgress() {
@@ -360,6 +586,18 @@ app.addEventListener("click", (event) => {
     return;
   }
 
+  const completeButton = target.closest("[data-complete]");
+  if (completeButton) {
+    handleComplete(completeButton.dataset.complete);
+    return;
+  }
+
+  const optionButton = target.closest("[data-option-id]");
+  if (optionButton) {
+    handleChoice(optionButton.dataset.choiceId, optionButton.dataset.optionId);
+    return;
+  }
+
   const authButton = target.closest("[data-auth]");
   if (authButton) {
     openAuth(authButton.dataset.auth);
@@ -393,6 +631,8 @@ async function main() {
   }
 
   for (const scene of content.scenes) sceneById.set(scene.id, scene);
+  for (const item of content.collectables) collectableById.set(item.id, item);
+  for (const item of content.achievements) achievementById.set(item.id, item);
   distanceScenes.push(
     ...content.scenes
       .filter((scene) => scene.distanceKm != null)

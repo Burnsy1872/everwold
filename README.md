@@ -8,13 +8,13 @@ woodland fantasy. One story per account. No leaderboards.
 
 ## Status
 
-**Phase 2 complete — live at <https://everwold.app>.** Phase 1 content model
-approved. Supabase, Strava, Cloudflare and the local loop are working end to end.
-Auth, journey data, Strava consent, activity sync, account deletion and the
-reader have been verified. Wayfarer is untouched.
+**Phase 4 complete — the progress loop is live.** The reader now enforces order,
+records completed scenes, saves optional choices, grants collectables and
+achievements, and shows the next scene or the next distance unlock.
 
-Next: **Phase 4 — the progress loop** (read-state, choices, collectables and
-achievements).
+The site is live at <https://everwold.app>. Wayfarer is untouched.
+
+Next: **Phase 5** — full content pass and collection/polish, then hardening.
 
 - [Phase 0 decisions](DECISIONS.md)
 - [Setup guide](SETUP.md)

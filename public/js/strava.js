@@ -5,8 +5,8 @@
  * row and redirects to Strava. The edge function does the exchange.
  */
 
-import { supabase } from "./auth.js?v=9";
-import { SUPABASE_URL, SUPABASE_ANON_KEY, STRAVA_CLIENT_ID } from "./config.js?v=9";
+import { supabase } from "./auth.js?v=10";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, STRAVA_CLIENT_ID } from "./config.js?v=10";
 
 const CALLBACK = `${SUPABASE_URL}/functions/v1/strava-callback`;
 const AUTH_HEADERS = (session) => ({
@@ -71,6 +71,37 @@ export async function fetchJourney(session) {
   });
   if (!res.ok) return null;
   return res.json();
+}
+
+async function progressRequest(session, payload) {
+  const res = await fetch(`${SUPABASE_URL}/functions/v1/progress`, {
+    method: "POST",
+    headers: {
+      ...AUTH_HEADERS(session),
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const error = new Error(body.error ?? "Progress request failed.");
+    error.status = res.status;
+    error.data = body;
+    throw error;
+  }
+  return body;
+}
+
+export function completeScene(session, sceneId) {
+  return progressRequest(session, { action: "complete_scene", sceneId });
+}
+
+export function saveChoice(session, choiceId, optionId) {
+  return progressRequest(session, {
+    action: "save_choice",
+    choiceId,
+    optionId,
+  });
 }
 
 export async function deleteAccount(session) {

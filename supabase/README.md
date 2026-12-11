@@ -30,9 +30,9 @@ This creates:
 The sign-up trigger creates a profile and a default `everwold` journey with
 `start_date` from the browser's local date.
 
-Progress tables are **read-only to the browser**. The later `progress` edge
-function writes grants with the service role, so duplicate sync or replay cannot
-duplicate an award.
+Progress tables are **read-only to the browser**. The `progress` edge function
+writes grants with the service role, so duplicate sync or replay cannot duplicate
+an award.
 
 ## 2. Edge function secrets
 
@@ -61,6 +61,7 @@ Set `verify_jwt` per function:
 | `strava-sync` | `true` | Called by the signed-in browser. |
 | `strava-disconnect` | `true` | Called by the signed-in browser. |
 | `journey` | `true` | Reads the signed-in athlete's data. |
+| `progress` | `true` | Completes scenes, saves choices and grants rewards. |
 | `delete-account` | `true` | Deletes the signed-in athlete. |
 
 Deploy from the Supabase CLI or the dashboard. Example:
@@ -73,8 +74,19 @@ supabase functions deploy strava-subscribe --no-verify-jwt
 supabase functions deploy strava-sync
 supabase functions deploy strava-disconnect
 supabase functions deploy journey
+supabase functions deploy progress
 supabase functions deploy delete-account
 ```
+
+`progress` validates scene order, distance and prerequisites, then records
+completion, collectables and achievements. Its scene catalogue is generated from
+the content model:
+
+```powershell
+python scripts/build_progress_catalog.py
+```
+
+Run that after any content change, before deploying `progress`.
 
 ## 4. Strava application
 
