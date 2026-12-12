@@ -153,6 +153,7 @@ code {
 #next-scene,
 #the-road,
 #chronicle,
+#moments,
 #keepsakes {
   scroll-margin-top: 7.2rem;
 }
@@ -919,6 +920,54 @@ p {
 
 .chronicle-toggle[aria-expanded="true"]::after {
   content: " ▴";
+}
+
+.moments-intro {
+  margin: 0 0 0.6rem;
+}
+
+.moment-act {
+  border-top: 1px solid rgb(120 90 45 / 20%);
+}
+
+.moment-act summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 0.2rem;
+  color: var(--moss);
+  font-family: var(--display);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+
+.moment-act summary::-webkit-details-marker {
+  display: none;
+}
+
+.moment-act summary > span:first-child {
+  flex: 1;
+}
+
+.moment-act summary > span:nth-child(2) {
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+
+.moment-caret {
+  font-size: 0.8rem;
+  transition: transform 140ms ease;
+}
+
+.moment-act[open] .moment-caret {
+  transform: rotate(180deg);
+}
+
+.moment-act ol {
+  border-top: 1px solid rgb(120 90 45 / 20%);
 }
 
 .footer-note {
@@ -1702,6 +1751,7 @@ p {
   #next-scene,
   #the-road,
   #chronicle,
+  #moments,
   #keepsakes {
     scroll-margin-top: 6.4rem;
   }

@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAuth, toast } from "./account.js?v=52";
+import { mountAccount, openAuth, toast } from "./account.js?v=53";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=52";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=52";
-import { supabase } from "./auth.js?v=52";
+} from "./strava.js?v=53";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=53";
+import { supabase } from "./auth.js?v=53";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -403,6 +403,14 @@ function renderHome() {
   const barPercent = km > 0 ? Math.max(1, percent) : 0;
   const percentLabel = km > 0 && percent === 0 ? "<1" : String(percent);
   const completed = completedSet();
+  const unlocked = new Set([
+    ...(journey?.progress?.unlockedSceneIds ?? []),
+    ...(journey?.progress?.completedSceneIds ?? []),
+  ]);
+  const encounters = content.scenes.filter(
+    (scene) => scene.type === "encounter",
+  );
+  const unlockedMoments = encounters.filter((scene) => unlocked.has(scene.id));
   const next = nextScene();
   const lockedNext = nextLockedScene();
   const current = next ?? lockedNext;
@@ -522,8 +530,7 @@ function renderHome() {
   );
 
   const scenesRead = journey?.progress?.completedSceneIds?.length ?? 0;
-  const unlockedScenes =
-    journey?.progress?.unlockedSceneIds?.length ?? scenesRead;
+  const unlockedScenes = unlocked.size;
   const recentActivities = journey?.recentActivities ?? [];
   const todayIso = journey?.today ?? new Date().toISOString().slice(0, 10);
   const weekStart = new Date(`${todayIso}T00:00:00Z`);
@@ -683,6 +690,48 @@ function renderHome() {
     }
   </section>`;
 
+  const latestMoment = unlockedMoments[unlockedMoments.length - 1];
+  const openAct = latestMoment?.act ?? null;
+  const momentGroups = (content.acts ?? [])
+    .map((act) => ({
+      act,
+      items: unlockedMoments.filter((scene) => scene.act === act.number),
+    }))
+    .filter((group) => group.items.length);
+  const momentsCard = unlockedMoments.length
+    ? `<section class="chapter-list moments-card" id="moments">
+        <div class="list-head">
+          <h2>Moments</h2>
+          <span>${unlockedMoments.length} of ${encounters.length} small passages</span>
+        </div>
+        <p class="fine moments-intro">Small encounters between the chapters. Open any unlocked moment to read it again.</p>
+        ${momentGroups
+          .map(
+            ({ act, items }) => `<details class="moment-act" ${act.number === openAct ? "open" : ""}>
+              <summary>
+                <span>Act ${act.number} · ${inline(act.title)}</span>
+                <span>${items.length} unlocked</span>
+                <span class="moment-caret" aria-hidden="true">▾</span>
+              </summary>
+              <ol>
+                ${items
+                  .map(
+                    (scene) => `<li class="${completed.has(scene.id) ? "read" : "unlocked"}">
+                      <button type="button" data-scene="${scene.id}">
+                        <span class="chapter-km">${scene.distanceKm} km</span>
+                        <span class="chapter-name">${inline(scene.title)}</span>
+                        <span class="chapter-state">${completed.has(scene.id) ? "Read" : "Unread"}</span>
+                      </button>
+                    </li>`,
+                  )
+                  .join("")}
+              </ol>
+            </details>`,
+          )
+          .join("")}
+      </section>`
+    : "";
+
   return `<section class="journey" id="journey-top">
     <header class="journey-hero">
       ${
@@ -707,6 +756,7 @@ function renderHome() {
       <a href="#next-scene">Next</a>
       <a href="#the-road">Road</a>
       <a href="#chronicle">Chronicle</a>
+      ${unlockedMoments ? `<a href="#moments">Moments</a>` : ""}
       <a href="#keepsakes">Keepsakes</a>
     </nav>
 
@@ -784,6 +834,8 @@ function renderHome() {
           : ""
       }
     </section>
+
+    ${momentsCard}
 
     ${collection}
 
