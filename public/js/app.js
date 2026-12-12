@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAuth, toast } from "./account.js?v=53";
+import { mountAccount, openAuth, toast } from "./account.js?v=54";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=53";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=53";
-import { supabase } from "./auth.js?v=53";
+} from "./strava.js?v=54";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=54";
+import { supabase } from "./auth.js?v=54";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
