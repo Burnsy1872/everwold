@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAuth, toast } from "./account.js?v=51";
+import { mountAccount, openAuth, toast } from "./account.js?v=52";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=51";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=51";
-import { supabase } from "./auth.js?v=51";
+} from "./strava.js?v=52";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=52";
+import { supabase } from "./auth.js?v=52";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -439,7 +439,7 @@ function renderHome() {
         <div class="hero-copy">
           <p class="eyebrow">Book I · The Long Road Home</p>
           <h1>Everwold</h1>
-          <p class="tagline">Their journey. Your miles. One adventure.</p>
+          <p class="tagline">Their journey. Your kilometres. One adventure.</p>
           <p class="hero-lede">
             An original woodland fantasy. Read the prologue free, then let your
             runs and walks carry Pip, Rowan and Bramble home.
@@ -697,7 +697,7 @@ function renderHome() {
         <p class="journey-sub">${
           linked
             ? "Your Strava activities are the road beneath their feet."
-            : "Connect Strava to turn your runs and walks into miles."
+            : "Connect Strava to turn your runs and walks into kilometres."
         }</p>
       </div>
     </header>

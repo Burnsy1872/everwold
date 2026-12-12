@@ -77,7 +77,7 @@ COMPLETION = {
     "distanceKm": 500,
     "chapters": 21,
     "acts": 5,
-    "tagline": "Every step brought them closer. Every mile brought them home.",
+    "tagline": "Every step brought them closer. Every kilometre brought them home.",
     "achievementId": "EW_B01_ACH_CH21",
     "achievementName": "The Keeper of Three Lanterns",
     "description": (
