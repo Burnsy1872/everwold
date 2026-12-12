@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAuth, toast } from "./account.js?v=46";
+import { mountAccount, openAuth, toast } from "./account.js?v=47";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=46";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=46";
-import { supabase } from "./auth.js?v=46";
+} from "./strava.js?v=47";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=47";
+import { supabase } from "./auth.js?v=47";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -522,6 +522,8 @@ function renderHome() {
   );
 
   const scenesRead = journey?.progress?.completedSceneIds?.length ?? 0;
+  const unlockedScenes =
+    journey?.progress?.unlockedSceneIds?.length ?? scenesRead;
   const recentActivities = journey?.recentActivities ?? [];
   const todayIso = journey?.today ?? new Date().toISOString().slice(0, 10);
   const weekStart = new Date(`${todayIso}T00:00:00Z`);
@@ -573,8 +575,9 @@ function renderHome() {
       <span>km travelled</span>
     </div>
     <div class="trail-stat">
-      <strong>${scenesRead}</strong>
-      <span>${scenesRead === 1 ? "scene read" : "scenes read"}</span>
+      <strong>${unlockedScenes}</strong>
+      <span>${unlockedScenes === 1 ? "scene unlocked" : "scenes unlocked"}</span>
+      <small>${scenesRead} read</small>
     </div>
     <div class="trail-stat">
       <strong>${keepsakes.length}</strong>

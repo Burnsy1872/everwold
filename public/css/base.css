@@ -628,6 +628,16 @@ p {
   text-transform: uppercase;
 }
 
+.trail-stat small {
+  display: block;
+  margin-top: 0.15rem;
+  color: #a99b83;
+  font-family: var(--display);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .trail-latest {
   grid-column: 1 / -1;
   display: flex;
