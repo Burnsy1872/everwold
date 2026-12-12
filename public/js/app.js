@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAuth, toast } from "./account.js?v=47";
+import { mountAccount, openAuth, toast } from "./account.js?v=48";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=47";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=47";
-import { supabase } from "./auth.js?v=47";
+} from "./strava.js?v=48";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=48";
+import { supabase } from "./auth.js?v=48";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -577,7 +577,7 @@ function renderHome() {
     <div class="trail-stat">
       <strong>${unlockedScenes}</strong>
       <span>${unlockedScenes === 1 ? "scene unlocked" : "scenes unlocked"}</span>
-      <small>${scenesRead} read</small>
+      <small>${chaptersRead} of ${chapters.length} chapters</small>
     </div>
     <div class="trail-stat">
       <strong>${keepsakes.length}</strong>
