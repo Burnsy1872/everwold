@@ -263,14 +263,14 @@
       "bytes": 202308
     },
     {
-      "path": "05_ARTWORK/achievements/13_a_feather_for_a_friend.webp",
-      "sha256": "0e01b5b22af13fa1a9b87b06eb69d28a76d07f4e97127723c5be6d552ee0a4f7",
-      "bytes": 198252
+      "path": "05_ARTWORK/achievements/13_a_feather_for_a_friend_v2.webp",
+      "sha256": "bff0ca0733f4da3c6b4b6d64460b7fdb8685ec72600a80f38d3fa6e358aa48f7",
+      "bytes": 200172
     },
     {
-      "path": "05_ARTWORK/achievements/14_a_thought_along_the_way.webp",
-      "sha256": "65ea1b8e1b71d2f0797cd7e8d265c2882ad489e8249f896369b760447705668b",
-      "bytes": 222356
+      "path": "05_ARTWORK/achievements/14_a_thought_along_the_way_v2.webp",
+      "sha256": "2303bdcd641661a96399542c4db8f77da79b6116424cbc54b275808ea1515e5f",
+      "bytes": 207336
     },
     {
       "path": "05_ARTWORK/achievements/15_every_little_moment.webp",
@@ -289,8 +289,8 @@
     },
     {
       "path": "05_ARTWORK/asset_manifest.json",
-      "sha256": "a5505bf1a02c9d2e460f6a8c3c9c724790650e5afd70953ada328f76cbfdc1bf",
-      "bytes": 30752
+      "sha256": "f3d2a843af102ea93a957459b7c6da104e12295be30a61c3ffdc4c7729614dfc",
+      "bytes": 30734
     },
     {
       "path": "05_ARTWORK/chapters/ch01.webp",

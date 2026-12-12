@@ -3107,7 +3107,7 @@
           "status": "gifted"
         }
       },
-      "art": "assets/achievements/13_a_feather_for_a_friend.webp",
+      "art": "assets/achievements/13_a_feather_for_a_friend_v2.webp",
       "artBrief": "ordinary brown feather tied with thread",
       "hiddenUntilEarned": true
     },
@@ -3119,7 +3119,7 @@
       "rule": {
         "minimum_saved_choice_reflections": 1
       },
-      "art": "assets/achievements/14_a_thought_along_the_way.webp",
+      "art": "assets/achievements/14_a_thought_along_the_way_v2.webp",
       "artBrief": "open notebook and quill",
       "hiddenUntilEarned": false
     },

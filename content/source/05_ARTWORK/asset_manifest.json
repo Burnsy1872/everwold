@@ -566,24 +566,24 @@
   {
     "id": "EW_B01_ACH_FEATHER",
     "name": "A Feather for a Friend",
-    "file": "05_ARTWORK/achievements/13_a_feather_for_a_friend.webp",
+    "file": "05_ARTWORK/achievements/13_a_feather_for_a_friend_v2.webp",
     "original": "05_ARTWORK/achievements/originals/13_a_feather_for_a_friend.png",
     "source": "a_highly_detailed_realistic_fantasy_medieval_styl.png",
     "source_sha256": "c4b2bf56c218ffe88c0ea5b1a90b55fe74a660051135b0e4da6dcdb127b3fb96",
     "status": "final reviewed design; matched visually to conversation",
-    "transparent": false,
-    "background_note": "Opaque background retained; needs cleanup if transparency required"
+    "transparent": true,
+    "background_note": "Checkerboard background keyed out; transparency applied"
   },
   {
     "id": "EW_B01_ACH_REFLECTION",
     "name": "A Thought Along the Way",
-    "file": "05_ARTWORK/achievements/14_a_thought_along_the_way.webp",
+    "file": "05_ARTWORK/achievements/14_a_thought_along_the_way_v2.webp",
     "original": "05_ARTWORK/achievements/originals/14_a_thought_along_the_way.png",
     "source": "a_highly_detailed_digital_illustration_badge_emble.png",
     "source_sha256": "9fc4b823c77c36ec32c07a8306ee6fdb157c1c66f3296ba1f19d65c8c48b9522",
     "status": "final reviewed design; matched visually to conversation",
-    "transparent": false,
-    "background_note": "Opaque background retained; needs cleanup if transparency required"
+    "transparent": true,
+    "background_note": "Checkerboard background keyed out; transparency applied"
   },
   {
     "id": "EW_B01_ACH_ENCOUNTERS",
