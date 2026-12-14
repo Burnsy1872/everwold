@@ -153,6 +153,11 @@
       "bytes": 652
     },
     {
+      "path": "02_WORLD_AND_CANON/route_path.json",
+      "sha256": "35de119c4d387b0f40639daa4b7815cb434048e9f67b86814867f998ef291868",
+      "bytes": 29861
+    },
+    {
       "path": "03_ADVENTURE_DATA/Everwold_Branching_Choices_v0.1.json",
       "sha256": "3e05b1f4fca142317489e7e3537c5dad11c0f6853ad3b906b4c0974a07ed37da",
       "bytes": 15214

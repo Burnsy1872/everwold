@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAuth, toast } from "./account.js?v=54";
+import { mountAccount, openAuth, toast } from "./account.js?v=55";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=54";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=54";
-import { supabase } from "./auth.js?v=54";
+} from "./strava.js?v=55";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=55";
+import { supabase } from "./auth.js?v=55";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -366,7 +366,7 @@ function centerMapOnCurrent() {
   const scroll = document.querySelector(".map-scroll");
   if (!scroll || scroll.scrollWidth <= scroll.clientWidth + 2) return;
   const frame = scroll.querySelector(".map-frame");
-  const current = scroll.querySelector(".map-pin.current");
+  const current = scroll.querySelector(".map-pin.traveler");
   if (!frame || !current) return;
   const x = (parseFloat(current.style.left) / 100) * frame.clientWidth;
   const target = x - scroll.clientWidth / 2;
@@ -393,6 +393,31 @@ function updateSectionNav() {
     if (active) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
+}
+
+function routePosition(km) {
+  const track = content.route?.track ?? [];
+  const waypoints = content.route?.points ?? [];
+  if (!track.length) {
+    const reached = waypoints.filter((point) => point.km <= km);
+    const fallback = reached[reached.length - 1] ?? waypoints[0] ?? { x: 0, y: 0 };
+    return { x: fallback.x, y: fallback.y };
+  }
+  const minKm = track[0].km;
+  const maxKm = track[track.length - 1].km;
+  const clamped = Math.max(minKm, Math.min(maxKm, Number(km) || 0));
+  let index = 0;
+  while (index < track.length - 2 && track[index + 1].km <= clamped) {
+    index++;
+  }
+  const a = track[index];
+  const b = track[Math.min(track.length - 1, index + 1)];
+  if (!b || b.km === a.km) return { x: a.x, y: a.y };
+  const fraction = Math.max(0, Math.min(1, (clamped - a.km) / (b.km - a.km)));
+  return {
+    x: a.x + (b.x - a.x) * fraction,
+    y: a.y + (b.y - a.y) * fraction,
+  };
 }
 
 function renderHome() {
@@ -609,17 +634,14 @@ function renderHome() {
     routePoints[Math.max(0, Math.min(routePoints.length - 1, reachedCount - 1))] ??
     routePoints[0];
   const mapPins = routePoints
-    .map((point, index) => {
-      const state =
-        index < reachedCount - 1
-          ? "passed"
-          : index === reachedCount - 1
-            ? "current"
-            : "locked";
+    .map((point) => {
+      const state = point.km <= km ? "passed" : "locked";
       const label = `${point.name} — ${point.km} km`;
       return `<span class="map-pin ${state}" style="left:${point.x}%;top:${point.y}%" title="${escapeHtml(label)}" aria-hidden="true"></span>`;
     })
     .join("");
+  const traveler = routePosition(km);
+  const travelerPin = `<span class="map-pin traveler" style="left:${traveler.x}%;top:${traveler.y}%" aria-hidden="true"></span>`;
 
   const mapCard = `<section class="map-card" id="the-road">
     <div class="list-head">
@@ -627,8 +649,9 @@ function renderHome() {
       <span>${km.toFixed(1)} km · ${escapeHtml(currentPoint?.name ?? "Driftwood Reach")}</span>
     </div>
     <div class="map-scroll" tabindex="0" aria-label="Illustrated map of the Everwold route; scroll horizontally to explore">
-      <div class="map-frame" role="img" aria-label="Illustrated map of the Everwold route with 11 waypoints" style="background-image:url('${escapeHtml(content.route.image)}')">
+      <div class="map-frame" role="img" aria-label="Illustrated map of the Everwold route with 11 waypoints and a marker showing your current position" style="background-image:url('${escapeHtml(content.route.image)}')">
         ${mapPins}
+        ${travelerPin}
       </div>
     </div>
     <p class="map-hint">Swipe or scroll to explore the map</p>

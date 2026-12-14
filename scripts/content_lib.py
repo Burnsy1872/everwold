@@ -535,6 +535,8 @@ def build_model(source_root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
 
     # Route points. Schematic coordinates are known; illustrated-map pins are
     # authored later, so x/y stay null for now.
+    route_path_file = source_root / "02_WORLD_AND_CANON" / "route_path.json"
+    route_track = load_json(route_path_file) if route_path_file.is_file() else []
     route_points = []
     for index, point in enumerate(route_index):
         if index >= len(SCHEMATIC_CIRCLES):
@@ -802,6 +804,7 @@ def build_model(source_root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
             "coordinateSpace": "illustrated-percent",
             "schematicView": SCHEMATIC_VIEW,
             "points": route_points,
+            "track": route_track,
         },
         "completion": completion,
         "editorial": {
@@ -1098,6 +1101,18 @@ def validate_model(
             value = point.get(axis)
             if value is not None and not (0 <= value <= 100):
                 errors.append(f"route point {point['name']} {axis} out of range")
+
+    track = model["route"].get("track", [])
+    if track:
+        if (
+            len(track) != 501
+            or track[0]["km"] != 0
+            or track[-1]["km"] != 500
+        ):
+            errors.append("route track must cover 0-500 km at 1 km steps")
+        for point in track:
+            if not (0 <= point["x"] <= 100 and 0 <= point["y"] <= 100):
+                errors.append(f"route track point {point['km']} out of range")
 
     # Acts.
     if len(model["acts"]) != 5:

@@ -1400,9 +1400,10 @@ p {
   border-color: #fff3cc;
 }
 
-.map-pin.current {
+.map-pin.current,
+.map-pin.traveler {
   width: clamp(10px, 1.55vw, 19px);
-  z-index: 2;
+  z-index: 3;
   border-width: clamp(2px, 0.25vw, 3px);
   border-color: #fff8e8;
   background: var(--ember);
@@ -1928,7 +1929,8 @@ p {
     transition: none !important;
   }
 
-  .map-pin.current {
+  .map-pin.current,
+  .map-pin.traveler {
     animation: none;
   }
 }
