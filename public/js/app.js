@@ -6,14 +6,14 @@
  * scene. Progress saving, choices and rewards arrive in later phases.
  */
 
-import { mountAccount, openAuth, toast } from "./account.js?v=55";
+import { mountAccount, openAuth, toast } from "./account.js?v=56";
 import {
   completeScene,
   fetchJourney,
   saveChoice,
-} from "./strava.js?v=55";
-import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=55";
-import { supabase } from "./auth.js?v=55";
+} from "./strava.js?v=56";
+import { FALLBACK_GOAL_KM, STRAVA_READY } from "./config.js?v=56";
+import { supabase } from "./auth.js?v=56";
 
 const app = document.getElementById("app");
 const readingProgress = document.getElementById("reading-progress");
@@ -559,9 +559,14 @@ function renderHome() {
   const recentActivities = journey?.recentActivities ?? [];
   const todayIso = journey?.today ?? new Date().toISOString().slice(0, 10);
   const weekStart = new Date(`${todayIso}T00:00:00Z`);
-  weekStart.setUTCDate(weekStart.getUTCDate() - 6);
+  const daysSinceMonday = (weekStart.getUTCDay() + 6) % 7;
+  weekStart.setUTCDate(weekStart.getUTCDate() - daysSinceMonday);
+  const weekStartIso = weekStart.toISOString().slice(0, 10);
   const weekKm = recentActivities
-    .filter((activity) => new Date(`${activity.date}T00:00:00Z`) >= weekStart)
+    .filter(
+      (activity) =>
+        activity.date >= weekStartIso && activity.date <= todayIso,
+    )
     .reduce((sum, activity) => sum + Number(activity.km ?? 0), 0);
   const latestActivity = recentActivities[0] ?? null;
   const latestDate = latestActivity ? shortDate(latestActivity.date) : "";
